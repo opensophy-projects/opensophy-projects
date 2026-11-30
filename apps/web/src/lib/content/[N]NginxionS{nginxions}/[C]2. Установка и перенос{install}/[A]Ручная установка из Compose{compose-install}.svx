@@ -48,13 +48,13 @@ cp deploy/.env deploy/.env.backup
 
 Для панели в сети управления:
 
-```env
+```bash
 NGINXIONS_ADMIN_BIND_IP=10.0.0.5
 ```
 
 Для нестандартных портов:
 
-```env
+```bash
 NGINXIONS_HTTP_PORT=8080
 NGINXIONS_HTTPS_PORT=8443
 NGINXIONS_ADMIN_PORT=8181

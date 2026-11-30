@@ -22,7 +22,7 @@ priority: 36
 
 Переопределения в `deploy/.env`:
 
-```env
+```bash
 NGINXIONS_BIND_IP=0.0.0.0
 NGINXIONS_ADMIN_BIND_IP=127.0.0.1
 NGINXIONS_HTTP_PORT=80

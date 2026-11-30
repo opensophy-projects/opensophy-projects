@@ -44,7 +44,7 @@ GUI-настройки backend пишет в `/data/nginxions/runtime.env`. Ск
 
 Лимиты:
 
-```env
+```bash
 NGINXIONS_MEM_NGINXIONS=2g
 NGINXIONS_MEM_OPENAPPSEC=2g
 NGINXIONS_PIDS_NGINXIONS=1024

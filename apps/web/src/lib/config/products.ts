@@ -98,7 +98,7 @@ export const nginxionsFeatures = [
 	},
 	{
 		name: 'Уведомления и система',
-		text: 'Email, webhook с подписью HMAC и Telegram по правилам; состояние контейнеров стека, настройки без правки env, GeoIP, перенос с Nginx Proxy Manager и NPMplus.'
+		text: 'Email, webhook с подписью HMAC и Telegram по правилам; состояние контейнеров стека, настройки без правки env, GeoIP, перенос с Nginx Proxy Manager и совместимых панелей.'
 	}
 ] as const;
 

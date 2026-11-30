@@ -32,7 +32,7 @@ docker compose -f deploy/compose.yaml ps > update-state.txt
 3. Получите файлы нужного релиза. Если менялись `compose.yaml` или `.env`, сравните их с локальными и перенесите свои значения.
 4. Укажите версию:
 
-```env
+```bash
 NGINXIONS_VERSION=V1.1.0
 ```
 

@@ -2,6 +2,7 @@ import { error, redirect } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import { getContentSectionManifest, contentSections } from '$lib/content/sections';
 import { getContentSectionModule } from '$lib/content/content-modules';
+import { standaloneSectionRoots } from '$lib/content/custom-pages';
 
 export const prerender = true;
 
@@ -20,6 +21,7 @@ export const entries = () => {
 
 	// Также добавляем записи корневых секций для корректного редиректа
 	for (const section of contentSections) {
+		if (standaloneSectionRoots.has(section.id)) continue;
 		result.push({ section: section.id, slug: '' });
 	}
 
