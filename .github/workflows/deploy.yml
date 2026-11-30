@@ -1,7 +1,7 @@
 name: CI / Deploy
 on:
   push:
-    branches: [main, prod]
+    branches: [main, prod, work]
   pull_request:
     branches: [main, prod]
   workflow_dispatch:
@@ -30,7 +30,6 @@ jobs:
   build:
     name: Build
     needs: lint
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,12 +43,13 @@ jobs:
       - run: npm run build
         name: Build
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref != 'refs/heads/work'
         with:
           path: apps/web/build
   deploy:
     name: Deploy
     needs: build
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref != 'refs/heads/work'
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -64,7 +64,7 @@ jobs:
   indexnow:
     name: Notify search engines
     needs: deploy
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref != 'refs/heads/work'
     runs-on: ubuntu-latest
     continue-on-error: true
     steps:

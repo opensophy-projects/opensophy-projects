@@ -219,25 +219,32 @@ function injectMarkdownComponentImports(content: string, filename: string) {
 	const isSvx = filename.includes('.svx');
 	if (!isSvx) return content;
 
-	// Detect which markdown components are used
+	// Ignore fenced and inline code examples when looking for actual Svelte markup.
+	const markup = content
+		.replace(FENCED_CODE_BLOCK, (block) => block.replace(/[^\n]/g, ' '))
+		.replace(/(\x60+)[^\n]*?\1/g, (code) => ' '.repeat(code.length));
+	const instanceScript = /<script\b(?![^>]*(?:\bmodule\b|context\s*=\s*['"]module['"]))[^>]*>[\s\S]*?<\/script>/i.exec(markup);
+
 	const usedComponents = MARKDOWN_COMPONENTS.filter((component) => {
 		const regex = new RegExp(`<${component}(\\s|>|/>)`);
-		return regex.test(content);
+		if (!regex.test(markup)) return false;
+		const imported = new RegExp(`\\bimport\\s+${component}\\b`);
+		return !instanceScript || !imported.test(instanceScript[0]);
 	});
 
 	if (usedComponents.length === 0) return content;
 
-	// Skip if script block already exists
-	const hasExistingScript = /<script[^>]*>[\s\S]*?<\/script>/i.test(content);
-	if (hasExistingScript) return content;
-
-	// Build import block
 	const importBlock = usedComponents
 		.map(
 			(component) =>
 				`import ${component} from '$lib/components/${component === 'Testimonial' ? 'ui-registry' : 'docs/markdown'}/${component}.svelte';`
 		)
 		.join('\n\t');
+
+	if (instanceScript) {
+		const insertAt = instanceScript.index + instanceScript[0].indexOf('>') + 1;
+		return content.slice(0, insertAt) + '\n\t' + importBlock + '\n' + content.slice(insertAt);
+	}
 
 	const scriptBlock = `<script>\n\t${importBlock}\n</script>\n\n`;
 

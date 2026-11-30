@@ -142,15 +142,15 @@ jobs:
             --title "chore: sync template changes from prod (${SHORT_SHA})" \
             --body "## Auto-generated sync PR
 
-This PR was automatically created when changes were pushed to \`prod\`.
-It contains **only framework/technical files** — project-specific content,
-branding, static assets, and landing page are excluded.
-
-### Included files
-$FILES_LIST
-
-### Review checklist
-- [ ] No project-specific content leaked in
-- [ ] Config changes are template-safe (no hardcoded project values)
-- [ ] Component changes are generic and reusable
-"
+          This PR was automatically created when changes were pushed to \`prod\`.
+          It contains **only framework/technical files** — project-specific content,
+          branding, static assets, and landing page are excluded.
+          
+          ### Included files
+          $FILES_LIST
+          
+          ### Review checklist
+          - [ ] No project-specific content leaked in
+          - [ ] Config changes are template-safe (no hardcoded project values)
+          - [ ] Component changes are generic and reusable
+          "
