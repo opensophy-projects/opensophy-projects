@@ -1,0 +1,115 @@
+name: Weekly Security Report
+
+on:
+  # Every Monday at 03:00 UTC. Run manually when an immediate report is needed.
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: weekly-security
+  cancel-in-progress: false
+
+jobs:
+  dependency-audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Run npm audit and keep the report
+        shell: bash
+        run: |
+          set +e
+          npm audit --audit-level=moderate --json > npm-audit.json 2>&1
+          code=$?
+          node -e '
+            const fs = require("fs");
+            const report = JSON.parse(fs.readFileSync("npm-audit.json", "utf8"));
+            const v = report.metadata?.vulnerabilities;
+            if (v) {
+              console.log(`npm audit: ${v.total} finding(s) — critical ${v.critical}, high ${v.high}, moderate ${v.moderate}, low ${v.low}`);
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,
+                `### Dependency audit\n\n| Severity | Count |\n|---|---:|\n| Critical | ${v.critical} |\n| High | ${v.high} |\n| Moderate | ${v.moderate} |\n| Low | ${v.low} |\n| Total | ${v.total} |\n`);
+            }
+          ' || echo "::warning::npm audit returned code $code"
+          # Findings are reported; the weekly workflow remains usable for triage.
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: npm-audit-report
+          path: npm-audit.json
+          if-no-files-found: warn
+
+  semgrep:
+    name: Semgrep SAST
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Semgrep scan
+        uses: semgrep/semgrep-action@v1
+        continue-on-error: true
+        with:
+          config: >-
+            p/owasp-top-ten
+            p/security-audit
+            p/javascript
+            p/typescript
+        env:
+          SEMGREP_APP_TOKEN: ${{ secrets.SEMGREP_APP_TOKEN }}
+
+  sonarcloud:
+    name: SonarCloud
+    runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: SonarCloud scan
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarqube-scan-action@v6
+      - name: Explain skipped scan
+        if: env.SONAR_TOKEN == ''
+        run: echo "::warning::SONAR_TOKEN is not configured; SonarCloud scan was skipped."
+
+  report:
+    name: Publish security report
+    if: always()
+    needs: [dependency-audit, semgrep, sonarcloud]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Write summary
+        env:
+          AUDIT: ${{ needs.dependency-audit.result }}
+          SEMGREP: ${{ needs.semgrep.result }}
+          SONAR: ${{ needs.sonarcloud.result }}
+        run: |
+          {
+            echo "# Weekly security report"
+            echo
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Dependency audit | $AUDIT |"
+            echo "| Semgrep SAST | $SEMGREP |"
+            echo "| SonarCloud | $SONAR |"
+            echo
+            echo "Detailed dependency output is available in the workflow artifact."
+          } >> "$GITHUB_STEP_SUMMARY"

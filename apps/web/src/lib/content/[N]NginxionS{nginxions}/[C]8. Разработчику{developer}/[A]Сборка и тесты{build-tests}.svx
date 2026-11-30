@@ -1,0 +1,262 @@
+---
+title: Сборка и тесты
+description: Как собрать NginxionS и прогнать проверки: быстрый check.sh, backend, frontend, Go, shell, compose, полный стек, airgap, cluster, контракт и модель.
+keywords: 'NginxionS, сборка, тесты, check.sh, backend, frontend, vitest, go test, airgap, smoke, cluster'
+priority: 55
+---
+
+# Сборка и тесты
+
+Раздел описывает локальную сборку и проверки перед отправкой изменений. Быстрый набор совпадает с задачей CI «Lint, types, tests»; полный стек и закрытый контур требуют образов и времени.
+
+**Где:** корень репозитория и каталоги `nginxions/backend`, `nginxions/frontend`, `openappsec/`.
+
+## Требования
+
+| Инструмент | Версия | Для чего |
+| --- | --- | --- |
+| Linux x86_64 | — | Основная платформа |
+| Docker Engine | 28+ | Стек и образы |
+| Docker Compose | 2.23+ | Compose |
+| Node.js | Версия из `package.json` | Backend и frontend |
+| pnpm | Версия из `packageManager` | Зависимости |
+| Go | Версия из `go.mod` | Сервисы агента |
+| Python | 3.11+ | Модель WAF |
+| shellcheck | — | Скрипты |
+
+<Admonition variant="warning">
+Не запускайте `docker compose down -v` и не удаляйте тома при проверках: это уничтожит хосты, сертификаты, пользователей и обучение. Для чистого теста используйте отдельный стенд.
+</Admonition>
+
+## Быстрая проверка
+
+```bash
+scripts/check.sh
+```
+
+Только затронутое:
+
+```bash
+scripts/check.sh --changed
+```
+
+Что входит:
+
+- biome для backend и frontend;
+- проверка локалей;
+- `check-i18n`;
+- `formatjs compile-folder`;
+- `tsc --noEmit`;
+- тесты backend `node --test`;
+- тесты frontend `vitest`;
+- shellcheck;
+- `compose config`.
+
+**Ожидаемый результат:** команда завершилась с кодом 0, ошибок и предупреждений нет.
+
+## Backend
+
+```bash
+cd nginxions/backend
+pnpm install --frozen-lockfile
+pnpm biome ci . --assist-enabled=false
+node --test 'nginxions/**/*.test.js'
+```
+
+`--assist-enabled=false` обязателен: upstream не соблюдает порядок импортов biome, массово его не исправляем.
+
+Отдельный тест:
+
+```bash
+node --test nginxions/waf/objects/objects.test.js
+```
+
+Покрытие:
+
+```bash
+node ../../scripts/coverage-report.mjs
+```
+
+## Frontend
+
+```bash
+cd nginxions/frontend
+pnpm install --frozen-lockfile
+pnpm biome ci . --assist-enabled=false
+node check-locales.cjs
+node ../../scripts/check-i18n.mjs
+pnpm formatjs compile-folder src/locale/src src/locale/lang
+pnpm tsc --noEmit
+pnpm vitest run
+```
+
+Отдельный тест:
+
+```bash
+pnpm vitest run src/nginxions/pages/Hosts/Hosts.test.tsx
+```
+
+Проверка i18n ловит:
+
+- ключ `en` без `ru`;
+- английский текст прямо в разметке;
+- неиспользуемые или отсутствующие ключи.
+
+## Go-сервисы агента
+
+```bash
+scripts/test-go.sh
+```
+
+Проверяются shared storage, tuning и smartsync: `go vet` и тесты в образе их Dockerfile.
+
+## Shell и Compose
+
+```bash
+shellcheck -S warning scripts/*.sh deploy/*/*.sh
+docker compose -f deploy/compose.yaml config -q
+```
+
+**Ожидаемый результат:** нет ошибок shellcheck, Compose принимает конфигурацию.
+
+## Полный стек
+
+```bash
+docker compose -f deploy/compose.yaml up -d --build
+docker compose -f deploy/compose.yaml ps
+```
+
+Для разработки backend:
+
+```bash
+docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml up -d --build
+docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml watch
+```
+
+Frontend:
+
+```bash
+cd nginxions/frontend
+pnpm install
+pnpm vite
+```
+
+Vite проксирует `/api` на `NGINXIONS_API` (по умолчанию `https://127.0.0.1:81`) и подменяет Origin.
+
+**Ожидаемый результат:** все сервисы `healthy`, `nginxions-init` завершился с кодом 0, панель открывается.
+
+## Закрытый контур
+
+```bash
+scripts/test-airgap.sh
+```
+
+Тест:
+
+- поднимает стек в сети без интернета;
+- проверяет, что сервисы не ходят в облако;
+- прокси, WAF, CrowdSec, PKI, mTLS, уведомления;
+- конфигурацию и события.
+
+Нужны образы `nginxions` и `nginxions-crowdsec`. Для локальной сборки:
+
+```bash
+scripts/build-images.sh
+NGINXIONS_REGISTRY=local NGINXIONS_VERSION=dev scripts/test-airgap.sh
+```
+
+Первая сборка занимает 30–60 минут на образ.
+
+## Кластер
+
+```bash
+scripts/test-cluster.sh
+```
+
+Сценарий: менеджер и два узла, регистрация, пакет, события, баны, общее обучение. Окна обучения сокращены тестовой переменной; в продакшене её нет.
+
+## Контракт политики
+
+```bash
+scripts/test-policy-contract.sh
+```
+
+Политики backend — встроенные объекты, примеры, все виды объектов — подаются настоящему агенту. Каждая должна примениться как написана. В быстрой глубине CI контракт проверяется против опубликованного `develop`, поэтому не требует сборки.
+
+## Фаззинг
+
+```bash
+node scripts/fuzz.test.mjs
+```
+
+Проверяются парсеры недоверенного ввода: конвертер Snort, экспертный YAML, импорт политики, загрузки File Security. В CI 300 случаев, ночью — десятки тысяч. `FUZZ_SEED` повторяет найденное.
+
+## Модель WAF
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r model/requirements.txt
+.venv/bin/python -m unittest discover -s model
+```
+
+Полный цикл требует образов с выгрузкой признаков и данных:
+
+```bash
+NGINXIONS_REGISTRY=local NGINXIONS_VERSION=dev \
+SAMPLES=samples.jsonl PYTHON=.venv/bin/python scripts/train-model.sh
+```
+
+Подробности — в разделе [Модель WAF](/nginxions/waf-model).
+
+## Проверки безопасности
+
+```bash
+node scripts/security-report.mjs --in reports --out security-report
+```
+
+Полный набор сканеров запускается в CI. Локально доступны:
+
+- Semgrep;
+- Gitleaks;
+- OSV-Scanner;
+- Trivy;
+- shellcheck;
+- `scripts/check-runtime.sh` на работающем стеке.
+
+Политика блокировок — в `docs/DEVSECOPS.md`.
+
+## Перед pull request
+
+1. `scripts/check.sh` проходит.
+2. Добавлены тесты на новое поведение.
+3. Обновлены локали.
+4. Обновлена документация и ADR, если решение архитектурное.
+5. Нет секретов в диффе.
+6. Compose валиден.
+7. Для WAF — проверен контракт.
+8. Для узлов — кластерный тест.
+9. Для модели — отчёт обучения.
+10. Описание объясняет риск и откат.
+
+## Типичные ошибки
+
+| Ошибка | Причина | Решение |
+| --- | --- | --- |
+| `pnpm install` падает | Нет нужной версии Node | Установите версию из `package.json` |
+| biome ругается на импорты upstream | Массовые правила | `--assist-enabled=false` |
+| Нет перевода | Ключ только в `en` | Добавьте `ru` |
+| Тест frontend не находит DOM | Нет jsdom | Запускайте через vitest |
+| Go-тест не стартует | Нет Go или Docker | `scripts/test-go.sh` |
+| Compose не валиден | Переменная или отступ | `docker compose config` |
+| Airgap падает на образах | Нет локальных образов | `scripts/build-images.sh` |
+| Кластер не поднимается | Порты или память | Проверьте ресурсы |
+| Контракт падает | Поле не читается агентом | Исправьте политику или агент |
+| Модель не проходит | Метрики хуже | Не выпускайте модель |
+
+## Связанные разделы
+
+- [Архитектура репозитория](/nginxions/architecture-repo)
+- [Модель WAF](/nginxions/waf-model)
+- [Релизы и CI](/nginxions/releases-ci)
+- [ADR](/nginxions/adrs)
+- [Офлайн-матрица](/nginxions/offline-matrix)

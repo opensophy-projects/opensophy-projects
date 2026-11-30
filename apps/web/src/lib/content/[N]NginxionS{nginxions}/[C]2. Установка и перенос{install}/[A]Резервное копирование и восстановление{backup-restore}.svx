@@ -1,0 +1,166 @@
+---
+title: Резервное копирование и восстановление
+description: Какие тома и данные NginxionS копировать, как сделать согласованный бэкап PostgreSQL, проверить архив и восстановить стек.
+keywords: 'NginxionS, резервная копия, backup, restore, postgres-data, secrets, тома, восстановление'
+priority: 13
+---
+
+# Резервное копирование и восстановление
+
+Резервная копия NginxionS — это не только база. Хосты и пользователи лежат в PostgreSQL, сертификаты и ключи PKI — в томе данных, секреты шифрования — в отдельном томе. Если скопировать только базу, зашифрованные ключи CA не расшифруются.
+
+## Что копировать
+
+| Том | Содержимое | Критичность |
+| --- | --- | --- |
+| `nginxions_postgres-data` | Хосты, пользователи, роли, события, аналитика, PKI-записи | Высокая |
+| `nginxions_nginxions-data` | Сертификаты, ключи nginx, WAF-бэкапы, снимки обучения | Высокая |
+| `nginxions_secrets` | Пароль БД, `COOKIE_SECRET`, ключ шифрования ключей, токены | Критическая |
+| `nginxions_crowdsec-conf` | Конфигурация CrowdSec, сгенерированная из GUI | Средняя |
+| `nginxions_crowdsec-data` | База LAPI: алерты, решения, машины | Средняя |
+| `nginxions_appsec-conf` | Обучение агента | Средняя |
+| `nginxions_appsec-localconfig` | `local_policy.yaml` | Средняя |
+| `nginxions_appsec-data`, `appsec-storage`, `appsec-model` | Данные и модель WAF | Средняя |
+| `nginxions_appsec-logs` | Журналы агента | Низкая |
+| `nginxions_clamav-db` | Сигнатуры ClamAV | Низкая |
+| `nginxions_clamav-control` | Служебные файлы ClamAV | Низкая |
+
+<Admonition variant="warning">
+Без тома `secrets` восстановленная база не сможет расшифровать приватные ключи PKI. Храните копию `secrets` отдельно от копии данных и защищайте её как пароль администратора.
+</Admonition>
+
+## Согласованная копия
+
+Для работающего стека лучше сначала сделать дамп базы, затем скопировать файловые тома. Дамп гарантирует целостность PostgreSQL, тогда как копирование каталога на ходу может захватить незавершённую транзакцию.
+
+### Дамп PostgreSQL
+
+```bash
+cd /opt/nginxions
+mkdir -p ~/nginxions-backup
+docker compose -f deploy/compose.yaml exec -T postgres \
+  pg_dump -U nginxions -d nginxions -Fc > ~/nginxions-backup/nginxions-db.dump
+```
+
+Если имя пользователя или базы отличается, посмотрите переменные в `deploy/.env` или `docker compose config`. Дамп не содержит файлов сертификатов и секретов, поэтому копируйте тома отдельно.
+
+### Копия томов
+
+```bash
+cd /opt/nginxions
+for v in nginxions-data secrets crowdsec-conf crowdsec-data \
+         appsec-conf appsec-data appsec-storage appsec-localconfig \
+         appsec-model appsec-logs clamav-db clamav-control; do
+  docker run --rm \
+    -v nginxions_$v:/v:ro \
+    -v ~/nginxions-backup:/b \
+    alpine tar czf /b/$v.tgz -C /v .
+done
+```
+
+Для `postgres-data` используйте дамп, а не копию каталога. Если нужна и физическая копия, остановите стек:
+
+```bash
+docker compose -f deploy/compose.yaml stop
+docker run --rm -v nginxions_postgres-data:/v:ro -v ~/nginxions-backup:/b \
+  alpine tar czf /b/postgres-data.tgz -C /v .
+docker compose -f deploy/compose.yaml start
+```
+
+### Метаданные
+
+Сохраните вместе с копией:
+
+- `deploy/.env` (без секретов, но с версиями и портами);
+- `deploy/compose.yaml`;
+- вывод `docker compose ps`;
+- версию NginxionS;
+- дату и причину копии.
+
+Это ускоряет восстановление и помогает понять, совместим ли архив с текущей версией.
+
+## Проверка копии
+
+Не считайте копию успешной, пока не проверили:
+
+```bash
+ls -lh ~/nginxions-backup
+tar tzf ~/nginxions-backup/nginxions-data.tgz | head
+pg_restore --list ~/nginxions-backup/nginxions-db.dump | head
+```
+
+Для полной проверки разверните тестовый стек на отдельной машине и восстановите копию. Это единственный способ убедиться, что ключи расшифровываются, а хосты применяются.
+
+## Восстановление
+
+### Полное восстановление на чистый сервер
+
+1. Установите ту же или более новую версию NginxionS.
+2. Остановите стек:
+
+```bash
+cd /opt/nginxions
+docker compose -f deploy/compose.yaml down
+```
+
+3. Восстановите файловые тома:
+
+```bash
+for v in nginxions-data secrets crowdsec-conf crowdsec-data \
+         appsec-conf appsec-data appsec-storage appsec-localconfig \
+         appsec-model appsec-logs clamav-db clamav-control; do
+  docker run --rm -v nginxions_$v:/v -v ~/nginxions-backup:/b \
+    alpine tar xzf /b/$v.tgz -C /v
+done
+```
+
+4. Запустите только PostgreSQL:
+
+```bash
+docker compose -f deploy/compose.yaml up -d postgres
+```
+
+5. Восстановите базу:
+
+```bash
+docker compose -f deploy/compose.yaml exec -T postgres \
+  pg_restore -U nginxions -d nginxions --clean --if-exists < ~/nginxions-backup/nginxions-db.dump
+```
+
+6. Запустите весь стек:
+
+```bash
+docker compose -f deploy/compose.yaml up -d
+```
+
+7. Проверьте: вход, хосты, сертификаты, WAF, CrowdSec, события.
+
+<Admonition variant="caution">
+`pg_restore --clean` удаляет объекты в целевой базе. Убедитесь, что восстанавливаете в пустую или тестовую базу, а не в рабочую с новыми данными.
+</Admonition>
+
+### Восстановление только конфигурации
+
+Если нужно вернуть хосты и пользователей, но не события:
+
+1. Восстановите дамп в отдельную базу.
+2. Сравните таблицы хостов и настроек.
+3. Перенесите нужные записи через API или интерфейс.
+
+Прямое редактирование таблиц без понимания схемы опасно: сгенерированные конфиги и WAF-политика могут разойтись с базой.
+
+## Ротация и хранение
+
+- Держите минимум три поколения копий: ежедневную, недельную и месячную.
+- Храните одну копию вне сервера.
+- Шифруйте архивы, если они содержат `secrets`.
+- Ограничьте доступ к каталогу копий.
+- Проверяйте восстановление раз в квартал.
+- Обновляйте копию перед каждым обновлением и крупным изменением.
+
+## Связанные разделы
+
+- [Обновление и откат](/nginxions/update-rollback)
+- [Удаление](/nginxions/uninstall)
+- [Перенос](/nginxions/migration)
+- [Безопасность данных](/nginxions/data-compliance)

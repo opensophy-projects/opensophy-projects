@@ -1,0 +1,404 @@
+---
+title: API
+description: REST API NginxionS: базовый путь, вход по сессии и сервисному токену, формат ошибок, лимиты, группы маршрутов, области хостов и примеры запросов.
+keywords: 'NginxionS, API, REST, Bearer, сервисный токен, сессия, JSON, ошибки, лимиты, endpoints'
+priority: 41
+---
+
+# API
+
+NginxionS предоставляет REST API для интерфейса, автоматизации и внешних интеграций. Часть маршрутов унаследована от совместимого с Nginx Proxy Manager API, часть относится к модулям NginxionS.
+
+**Где:** API работает на том же адресе, что панель: `https://<сервер>:81/api`. Интерактивная документация совместимых маршрутов — `https://<сервер>:81/api/docs`, JSON-схема — `/api/schema`.
+
+## Требования
+
+| Требование | Значение |
+| --- | --- |
+| Транспорт | HTTPS; HTTP панели перенаправляет на HTTPS |
+| Формат | JSON, `Content-Type: application/json` |
+| Кодировка | UTF-8 |
+| Аутентификация | Сессия браузера или сервисный токен |
+| Версия API | Путь фиксирован: `/api/nginxions` и `/api/nginx` |
+| Права | Проверяются на каждом запросе по RBAC |
+
+## Аутентификация
+
+### Сессия браузера
+
+Интерфейс получает подписанную cookie `__Host-Http-token` после входа. Она `HttpOnly`, `Secure`, `SameSite=Strict`. Для запросов из скрипта проще выпустить сервисный токен, чем копировать cookie.
+
+### Сервисный токен
+
+1. Откройте **Администрирование → Роли → Сервисные API-токены**.
+2. Нажмите **Выпустить**.
+3. Укажите название, роли и срок от 1 до 365 дней.
+4. Скопируйте секрет: он показывается один раз и начинается с `nxs_svc_`.
+
+Запрос:
+
+```http
+GET /api/nginx/proxy-hosts HTTP/1.1
+Host: nginx.example.com:81
+Authorization: Bearer nxs_svc_...
+Accept: application/json
+```
+
+Токен:
+
+- использует права назначенных ролей, проверяемые при каждом запросе;
+- не может получить роль Administrator;
+- не создаёт сессию;
+- не управляет пользователями, ролями и токенами;
+- не скачивает архив TLS с приватным ключом;
+- не загружает модель агента;
+- для глобальных данных требует область «все хосты».
+
+<Admonition variant="warning">
+Сервисный токен — полноценный ключ доступа. Храните его в менеджере секретов, передавайте только по HTTPS и отзывайте сразу после ротации. В журнале аудита операции по токену помечены `service_token_id`.
+</Admonition>
+
+## Формат ответа
+
+Успешный ответ — объект или массив JSON. Коды:
+
+| Код | Значение |
+| --- | --- |
+| `200` | Успех |
+| `201` | Создано |
+| `202` | Принято, операция выполняется |
+| `204` | Нет тела, обычно `OPTIONS` |
+| `400` | Неверные данные или параметры |
+| `401` | Нет или истекла аутентификация |
+| `403` | Недостаточно прав |
+| `404` | Объект не найден или вне области |
+| `429` | Превышен лимит запросов |
+| `500` | Внутренняя ошибка |
+
+Ошибка:
+
+```json
+{
+  "error": {
+    "code": 403,
+    "message": "Permission Denied"
+  }
+}
+```
+
+У некоторых ошибок входа есть `message_i18n`. Внутренние ошибки не раскрывают стек и детали базы.
+
+## Лимиты
+
+| Группа маршрутов | Лимит на адрес клиента |
+| --- | --- |
+| Панель и сервисный API | 1200 запросов в минуту |
+| Выдача секретов и действия от имени пользователя | 30 запросов в минуту |
+| API узла | 300 запросов в минуту |
+| Обучение узла | 6000 запросов в минуту |
+
+При превышении сервер отвечает `429` и заголовками `RateLimit-*`. Лимит считается по IPv6-подсети `/48`.
+
+## Области хостов
+
+Права роли могут ограничивать объекты:
+
+- `all` — все хосты;
+- `own` — созданные пользователем;
+- `hosts` — свои и явно выбранные.
+
+Область не выдаёт права: она сужает набор объектов, к которым применяются уже разрешённые действия. Запрос хоста вне области возвращает `404`, а не `403`, чтобы не раскрывать существование объекта.
+
+## Совместимые маршруты
+
+Эти маршруты обслуживают хосты, списки доступа и TLS-сертификаты:
+
+| Ресурс | Путь | Методы |
+| --- | --- | --- |
+| Прокси-хосты | `/api/nginx/proxy-hosts` | `GET`, `POST` |
+| Прокси-хост | `/api/nginx/proxy-hosts/{id}` | `GET`, `PUT`, `DELETE` |
+| Включение и выключение | `/api/nginx/proxy-hosts/{id}/enable`, `/disable` | `POST` |
+| Редиректы | `/api/nginx/redirection-hosts` | `GET`, `POST` |
+| 404-хосты | `/api/nginx/dead-hosts` | `GET`, `POST` |
+| Потоки | `/api/nginx/streams` | `GET`, `POST` |
+| Списки доступа | `/api/nginx/access-lists` | `GET`, `POST` |
+| Сертификаты | `/api/nginx/certificates` | `GET`, `POST` |
+| Проверка сертификата | `/api/nginx/certificates/validate` | `POST` |
+| Загрузка сертификата | `/api/nginx/certificates/{id}/upload` | `POST` |
+| Скачивание с ключом | `/api/nginx/certificates/{id}/download` | `GET` |
+
+Дополнительные параметры совместимых маршрутов:
+
+- `?expand=owner,access_list,certificate` — развернуть связи;
+- `?limit` и `?offset` — постранично там, где поддерживается;
+- `?query` — поиск по имени.
+
+## Маршруты NginxionS
+
+### Обзор и события
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/analytics` | Сводка аналитики |
+| `GET /api/nginxions/analytics/traffic` | Трафик по времени |
+| `GET /api/nginxions/analytics/requests` | Журнал запросов |
+| `GET /api/nginxions/analytics/requests/export` | Экспорт запросов |
+| `GET /api/nginxions/analytics/hosts` | Разбивка по хостам |
+| `GET /api/nginxions/events` | События безопасности |
+| `GET /api/nginxions/events/{id}` | Одно событие с исходным JSON |
+| `GET /api/nginxions/events/export` | Экспорт событий |
+| `GET/PUT /api/nginxions/events/settings` | Хранение событий |
+| `GET /api/nginxions/geo` | Доступность GeoIP |
+| `GET /api/nginxions/system/geoip` | База GeoIP |
+
+### Хосты и история
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/hosts/changes` | История изменений хостов |
+| `GET /api/nginxions/hosts/changes/{type}/{id}` | История одного хоста |
+| `GET /api/nginxions/hosts/upstreams` | TCP-проверка апстримов |
+
+### WAF
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET/PUT /api/nginxions/waf` | Состояние и общие настройки WAF |
+| `GET /api/nginxions/waf/hosts` | Политики хостов |
+| `GET/PUT /api/nginxions/waf/hosts/{host_id}` | Политика хоста |
+| `GET/POST/PUT /api/nginxions/waf/hosts/{host_id}/trial` | Пробный режим |
+| `GET /api/nginxions/waf/hosts/{host_id}/simulate` | Пробный прогон |
+| `GET/PUT /api/nginxions/waf/hosts/{host_id}/code` | YAML хоста |
+| `GET/PUT /api/nginxions/waf/agent` | Настройки агента |
+| `GET /api/nginxions/waf/agent/metrics` | Метрики агента |
+| `PUT/DELETE /api/nginxions/waf/agent/model` | Загрузить или удалить модель |
+| `POST /api/nginxions/waf/agent/model/previous` | Вернуть прежнюю модель |
+| `GET/PUT /api/nginxions/waf/files` | File Security |
+| `PUT /api/nginxions/waf/files/signatures/{name}` | Загрузить сигнатуры ClamAV |
+| `GET/POST /api/nginxions/waf/policy/objects` | Объекты политики |
+| `GET/PUT/DELETE /api/nginxions/waf/policy/objects/{id}` | Один объект |
+| `GET/PUT /api/nginxions/waf/policy/default` | Базовая политика |
+| `POST /api/nginxions/waf/policy/preview` | Проверка и diff |
+| `POST /api/nginxions/waf/policy/apply` | Применить |
+| `GET /api/nginxions/waf/policy/versions` | Версии |
+| `POST /api/nginxions/waf/policy/versions/{id}/rollback` | Откат |
+| `GET /api/nginxions/waf/policy/export` | Экспорт |
+| `POST /api/nginxions/waf/policy/import` | Импорт |
+| `GET/PUT /api/nginxions/waf/policy/custom` | Экспертный YAML |
+| `POST /api/nginxions/waf/policy/custom/check` | Проверка YAML |
+| `POST /api/nginxions/waf/policy/custom/{id}/rollback` | Откат экспертного YAML |
+| `GET /api/nginxions/waf/policy/schemas` | Файлы OpenAPI |
+| `DELETE/GET/PUT /api/nginxions/waf/policy/schemas/{name}` | Один файл |
+
+### Обучение
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/learning/queue` | Очередь разметки |
+| `GET /api/nginxions/learning/events/{id}/group` | Группа события |
+| `GET /api/nginxions/learning/groups/{key}` | Одна группа |
+| `GET/POST /api/nginxions/learning/labels` | Разметка |
+| `DELETE /api/nginxions/learning/labels/{id}` | Отменить разметку |
+| `GET /api/nginxions/learning/hosts` | Готовность хостов |
+| `GET /api/nginxions/learning/hosts/{id}/learned` | Что выучено |
+| `GET/POST /api/nginxions/learning/snapshots` | Снимки |
+| `POST /api/nginxions/learning/snapshots/upload` | Загрузить снимок |
+| `POST /api/nginxions/learning/snapshots/{id}/restore` | Восстановить |
+| `GET /api/nginxions/learning/snapshots/{id}/download` | Скачать |
+| `DELETE /api/nginxions/learning/snapshots/{id}` | Удалить |
+| `GET/POST /api/nginxions/learning/profiles` | Профили |
+| `POST /api/nginxions/learning/profiles/upload` | Загрузить профиль |
+| `POST /api/nginxions/learning/profiles/{id}/apply` | Применить |
+| `GET /api/nginxions/learning/profiles/{id}/download` | Скачать |
+| `GET/PUT/DELETE /api/nginxions/learning/profiles/{id}` | Профиль |
+
+### PKI и mTLS
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/pki` | Обзор PKI |
+| `PUT /api/nginxions/pki/settings` | Настройки |
+| `POST /api/nginxions/pki/cas` | Создать CA |
+| `POST /api/nginxions/pki/cas/import` | Импортировать CA |
+| `GET/PUT/DELETE /api/nginxions/pki/cas/{id}` | CA |
+| `POST /api/nginxions/pki/cas/{id}/export` | Экспорт ключа CA |
+| `POST /api/nginxions/pki/cas/{id}/revoke` | Отозвать CA |
+| `POST /api/nginxions/pki/certs` | Выпустить сертификат |
+| `POST /api/nginxions/pki/certs/revoke` | Отозвать |
+| `POST /api/nginxions/pki/certs/delete` | Скрыть и отозвать |
+| `PUT /api/nginxions/pki/certs/{id}` | Заметка |
+| `POST /api/nginxions/pki/certs/{id}/renew` | Перевыпустить |
+| `POST /api/nginxions/pki/certs/{id}/download` | Скачать `.p12` или PEM |
+| `GET/POST /api/nginxions/pki/certs/{id}/links` | Одноразовые ссылки |
+| `DELETE /api/nginxions/pki/links/{id}` | Удалить ссылку |
+| `GET /api/nginxions/mtls` | Хосты с mTLS |
+| `GET/PUT /api/nginxions/mtls/{type}/{host_id}` | Настройки mTLS хоста |
+| `POST /api/nginxions/mtls/{type}/{host_id}/enable` | Включить в один шаг |
+
+Публичные маршруты без входа: CRL, OCSP, продление по ссылке и скачивание `.p12`:
+
+- `GET /api/nginxions/pki/public/crl/{file}`;
+- `POST /api/nginxions/pki/public/ocsp/{ca}`;
+- `GET /api/nginxions/pki/public/ocsp/{ca}/{request}`;
+- `POST /api/nginxions/pki/public/renew`;
+- `GET /api/nginxions/pki/public/download/{token}`.
+
+### CrowdSec
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/crowdsec` | Обзор |
+| `GET/PUT /api/nginxions/crowdsec/settings` | Настройки |
+| `GET/PUT /api/nginxions/crowdsec/settings/code` | Файлы настроек |
+| `POST /api/nginxions/crowdsec/apply` | Применить |
+| `GET /api/nginxions/crowdsec/alerts` | Алерты |
+| `GET /api/nginxions/crowdsec/alerts/{id}` | Один алерт |
+| `GET/POST /api/nginxions/crowdsec/decisions` | Решения |
+| `POST /api/nginxions/crowdsec/decisions/delete` | Снять решения |
+| `GET /api/nginxions/crowdsec/registry` | Машины и баунсеры |
+| `DELETE /api/nginxions/crowdsec/registry/{kind}/{name}` | Удалить устаревшую запись |
+| `GET /api/nginxions/crowdsec/metrics` | Метрики |
+| `GET/POST /api/nginxions/crowdsec/hub` | Hub |
+| `POST /api/nginxions/crowdsec/hub/upgrade` | Обновить |
+| `POST /api/nginxions/crowdsec/hub/online` | Онлайн-индекс |
+| `POST /api/nginxions/crowdsec/hub/snapshot` | Снимок |
+| `GET/POST /api/nginxions/crowdsec/blocklists` | Блок-листы |
+| `DELETE/PUT /api/nginxions/crowdsec/blocklists/{id}` | Один блок-лист |
+| `POST /api/nginxions/crowdsec/blocklists/{id}/sync` | Синхронизировать |
+| `PUT /api/nginxions/crowdsec/share` | Обмен решениями |
+| `GET /api/nginxions/crowdsec/hosts` | Хосты CrowdSec |
+| `PUT /api/nginxions/crowdsec/hosts/{type}/{id}` | Исключение хоста |
+
+### Узлы
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET/POST /api/nginxions/nodes` | Список и добавление |
+| `DELETE/PUT /api/nginxions/nodes/{id}` | Удаление и изменение |
+| `POST /api/nginxions/nodes/{id}/code` | Новый код |
+| `GET /api/nginxions/nodes/{id}/logs` | Логи узла |
+| `PUT /api/nginxions/nodes/{id}/canary` | Канарейка |
+| `GET/PUT /api/nginxions/nodes/{id}/packages` | Пакеты |
+| `PUT /api/nginxions/nodes/{id}/drain` | Drain |
+| `POST /api/nginxions/nodes/{id}/command` | Команда |
+| `GET/PUT /api/nginxions/nodes/{id}/hosts` | Хосты узла |
+| `POST /api/nginxions/nodes/{id}/revoke` | Отключить |
+| `GET /api/nginxions/nodes/cluster-learning` | Общее обучение |
+| `GET /api/nginxions/nodes/rollout` | План выкатки |
+| `GET /api/nginxions/nodes/label-hosts` | Хосты по меткам |
+| `PUT /api/nginxions/nodes/label-hosts/{label}` | Назначить метку |
+| `GET/PUT /api/nginxions/nodes/staged` | Поэтапная выкатка |
+| `POST /api/nginxions/nodes/staged/promote` | Выкатить на все |
+| `GET/PUT /api/nginxions/cluster/member` | Подключение к менеджеру |
+| `GET/PUT /api/nginxions/cluster/learning` | Обучение узлов |
+
+Маршруты узла без входа (аутентификация токеном узла и mTLS-сертификатом) перечислены в разделе [Протокол узлов](/nginxions/node-protocol).
+
+### Пользователи, роли, токены
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/rbac/model` | Ресурсы, действия, встроенные роли |
+| `GET /api/nginxions/rbac/me` | Права текущего пользователя |
+| `GET/POST /api/nginxions/rbac/roles` | Роли |
+| `GET/PUT/DELETE /api/nginxions/rbac/roles/{id}` | Одна роль |
+| `GET /api/nginxions/rbac/users` | Пользователи |
+| `PUT /api/nginxions/rbac/users/{id}` | Роли пользователя |
+| `GET/PUT /api/nginxions/rbac/oidc` | OIDC |
+| `GET/POST /api/nginxions/rbac/service-tokens` | Сервисные токены |
+| `PUT/DELETE /api/nginxions/rbac/service-tokens/{id}` | Один токен |
+
+### Уведомления, сервисы, система
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/notifications` | Каналы, правила, журнал |
+| `POST /api/nginxions/notifications/channels` | Создать канал |
+| `PUT/DELETE /api/nginxions/notifications/channels/{id}` | Канал |
+| `POST /api/nginxions/notifications/channels/{id}/test` | Тест |
+| `POST /api/nginxions/notifications/rules` | Создать правило |
+| `PUT/DELETE /api/nginxions/notifications/rules/{id}` | Правило |
+| `GET /api/nginxions/services` | Сервисы стека |
+| `GET /api/nginxions/services/{name}` | Один сервис |
+| `GET /api/nginxions/services/{name}/logs` | Логи |
+| `POST /api/nginxions/services/{name}/restart` | Перезапуск |
+| `GET /api/nginxions/apps` | Приложения в сетях |
+| `GET /api/nginxions/diagnostics` | Архив диагностики |
+| `POST /api/nginxions/nginx/regenerate` | Пересоздать конфигурацию |
+| `GET/PUT /api/nginxions/system/settings` | Настройки окружения |
+| `POST /api/nginxions/system/settings/apply` | Перезапуск с настройками |
+| `GET/PUT /api/nginxions/system/release` | Версия и автообновление |
+| `POST /api/nginxions/system/release/check` | Проверить обновления |
+| `GET/POST/DELETE /api/nginxions/system/geoip` | База GeoIP |
+| `GET/DELETE /api/nginxions/system/migration` | Перенос |
+| `POST /api/nginxions/system/migration/upload` | Загрузить архив |
+| `POST /api/nginxions/system/migration/connect` | Подключиться к панели |
+| `POST /api/nginxions/system/migration/apply` | Применить перенос |
+| `GET /api/nginxions/audit` | Журнал аудита |
+| `GET /api/nginxions/audit/export` | Экспорт аудита |
+
+### ACME и сертификаты
+
+| Метод и путь | Назначение |
+| --- | --- |
+| `GET /api/nginxions/certificates` | Сертификаты и сроки |
+| `GET /api/nginxions/certificates/terms` | Правила предупреждения |
+| `GET/POST /api/nginxions/acme/servers` | ACME-серверы |
+| `GET/PUT/DELETE /api/nginxions/acme/servers/{id}` | Один сервер |
+| `POST /api/nginxions/acme/servers/{id}/default` | Сделать сервером по умолчанию |
+| `GET /api/nginxions/acme/lego/dns-providers` | DNS-провайдеры |
+| `GET /api/nginxions/acme/lego/dns-providers/{code}` | Один провайдер |
+| `POST /api/nginxions/acme/csr/check` | Проверить CSR |
+| `POST /api/nginxions/acme/csr` | Выпуск по CSR |
+| `GET /api/nginxions/acme/last-log` | Лог последнего выпуска |
+
+## Примеры
+
+### Список хостов
+
+```bash
+curl -sk https://nginx.example.com:81/api/nginx/proxy-hosts \
+  -H "Authorization: Bearer $NXS_TOKEN" \
+  -H 'Accept: application/json'
+```
+
+### Бан IP в CrowdSec
+
+```bash
+curl -sk -X POST https://nginx.example.com:81/api/nginxions/crowdsec/decisions \
+  -H "Authorization: Bearer $NXS_TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"ip":"203.0.113.10","duration":"4h","reason":"manual"}'
+```
+
+Точный набор полей зависит от операции: интерфейс использует те же маршруты, поэтому пример тела можно снять в DevTools браузера.
+
+### Проверка прав
+
+```bash
+curl -sk https://nginx.example.com:81/api/nginxions/rbac/me \
+  -H "Authorization: Bearer $NXS_TOKEN"
+```
+
+**Ожидаемый результат:** JSON с ресурсами и действиями, доступными токену. Если ответ `401`, проверьте формат заголовка; `403` — роли не хватает нужного действия.
+
+## Типичные ошибки
+
+| Симптом | Причина | Решение |
+| --- | --- | --- |
+| `401 Invalid or expired service token` | Токен отозван, истёк или неверный префикс | Выпустите новый токен |
+| `403 Permission Denied` | У роли нет действия | Добавьте право или роль |
+| `404 Not Found` | Объект вне области или не существует | Проверьте область роли и ID |
+| `400 ValidationError` | Неверное поле или тип | Сверьте тело с интерфейсом |
+| `429` | Превышен лимит | Снизьте частоту, используйте пакетные операции |
+| `500 Internal Error` | Ошибка сервера | Смотрите диагностику и журнал |
+| Токен не подходит к пользователям | Это запрещено | Используйте сессию администратора |
+| Скачивание сертификата с ключом не работает | Требуется браузерная сессия | Скачайте через интерфейс |
+
+## Связанные разделы
+
+- [Матрица прав](/nginxions/permissions-matrix)
+- [Роли и права](/nginxions/roles)
+- [Протокол узлов](/nginxions/node-protocol)
+- [Ограничения и лимиты](/nginxions/limits)
+- [Модель безопасности](/nginxions/security-model)

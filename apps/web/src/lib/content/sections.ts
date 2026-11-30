@@ -2,7 +2,7 @@ import type { ContentItem, ContentSectionLink, ContentSectionConfig } from '$lib
 import { parseNamedContentPath } from '$lib/content/naming';
 import { mergeSectionUiConfig, type SectionUiConfig } from '$lib/config/content-ui';
 import type { ContentFrontmatter } from '$lib/content/frontmatter';
-import { getCustomPage } from '$lib/content/custom-pages';
+import { getCustomPage, standaloneSectionRoots } from '$lib/content/custom-pages';
 import {
 	flattenNavigationToManifest,
 	getAdjacentItems,
@@ -338,13 +338,21 @@ export function getContentSectionUiConfig(sectionId: ContentSectionId): SectionU
 	return mergeSectionUiConfig(section?.ui);
 }
 
+function sectionHref(sectionId: ContentSectionId) {
+	const first = contentManifests[sectionId]?.[0];
+	if (standaloneSectionRoots.has(sectionId) && first) {
+		return getHref(basePathFor(sectionId), first.slug);
+	}
+	return basePathFor(sectionId);
+}
+
 export function getContentSectionLinks(order: ContentSectionId[] = contentSectionOrder) {
 	return order.map((sectionId): ContentSectionLink => {
 		const section = contentSectionsById[sectionId];
 		return {
 			 
 			label: section?.label ?? sectionId,
-			href: basePathFor(sectionId),
+			href: sectionHref(sectionId),
 			 
 			description: section?.description
 		};

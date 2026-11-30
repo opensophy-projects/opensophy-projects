@@ -230,6 +230,20 @@
 					paginationConfig={sectionUi.pagination}
 					enabled={showPagination}
 				/>
+
+				{#if sectionId === 'nginxions'}
+					<p class="mt-6 text-sm text-foreground-muted">
+						<a
+							class="font-medium text-foreground underline underline-offset-4 hover:text-foreground-muted"
+							href="https://deepwiki.com/opensophy-projects/NginxionS"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Спроси ИИ
+						</a>
+						— ответы по исходному коду и архитектуре NginxionS.
+					</p>
+				{/if}
 			</div>
 		</section>
 	{/snippet}

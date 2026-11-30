@@ -1,0 +1,133 @@
+---
+title: Матрица прав
+description: Полная матрица RBAC NginxionS: ресурсы, действия, встроенные роли Administrator, Operator, Security Analyst, Viewer и области.
+keywords: 'NginxionS, матрица прав, RBAC, ресурсы, действия, роли, области, permissions'
+priority: 38
+---
+
+# Матрица прав
+
+Справочник перечисляет все ресурсы, действия и права встроенных ролей. Используйте его при создании собственных ролей и проверке доступа.
+
+## Ресурсы и действия
+
+| Ресурс | Действия | Что открывает |
+| --- | --- | --- |
+| `proxy_hosts` | view, manage | Прокси-хосты |
+| `redirection_hosts` | view, manage | Редиректы |
+| `streams` | view, manage | TCP/UDP-потоки |
+| `dead_hosts` | view, manage | 404-хосты |
+| `access_lists` | view, manage | Списки доступа |
+| `certificates` | view, manage | TLS-сертификаты |
+| `pki` | view, manage, issue, revoke, export_key | CA, клиентские сертификаты, CRL |
+| `waf_policy` | view, manage, apply | Политика WAF |
+| `waf_events` | view | События WAF |
+| `waf_learning` | view, label, sync | Обучение и разметка |
+| `analytics` | view | Аналитика трафика |
+| `crowdsec` | view, decide, manage | CrowdSec, баны, настройки |
+| `notifications` | view, manage | Каналы и правила |
+| `services` | view, manage | Сервисы стека |
+| `users` | view, manage | Пользователи |
+| `roles` | view, manage | Роли и токены |
+| `settings` | view, manage | Настройки |
+| `audit_log` | view | Журнал аудита |
+| `nodes` | view, manage | Узлы |
+
+Правило: любое действие, кроме `view`, добавляет `view`.
+
+## Встроенные роли
+
+Обозначения: **A** — Administrator, **O** — Operator, **S** — Security Analyst, **V** — Viewer.
+
+| Ресурс | A | O | S | V |
+| --- | --- | --- | --- | --- |
+| proxy_hosts | manage | manage | view | view |
+| redirection_hosts | manage | manage | view | view |
+| streams | manage | manage | view | view |
+| dead_hosts | manage | manage | view | view |
+| access_lists | manage | manage | view | view |
+| certificates | manage | manage | view | view |
+| pki | все | view, issue, revoke | view | view |
+| waf_policy | все | manage, apply | manage, apply | view |
+| waf_events | view | view | view | view |
+| waf_learning | все | view | все | view |
+| analytics | view | view | view | view |
+| crowdsec | все | все | все | view |
+| notifications | manage | view | view | view |
+| services | manage | manage | — | view |
+| users | manage | — | — | — |
+| roles | manage | — | — | — |
+| settings | manage | — | — | — |
+| audit_log | view | view | view | — |
+| nodes | manage | view | view | view |
+
+Точный состав встроенных ролей задаётся кодом и обновляется вместе с NginxionS. Интерфейс показывает его в редакторе роли.
+
+## Области
+
+| Область | Действие |
+| --- | --- |
+| `all` | Все хосты всех типов |
+| `own` | Хосты, созданные пользователем |
+| `hosts` | Свои плюс явно выбранные |
+
+Если у пользователя несколько ролей:
+
+- `all` побеждает;
+- `hosts` добавляют объекты;
+- `own` действует, если нет `all`.
+
+Область не расширяет права: она ограничивает объекты, к которым применяются уже выданные действия.
+
+## Примеры ролей
+
+### Только просмотр событий
+
+- `waf_events:view`
+- `analytics:view`
+- область `all`
+
+### Дежурный безопасник
+
+- `waf_policy:view`, `waf_events:view`, `waf_learning:view`
+- `crowdsec:decide`
+- `analytics:view`
+- `audit_log:view`
+
+### Администратор хостов
+
+- все действия по хостам и спискам доступа;
+- `certificates:manage`;
+- `pki:view`;
+- без `users`, `roles`, `settings`.
+
+### Автоматизация сертификатов
+
+- `pki:issue`
+- `pki:revoke`
+- `pki:view`
+
+Сервисный токен с этими правами и коротким сроком.
+
+## Ограничения делегирования
+
+- Нельзя выдать право, которого нет у вас.
+- Нельзя создать роль с несуществующим действием.
+- Нельзя удалить последнего администратора.
+- Нельзя удалить роль, если это оставит пользователей без входа.
+- Встроенные роли не удаляются.
+
+## Проверка доступа
+
+1. Создайте тестового пользователя с ролью.
+2. Войдите в отдельном окне.
+3. Проверьте меню.
+4. Откройте прямой URL запрещённого раздела — должен быть отказ.
+5. Выполните запрещённый запрос к API — должен быть `403`.
+
+## Связанные разделы
+
+- [Роли и права](/nginxions/roles)
+- [Пользователи](/nginxions/users)
+- [API](/nginxions/api)
+- [Модель безопасности](/nginxions/security-model)

@@ -29,7 +29,6 @@
 		'mTLS',
 		'PKI',
 		'Nginx Proxy Manager',
-		'NPMplus',
 		'self-hosted',
 		'open source'
 	];
@@ -44,7 +43,7 @@
 		operatingSystem: 'Linux, Docker',
 		url: `${origin}/nginxions`,
 		downloadUrl: nginxionsLinks.github,
-		softwareRequirements: 'Docker Engine 26+, Docker Compose 2.23+',
+		softwareRequirements: 'Docker Engine 28+, Docker Compose 2.23+',
 		creativeWorkStatus: 'В разработке',
 		offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 		featureList: nginxionsFeatures.map((f) => f.name),
@@ -72,7 +71,8 @@
 			</p>
 			<p class="hero-desc">{product.description}</p>
 			<div class="actions">
-				<a class="btn btn-primary" href={nginxionsLinks.github} target="_blank" rel="noopener noreferrer">
+				<a class="btn btn-primary" href="/nginxions/overview">Открыть документацию</a>
+				<a class="btn" href={nginxionsLinks.github} target="_blank" rel="noopener noreferrer">
 					<LogoGithub size={16} /> Открыть на GitHub
 				</a>
 			</div>
