@@ -15,7 +15,7 @@
 	const product = flagshipProducts.nginxions;
 	const title = 'NginxionS — прокси и платформа защиты приложений с ML-WAF | opensophy';
 	const description =
-		'NginxionS — open-source обратный прокси на nginx со встроенной защитой: WAF на машинном обучении (open-appsec), CrowdSec, свой центр сертификации и mTLS, аналитика трафика и роли. Работает без облака.';
+		'NginxionS — open-source обратный прокси на nginx со встроенной защитой: WAF на машинном обучении (open-appsec), CrowdSec, свой центр сертификации и mTLS, аналитика трафика и роли. Не требует обязательных SaaS-интеграций.';
 	const keywords = [
 		'NginxionS',
 		'обратный прокси',
