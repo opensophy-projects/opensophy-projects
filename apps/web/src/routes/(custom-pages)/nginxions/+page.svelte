@@ -8,8 +8,7 @@
 	import {
 		flagshipProducts,
 		nginxionsFeatures,
-		nginxionsLinks,
-		nginxionsPrinciples
+		nginxionsLinks
 	} from '$lib/config/products';
 	import { contactsState } from '$lib/stores/contacts.svelte';
 
@@ -94,20 +93,6 @@
 						<h3 class="feature-name">{feature.name}</h3>
 						<p class="feature-text">{feature.text}</p>
 					</div>
-				</li>
-			{/each}
-		</ul>
-	</section>
-
-	<!-- ─── Принципы ─── -->
-	<section class="block" aria-labelledby="principles-title">
-		<p class="section-label"><Badge variant="default">Принципы</Badge></p>
-		<h2 id="principles-title" class="block-title">Как устроен NginxionS</h2>
-		<ul class="principles">
-			{#each nginxionsPrinciples as principle (principle.name)}
-				<li class="principle">
-					<h3 class="feature-name">{principle.name}</h3>
-					<p class="feature-text">{principle.text}</p>
 				</li>
 			{/each}
 		</ul>
@@ -294,22 +279,6 @@
 		color: var(--foreground-muted);
 	}
 
-	/* ─── Принципы ─── */
-	.principles {
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1rem clamp(1.5rem, 3vw, 3rem);
-		margin: clamp(1.75rem, 3vw, 2.5rem) 0 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.principle {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
-	}
-
 	.cta {
 		padding-bottom: clamp(4rem, 8vw, 7rem);
 		text-align: center;
@@ -338,8 +307,7 @@
 	}
 
 	@media (max-width: 767px) {
-		.features,
-		.principles {
+		.features {
 			grid-template-columns: 1fr;
 		}
 

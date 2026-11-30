@@ -8,7 +8,6 @@
   import Terminal from "$lib/components/ui-registry/Terminal.svelte";
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import NginxionsSection from "$lib/components/home/NginxionsSection.svelte";
   import ProductsPanel from "$lib/components/home/ProductsPanel.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
@@ -284,18 +283,9 @@
     </div>
   </section>
 
-  <!-- About us -->
-  <section class="section-block about-us-section w-full max-w-6xl mx-auto px-4" aria-label="О нас">
-    <p class="section-overline"><Badge variant="accent">О нас</Badge></p>
-    <p class="about-us-copy">
-      <span class="text-foreground">Opensophy — это команда специалистов в области информационной безопасности и разработки.</span>
-      Мы оказываем услуги по внедрению
-      <span class="text-accent">DevSecOps, автоматизации процессов и настройке инфраструктуры</span>, а также разрабатываем программное обеспечение и создаем образовательный контент.
-    </p>
-  </section>
-
   <!-- Services showcase -->
-  <section class="component-showcase" aria-label="Наши направления">
+  <section class="component-showcase" aria-label="О нас">
+    <h2 class="section-overline"><Badge variant="accent">О нас</Badge></h2>
     <div class="component-grid">
       <article class="component-cell">
         <div class="component-visual component-visual-shield">
@@ -305,7 +295,7 @@
           <h2>Автоматическая защита бизнеса</h2>
           <p>
             <span class="text-strong">Настраиваем систему так, чтобы она сама проверяла код и настройки</span>
-            <span class="text-accent">на каждом этапе.</span> Наш WAF на базе ИИ учится распознавать новые атаки и блокирует их автоматически.
+            <span class="text-accent">на каждом этапе.</span> Используем машинное обучение для обнаружения новых угроз и автоматического блокирования атак.
           </p>
         </div>
       </article>
@@ -328,7 +318,7 @@
         <div class="component-copy">
           <h2>Создаем цифровые продукты и чиним техническую часть</h2>
           <p>
-            <span class="text-strong">Разрабатываем сайты и внутренние инструменты, настраиваем серверы и устраняем сбои.</span> Если система тормозит или не запускается —
+            <span class="text-strong">Разрабатываем платформы и внутренние инструменты, настраиваем серверы и устраняем сбои.</span> Если система тормозит или не запускается —
             <span class="text-accent">найдём причину и наладим работу.</span>
           </p>
         </div>
@@ -352,10 +342,7 @@
     </div>
   </section>
 
-  <!-- Продукты: NginxionS -->
-  <NginxionsSection />
-
-  <!-- Продукты: os.ui · os.mtls · os.docs -->
+  <!-- Продукты -->
   <ProductsPanel />
 
   <!-- Contacts -->
@@ -767,20 +754,7 @@
   }
 
   /* ─── About us ─────────────────────────────────────────────── */
-  .about-us-section {
-    padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
-  }
 
-  .about-us-copy {
-    margin: 0 auto;
-    max-width: 100%;
-    text-align: center;
-    color: var(--foreground-muted);
-    font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -0.02em;
-  }
 
   /* ─── Component showcase ─────────────────────────────────── */
   .component-showcase {

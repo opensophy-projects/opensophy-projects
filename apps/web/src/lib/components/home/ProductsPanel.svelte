@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
+	import { flagshipProducts } from '$lib/config/products';
 	import DocumentMultiple_01 from 'carbon-icons-svelte/lib/DocumentMultiple_01.svelte';
+	import IbmCloudGateKeeper from "carbon-icons-svelte/lib/IbmCloudGateKeeper.svelte";
 	import Network_3 from 'carbon-icons-svelte/lib/Network_3.svelte';
 	import QHintonPlot from 'carbon-icons-svelte/lib/QHintonPlot.svelte';
 	import Badge from '$lib/components/ui-registry/Badge.svelte';
 
-	/** Раздел «Продукты»: акцентная панель с карточками ui · mtls · docs. */
+	/** Раздел «Продукты»: акцентная панель с карточками продуктов. */
 	type Project = {
 		title: string;
 		description: string;
@@ -14,6 +16,12 @@
 	};
 
 	const projects: Project[] = [
+		{
+			title: flagshipProducts.nginxions.name,
+			icon: IbmCloudGateKeeper,
+			description: flagshipProducts.nginxions.description,
+			href: flagshipProducts.nginxions.href
+		},
 		{
 			title: 'os.ui',
 			icon: QHintonPlot,
@@ -107,10 +115,10 @@
 		text-transform: uppercase;
 	}
 
-	/* ui · mtls · docs — одна линия */
+	/* Карточки продуктов */
 	.projects-grid {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 0.75rem;
 		max-width: 80rem;
 		margin: 0 auto;
