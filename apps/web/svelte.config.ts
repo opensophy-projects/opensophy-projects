@@ -266,6 +266,7 @@ const highlighter = await createHighlighter({
 		'markdown',
 		'text',
 		'html',
+		'http',
 		'ini',
 		'md',
 		'powershell',
@@ -289,7 +290,10 @@ const mdsvexOptions = {
 	rehypePlugins: [tableCellFormatter, markdownFeatureFormatter, rehypeSlug, rehypeKatex],
 	highlight: {
 		highlighter: (code: string, lang: string | null = 'text') => {
-			const safeLang = lang ?? 'text';
+			const requestedLang = lang?.trim().toLowerCase() || 'text';
+			const safeLang = highlighter.getLoadedLanguages().includes(requestedLang)
+				? requestedLang
+				: 'text';
 			const lightHtml = escapeSvelte(
 				highlighter.codeToHtml(code, {
 					lang: safeLang,
