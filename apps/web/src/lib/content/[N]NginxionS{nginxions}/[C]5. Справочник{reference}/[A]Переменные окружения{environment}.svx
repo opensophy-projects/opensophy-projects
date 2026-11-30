@@ -1,0 +1,162 @@
+---
+title: Переменные окружения
+description: Bootstrap-переменные deploy/.env и настройки NginxionS из GUI: приоритет, runtime.env, порты, лимиты, версии и перезапуск.
+keywords: 'NginxionS, переменные окружения, env, deploy/.env, runtime.env, GUI, порты, лимиты'
+priority: 37
+---
+
+# Переменные окружения
+
+NginxionS разделяет настройки на три класса:
+
+- **Bootstrap** — нужны до запуска backend: порты, адреса, пароль БД, секреты;
+- **GUI** — хранятся в базе и меняются в интерфейсе;
+- **Фиксированные** — задаёт сам NginxionS ради local-first.
+
+После `docker compose up -d` администратор не должен править compose-файл: всё, что можно, меняется в панели.
+
+## Приоритет
+
+1. Значение в базе (`system.env`) — если задано.
+2. Значение в `deploy/.env`.
+3. Значение по умолчанию в `compose.yaml`.
+
+GUI-настройки backend пишет в `/data/nginxions/runtime.env`. Скрипт запуска принимает только известные имена и проверяет формат: неверная строка не может остановить контейнер.
+
+## Bootstrap-переменные
+
+| Переменная | По умолчанию | Назначение |
+| --- | --- | --- |
+| `NGINXIONS_REGISTRY` | `docker.io/opensophy` | Реестр образов |
+| `NGINXIONS_VERSION` | `develop` | Тег образов |
+| `NGINXIONS_HTTP_PORT` | `80` | Внешний HTTP |
+| `NGINXIONS_HTTPS_PORT` | `443` | Внешний HTTPS и UDP |
+| `NGINXIONS_ADMIN_PORT` | `81` | Панель |
+| `NGINXIONS_BIND_IP` | `0.0.0.0` | Адрес сайтов |
+| `NGINXIONS_ADMIN_BIND_IP` | `127.0.0.1` | Адрес панели |
+| `NGINXIONS_DISABLE_IPV6` | `true` | Только IPv4 |
+| `NGINXIONS_WAF_ENABLED` | `true` | Загружать модуль WAF |
+| `TZ` | `UTC` | Часовой пояс |
+| `POSTGRES_VERSION` | `18.7-alpine` | Версия PostgreSQL |
+| `CROWDSEC_VERSION` | `v1.8.2` | Версия CrowdSec |
+| `CLAMAV_VERSION` | `1.5.4` | Версия ClamAV |
+| `NGINXIONS_HOST_UPDATER` | `false` | Таймер автообновления |
+
+Лимиты:
+
+```env
+NGINXIONS_MEM_NGINXIONS=2g
+NGINXIONS_MEM_OPENAPPSEC=2g
+NGINXIONS_PIDS_NGINXIONS=1024
+```
+
+Имена сервисов: `NGINXIONS`, `OPENAPPSEC`, `CONTROL`, `POSTGRES`, `CROWDSEC`, `CLAMAV`, `NGINXIONS_INIT`.
+
+<Admonition variant="warning">
+Не меняйте версии PostgreSQL, CrowdSec и ClamAV произвольно. Они проверены в составе релиза. Несовпадение может сломать миграции и форматы данных.
+</Admonition>
+
+## GUI-настройки
+
+### Общие
+
+| Параметр | Ключ | Влияние |
+| --- | --- | --- |
+| Часовой пояс | `TZ` | Журналы, сертификаты, скрипты |
+| Сертификат по умолчанию | `DEFAULT_CERT_ID` | HTTPS для неизвестных имён |
+
+### Сеть
+
+| Параметр | Ключ |
+| --- | --- |
+| Отключить HTTP | `DISABLE_HTTP` |
+| Отключить HTTP/3 | `DISABLE_H3_QUIC` |
+| PROXY protocol HTTP | `LISTEN_PROXY_PROTOCOL_HTTP` |
+| PROXY protocol HTTPS | `LISTEN_PROXY_PROTOCOL_HTTPS` |
+| Multipath TCP | `ENABLE_MPTCP` |
+| Доверять Cloudflare | `TRUST_CLOUDFLARE` |
+| QUIC с eBPF | `NGINX_QUIC_BPF` |
+
+### Nginx
+
+| Параметр | Ключ |
+| --- | --- |
+| Процессы | `NGINX_WORKER_PROCESSES` |
+| Соединений на процесс | `NGINX_WORKER_CONNECTIONS` |
+| Писать 404 | `NGINX_LOG_NOT_FOUND` |
+| Модуль GeoIP2 | `NGINX_LOAD_GEOIP2_MODULE` |
+| Модуль LDAP | `NGINX_LOAD_LDAP_MODULE` |
+| Модуль njs | `NGINX_LOAD_NJS_MODULE` |
+| Модуль NTLM | `NGINX_LOAD_NTLM_MODULE` |
+| Статистика трафика | `NGINX_LOAD_VHOST_TRAFFIC_STATUS_MODULE` |
+
+### TLS
+
+| Параметр | Ключ |
+| --- | --- |
+| Отключить TLS 1.2 | `NGINX_DISABLE_TLS12` |
+| Только постквантовый обмен | `NGINX_FORCE_X25519MLKEM768` |
+| Разрешить secp-кривые | `NGINX_TRUST_SECPR1` |
+| Разрешить RSA PKCS#1 | `NGINX_TRUST_RSA_PKCS1` |
+
+### ACME и журналы
+
+| Параметр | Ключ |
+| --- | --- |
+| Автопродление | `ACME_RENEW` |
+| За дней до конца | `ACME_RENEW_DAYS` |
+| Ротации nginx | `LOGROTATIONS` |
+| Проверка обновлений | `NGINXIONS_CHECK_VERSION` |
+
+## Конфликты
+
+NginxionS не даёт сохранить:
+
+- HTTPS PROXY protocol при включённом HTTP/3;
+- постквантовый обмен без `NGINX_DISABLE_TLS12`;
+- постквантовый обмен с включённым `NGINX_TRUST_SECPR1`.
+
+Причина: комбинации ломают рукопожатие или протокол.
+
+## Перезапуск
+
+Часть настроек читается при старте:
+
+- сеть;
+- модули nginx;
+- TLS.
+
+После сохранения панель показывает баннер. Кнопка **«Перезапустить сейчас»** применяет настройки. Соединения прерываются на несколько секунд.
+
+## Фиксированные значения
+
+NginxionS задаёт сам:
+
+| Параметр | Значение | Причина |
+| --- | --- | --- |
+| `DISABLE_GRAVATAR` | `true` | Нет внешних аватаров |
+| `LOGROTATE` | `true` | Логи нужны CrowdSec и аналитике |
+| `GOA`, `GOACLA` | `false` | Заменены аналитикой |
+| `DISABLE_ONLINE_API` (CrowdSec) | `true` | Нет CAPI |
+| `NO_HUB_UPGRADE` | `true` | Hub из снимка |
+| `AGENT_TOKEN` | не задаётся | Гибридный режим без облака |
+| `ENABLE_PRERUN` | `false` | Всё через GUI |
+| `INITIAL_ADMIN_*` | не задаются | Первый админ создаётся в GUI |
+
+## Проверка
+
+```bash
+cd /opt/nginxions
+docker compose --env-file deploy/.env -f deploy/compose.yaml config | head -80
+docker compose -f deploy/compose.yaml exec nginxions env | sort | grep -E 'TZ|DISABLE|NGINX_|ACME_'
+docker compose -f deploy/compose.yaml exec nginxions cat /data/nginxions/runtime.env
+```
+
+`runtime.env` показывает, что реально применилось из GUI.
+
+## Связанные разделы
+
+- [Настройки](/nginxions/settings)
+- [Порты, сети и тома](/nginxions/ports-networks-volumes)
+- [Ручная установка](/nginxions/compose-install)
+- [Обновление и откат](/nginxions/update-rollback)

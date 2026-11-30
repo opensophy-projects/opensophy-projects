@@ -1,0 +1,129 @@
+---
+title: Ручная установка из Compose
+description: Клонирование репозитория, настройка deploy/.env, запуск docker compose, проверка подписи образов и отличия от установки скриптом.
+keywords: 'NginxionS, Docker Compose, ручная установка, deploy/.env, cosign, образы'
+priority: 8
+---
+
+# Ручная установка из Compose
+
+Ручной способ подходит, если вы хотите контролировать файлы развёртывания, использовать собственный каталог или запускать стек без установщика. Он требует больше внимания к `.env` и версиям образов.
+
+## Клонирование
+
+```bash
+git clone https://github.com/opensophy-projects/NginxionS nginxions
+cd nginxions
+```
+
+Файл `deploy/.env` уже содержит закреплённые версии. Сохраните его копию перед изменением:
+
+```bash
+cp deploy/.env deploy/.env.backup
+```
+
+## Настройка deploy/.env
+
+| Переменная | По умолчанию | Что делает |
+| --- | --- | --- |
+| `NGINXIONS_REGISTRY` | `docker.io/opensophy` | Реестр образов |
+| `NGINXIONS_VERSION` | `develop` | Тег образов; для стабильной установки укажите `V1.0.0` |
+| `NGINXIONS_HTTP_PORT` | `80` | Внешний HTTP-порт |
+| `NGINXIONS_HTTPS_PORT` | `443` | Внешний HTTPS-порт и UDP для HTTP/3 |
+| `NGINXIONS_ADMIN_PORT` | `81` | Порт панели |
+| `NGINXIONS_BIND_IP` | `0.0.0.0` | Адрес публикации сайтов |
+| `NGINXIONS_ADMIN_BIND_IP` | `127.0.0.1` | Адрес панели |
+| `NGINXIONS_DISABLE_IPV6` | `true` | Отключить IPv6 в nginx |
+| `NGINXIONS_WAF_ENABLED` | `true` | Загружать модуль WAF |
+| `TZ` | `UTC` | Часовой пояс |
+| `POSTGRES_VERSION` | `18.7-alpine` | Версия PostgreSQL |
+| `CROWDSEC_VERSION` | `v1.8.2` | Версия CrowdSec |
+| `CLAMAV_VERSION` | `1.5.4` | Версия ClamAV |
+| `NGINXIONS_MEM_*` | `0` | Лимит памяти сервиса |
+| `NGINXIONS_PIDS_*` | `-1` | Лимит процессов сервиса |
+
+<Admonition variant="warning">
+Не меняйте версии PostgreSQL, CrowdSec и ClamAV произвольно: они проверены в составе релиза. Несовпадение версий может сломать миграции и форматы файлов.
+</Admonition>
+
+Для панели в сети управления:
+
+```env
+NGINXIONS_ADMIN_BIND_IP=10.0.0.5
+```
+
+Для нестандартных портов:
+
+```env
+NGINXIONS_HTTP_PORT=8080
+NGINXIONS_HTTPS_PORT=8443
+NGINXIONS_ADMIN_PORT=8181
+```
+
+## Запуск
+
+```bash
+docker compose --env-file deploy/.env -f deploy/compose.yaml up -d
+```
+
+Проверка:
+
+```bash
+docker compose --env-file deploy/.env -f deploy/compose.yaml ps
+docker compose --env-file deploy/.env -f deploy/compose.yaml logs --tail=50 nginxions-init
+```
+
+`nginxions-init` должен завершиться с кодом 0. Остальные сервисы — перейти в `healthy`.
+
+## Проверка подписи образов
+
+Для релизных тегов проверьте происхождение:
+
+```bash
+cosign verify docker.io/opensophy/nginxions:V1.0.0 \
+  --certificate-identity-regexp 'https://github.com/opensophy-projects/NginxionS/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
+
+gh attestation verify oci://docker.io/opensophy/nginxions:V1.0.0 \
+  --repo opensophy-projects/NginxionS
+```
+
+Для второго образа повторите с `nginxions-openappsec`. Если подпись не проходит, не запускайте образ: скачайте релиз заново из доверенного источника.
+
+## Отличия от установки скриптом
+
+| Параметр | Скрипт | Compose |
+| --- | --- | --- |
+| Каталог | `/opt/nginxions` | Любой |
+| Проверка Docker | Автоматически | Вручную |
+| Загрузка образов | Автоматически | `docker compose pull` |
+| Автообновление | `--with-updater` | Настраивается отдельно |
+| Обновление | `update.sh` или панель | `compose up -d --pull always` |
+| Контроль файлов | Копия из репозитория | Полный |
+
+## Обновление ручной установки
+
+```bash
+git pull
+docker compose --env-file deploy/.env -f deploy/compose.yaml up -d --pull always
+```
+
+Перед обновлением сохраните `.env` и сделайте резервную копию. Если версия меняет compose-файл, прочитайте примечания к релизу: слепое обновление файлов может потерять ваши переопределения.
+
+## Типичные ошибки
+
+| Ошибка | Причина | Решение |
+| --- | --- | --- |
+| `no such file: deploy/.env` | Запуск не из корня репозитория | `cd nginxions` |
+| `permission denied` на `docker.sock` | Пользователь не в группе docker | `sudo usermod -aG docker $USER` и перелогин |
+| `port is already allocated` | Порт занят | Измените порт в `.env` |
+| `manifest unknown` | Неверный тег | Проверьте `NGINXIONS_VERSION` |
+| `pull access denied` | Приватный реестр | `docker login` |
+| Панель недоступна | Bind `127.0.0.1` | SSH-туннель или `NGINXIONS_ADMIN_BIND_IP` |
+
+## Связанные разделы
+
+- [Быстрая установка](/nginxions/quick-install)
+- [Первый вход](/nginxions/first-login)
+- [Обновление и откат](/nginxions/update-rollback)
+- [Переменные окружения](/nginxions/environment)

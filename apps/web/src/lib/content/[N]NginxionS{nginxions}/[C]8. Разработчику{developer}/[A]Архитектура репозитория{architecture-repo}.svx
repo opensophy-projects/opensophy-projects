@@ -1,0 +1,213 @@
+---
+title: Архитектура репозитория
+description: Структура монорепозитория NginxionS: backend, frontend, агент, deploy, скрипты, документация, правила работы с upstream и карта модулей.
+keywords: 'NginxionS, репозиторий, структура, backend, frontend, openappsec, deploy, модули, архитектура'
+priority: 54
+---
+
+# Архитектура репозитория
+
+Раздел для разработчика: где лежит код, что считается кодом NginxionS, как устроены слои и куда добавлять изменения. Он не заменяет чтение исходников, но сокращает путь до нужного модуля.
+
+**Репозиторий:** https://github.com/opensophy-projects/NginxionS
+
+## Верхний уровень
+
+| Путь | Что | Правило |
+| --- | --- | --- |
+| `nginxions/` | Совместимая панель и её backend/frontend | Наш код — в `backend/nginxions/` и `frontend/src/nginxions/` |
+| `openappsec/` | Агент WAF, attachment, shared storage, tuning, smartsync | Наш код агента; upstream-файлы с меткой |
+| `deploy/` | Compose, образы, init, тесты стека | Продакшн-развёртывание |
+| `scripts/` | Установка, сборка, проверки, тесты | Автоматизация |
+| `docs/` | ADR, руководства, инвентаризация | Документация проекта |
+| `model/` | Обучение и проверка модели WAF | Python, данные, отчёты |
+| `model-work/` | Рабочие материалы модели | Не входит в образ |
+| `rfrns/` | Справочные снимки upstream | Только справка |
+| `.github/` | CI, security, workflows | Пайплайн |
+
+## Backend
+
+```text
+nginxions/backend/
+  nginxions/              модули NginxionS
+    hosts.js              прокси-хосты и общие операции
+    certificates.js       TLS-сертификаты
+    events/               приём, хранение, аналитика, запросы
+    analytics.js          агрегаты
+    waf/                  политика, объекты, обучение, модель
+    learning/             очередь, разметка, снимки, профили
+    pki/                  CA, сертификаты, CRL, OCSP, mTLS
+    crowdsec/             LAPI, hub, блок-листы, настройки
+    nodes/                менеджер и узел
+    rbac/                 роли, права, области, токены
+    notifications/        каналы, правила, движок
+    migration/            перенос
+    system/               настройки, релизы, диагностика
+    routes.js             маршруты /api/nginxions
+  lib/                    общие библиотеки
+  routes/                 совместимые маршруты /api/nginx и вход
+  internal/               модели upstream-объектов
+  migrations/             миграции базы
+```
+
+Правила:
+
+- новый код — в `nginxions/`;
+- изменения в общих файлах помечаются комментарием `NginxionS:` с причиной;
+- стиль — биом-форматирование, табы, ширина 120, ESM, `async/await`;
+- ошибки — через общие классы, без утечки стека клиенту;
+- права проверяются на каждом маршруте.
+
+## Frontend
+
+```text
+nginxions/frontend/src/nginxions/
+  pages/                  страницы NginxionS
+  modals/                 окна
+  components/             компоненты
+  notifications/          клиент уведомлений
+  rbac/                   хуки прав
+  ui/                     таблицы, фильтры, время
+```
+
+Правила:
+
+- строки интерфейса — только в `en.json` и `ru.json`;
+- текст в разметке запрещён;
+- проверка `scripts/check-i18n.mjs`;
+- страницы используют общие компоненты и стили;
+- запросы — через клиент модуля, без прямых fetch в компонентах.
+
+## Агент и WAF
+
+```text
+openappsec/
+  agent/                  C++ агент, движки, модель
+  attachment/             модуль nginx
+  smartsync-shared-files/ общее хранилище
+  smartsync-tuning/       подсказки обучения
+  smartsync/              сводка обучения
+```
+
+Ключевые точки:
+
+- модель — `agent/components/security_apps/waap/resources/waap.data`;
+- генератор политики — `agent/components/security_apps/local_policy_mgmt_gen`;
+- IPS-сигнатуры — `agent/nginxions/ips-protections.json`;
+- attachment — `attachment/`;
+- локальные сервисы слушают `127.0.0.1`: агент 7777, storage 7811, tuning 7813, smartsync 7815.
+
+## Развёртывание
+
+| Файл | Что |
+| --- | --- |
+| `deploy/compose.yaml` | Продакшн-стек |
+| `deploy/compose.dev.yaml` | Dev-стек |
+| `deploy/.env` | Версии образов |
+| `deploy/init/` | Подготовка томов и секретов |
+| `deploy/openappsec/` | Образ агента и control |
+| `deploy/test/` | Smoke и сценарии |
+| `deploy/clamav/` | Запуск clamd по флагу |
+
+Сервисы: `nginxions`, `openappsec`, `control`, `crowdsec`, `clamav`, `postgres`, `nginxions-init`.
+
+## Поток запроса
+
+```text
+клиент
+  │ HTTPS
+  ▼
+nginx (nginxions)
+  │ attachment
+  ▼
+агент open-appsec (127.0.0.1:7777)
+  │ политика local_policy.yaml
+  ▼
+решение: пропустить / заблокировать / записать
+  │
+  ├── upstream приложения
+  └── журналы → backend → события
+```
+
+Параллельно:
+
+- CrowdSec читает журналы nginx и агента, хранит решения;
+- баунсер nginx применяет баны;
+- backend генерирует конфигурацию nginx и политику;
+- control управляет контейнерами по белому списку.
+
+## Данные
+
+| Таблица | Что |
+| --- | --- |
+| `proxy_host`, `redirection_host`, `dead_host`, `stream` | Хосты |
+| `certificate` | TLS-сертификаты |
+| `access_list`, `access_list_auth`, `access_list_client` | Списки доступа |
+| `nginxions_security_event` | События безопасности |
+| `nginxions_request_log` | Журнал запросов |
+| `nginxions_waf_object` | Объекты политики |
+| `nginxions_waf_host`, `nginxions_waf_location` | Политики хостов |
+| `nginxions_learning_*` | Разметка, снимки, профили |
+| `nginxions_pki_*` | CA, сертификаты, ссылки |
+| `nginxions_node*` | Узлы, пакеты, выкатка |
+| `nginxions_notification_*` | Каналы, правила, журнал |
+| `nginxions_role*`, `user_role` | RBAC |
+| `audit_log` | Аудит |
+
+## Границы модулей
+
+| Граница | Правило |
+| --- | --- |
+| Backend ↔ агент | Файл политики и локальные HTTP-сервисы |
+| Backend ↔ CrowdSec | LAPI, файлы настроек, SIGHUP |
+| Backend ↔ control | Unix-сокет, токен, белый список |
+| Менеджер ↔ узел | HTTPS, токен, mTLS, подписанный пакет |
+| Frontend ↔ backend | `/api/nginxions` и `/api/nginx` |
+| WAF ↔ CrowdSec | AppSec-конфиг и решения |
+
+Модуль не должен напрямую лезть в чужие таблицы, если у него есть API. Исключения — миграции, аналитика и согласованные чтения.
+
+## Куда добавлять
+
+| Задача | Куда |
+| --- | --- |
+| Новый API | `nginxions/backend/nginxions/<модуль>/` + маршрут |
+| Новая страница | `frontend/src/nginxions/pages/` |
+| Новая настройка | `settings.js` + страница настроек |
+| Новая таблица | миграция + модуль |
+| Новое право | `rbac/model.js` + проверки |
+| Новый движок WAF | `waf/` + политика + тесты |
+| Новый сценарий CrowdSec | `crowdsec/` + файлы |
+| Новый узел-команда | `nodes/index.js` + интерфейс |
+| Новый образ | `deploy/` + CI |
+
+## Документация
+
+- `docs/adr/` — архитектурные решения;
+- `docs/WAF-POLICY.md` — устройство политики;
+- `docs/WAF-POLICY-GUIDE.md` — руководство;
+- `docs/ENV-INVENTORY.md` — переменные;
+- `docs/OFFLINE.md` — закрытый контур;
+- `docs/MODEL.md` — модель;
+- `docs/TESTING-DEVELOP.md` — разработка и проверки;
+- `docs/DEVSECOPS.md` — безопасность CI.
+
+## Типичные ошибки
+
+| Ошибка | Последствие | Правильно |
+| --- | --- | --- |
+| Код в upstream-файле без метки | Конфликт при обновлении | Метка `NginxionS:` |
+| Прямой SQL в чужой модуль | Связанность | API модуля |
+| Текст в разметке | Нет перевода | Ключи i18n |
+| Новый маршрут без права | Утечка доступа | Проверка RBAC |
+| Секрет в логе | Утечка | Маскирование |
+| Изменение тома вручную | Перезапись | GUI или миграция |
+| Тест только на dev-стеке | WAF не проверен | Полный стек |
+
+## Связанные разделы
+
+- [Сборка и тесты](/nginxions/build-tests)
+- [Модель WAF](/nginxions/waf-model)
+- [Релизы и CI](/nginxions/releases-ci)
+- [ADR](/nginxions/adrs)
+- [Архитектура и поток запроса](/nginxions/architecture)

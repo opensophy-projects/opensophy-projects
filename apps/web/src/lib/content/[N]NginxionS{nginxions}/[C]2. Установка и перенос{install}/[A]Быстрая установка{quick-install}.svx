@@ -1,0 +1,116 @@
+---
+title: Быстрая установка
+description: Установка NginxionS скриптом: клонирование, флаги install.sh, каталог /opt/nginxions, проверка контейнеров и первый вход.
+keywords: 'NginxionS, установка, install.sh, Docker Compose, /opt/nginxions, первый запуск'
+priority: 7
+---
+
+# Быстрая установка
+
+Скрипт `scripts/install.sh` ставит production-стек в `/opt/nginxions`, проверяет Docker и Compose, загружает образы и запускает контейнеры. Это рекомендуемый способ для нового сервера.
+
+## Что делает установщик
+
+1. Проверяет Linux x86_64 и свободные порты.
+2. Проверяет Docker Engine 28+ и Compose 2.23+.
+3. Копирует `deploy/` в `/opt/nginxions`.
+4. Загружает образы `nginxions` и `nginxions-openappsec`.
+5. Запускает `nginxions-init`, затем весь стек.
+6. Ждёт готовности до 420 секунд.
+7. Опционально устанавливает systemd-таймер автообновления.
+
+Установщик не создаёт администратора: это делается в интерфейсе при первом входе.
+
+## Установка
+
+```bash
+git clone https://github.com/opensophy-projects/NginxionS nginxions
+cd nginxions
+sudo ./scripts/install.sh
+```
+
+Для неинтерактивной установки:
+
+```bash
+sudo ./scripts/install.sh --yes
+```
+
+Флаги:
+
+| Флаг | Значение |
+| --- | --- |
+| `--yes` | Не спрашивать подтверждение на установку пакетов Docker |
+| `--version V1.0.0` | Поставить конкретный стабильный релиз |
+| `--with-updater` | Установить таймер автообновления (root, systemd, `/opt/nginxions`) |
+| `--dir /path` | Другой каталог установки |
+| `--help` | Показать справку |
+
+Пример с релизом и автообновлением:
+
+```bash
+sudo ./scripts/install.sh --version V1.0.0 --with-updater
+```
+
+<Admonition variant="note">
+`--version` работает только для новой установки. Для обновления существующей используйте раздел [Обновление и откат](/nginxions/update-rollback).
+</Admonition>
+
+## Что происходит после запуска
+
+Установщик выводит:
+
+```text
+NginxionS installed in /opt/nginxions
+Panel on this server: https://127.0.0.1:81 (default address)
+```
+
+Проверьте состояние:
+
+```bash
+cd /opt/nginxions
+docker compose -f deploy/compose.yaml ps
+docker compose -f deploy/compose.yaml logs --tail=50 nginxions-init
+```
+
+Ожидаемый результат:
+
+- `nginxions-init` — `Exited (0)`;
+- `nginxions`, `nginxions-openappsec`, `nginxions-control`, `nginxions-crowdsec`, `nginxions-postgres` — `healthy`;
+- `nginxions-clamav` — `healthy` (может ждать, пока File Security выключена);
+- панель отвечает на `https://127.0.0.1:81`.
+
+## Первый вход
+
+На сервере:
+
+```bash
+ssh -L 8181:127.0.0.1:81 user@server
+```
+
+В браузере откройте `https://localhost:8181`. Браузер покажет предупреждение о самоподписанном сертификате — это ожидаемо до замены сертификата панели.
+
+Создайте администратора: имя, email, пароль. После входа мастер может предложить базовые настройки. Подробнее — [Первый вход](/nginxions/first-login).
+
+## Если установка не завершилась
+
+| Симптом | Что проверить |
+| --- | --- |
+| `ports are already in use` | Освободите 80/443/81 или задайте другие порты в `deploy/.env` |
+| `Docker Engine 28 or newer is required` | Обновите Docker |
+| `Compose 2.23 or newer is required` | Обновите плагин Compose |
+| `nginxions-init` не завершился | `docker compose logs nginxions-init`, права на тома |
+| Контейнеры `unhealthy` | Логи сервиса, свободное место, память |
+| Панель не открывается | Порт 81 слушает `127.0.0.1`; используйте туннель |
+| `a Compose project named nginxions already exists` | Удалите старый проект или используйте его файлы |
+
+<Admonition variant="caution">
+Не запускайте установщик поверх существующего каталога с другой версией: он не предназначен для обновления. Для обновления используйте `docker compose ... up -d --pull always` или автообновление.
+</Admonition>
+
+## Связанные разделы
+
+- [Требования и подготовка](/nginxions/requirements)
+- [Ручная установка из Compose](/nginxions/compose-install)
+- [Первый вход](/nginxions/first-login)
+- [Проверка после установки](/nginxions/post-install-check)
+- [Обновление и откат](/nginxions/update-rollback)

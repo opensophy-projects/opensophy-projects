@@ -1,0 +1,127 @@
+---
+title: Удаление
+description: Как полностью удалить NginxionS: скрипт uninstall.sh, ручное удаление контейнеров, томов, сетей и образов, очистка браузера и DNS.
+keywords: 'NginxionS, удаление, uninstall, docker compose down, тома, образы, очистка'
+priority: 14
+---
+
+# Удаление
+
+Удаление необратимо: вместе с контейнерами исчезают хосты, сертификаты, ключи CA, пользователи, политика WAF, обученное состояние и журналы. Если что-то может понадобиться, сначала сделайте [резервную копию](/nginxions/backup-restore).
+
+## Удаление установки скриптом
+
+```bash
+sudo /opt/nginxions/uninstall.sh
+```
+
+Скрипт:
+
+- удаляет контейнеры, сети, тома и локальные конфигурационные файлы;
+- удаляет образы, скачанные при установке;
+- сохраняет образы, которые были на сервере до установки или используются другими контейнерами;
+- сохраняет исходный клон и резервные копии вне каталога установки;
+- может предложить удалить Docker Engine и Compose на Debian/Ubuntu.
+
+Второй запрос подтверждает удаление Docker. Если в Docker остались другие контейнеры, тома, сети или образы, пакеты сохраняются. При отказе от удаления Docker репозиторий APT остаётся, чтобы Docker продолжал обновляться.
+
+Для неинтерактивного удаления только NginxionS:
+
+```bash
+sudo /opt/nginxions/uninstall.sh --yes
+```
+
+<Admonition variant="warning">
+`--yes` подтверждает удаление NginxionS, но не Docker. Без ответа на второй вопрос Docker сохраняется. Удаление томов необратимо.
+</Admonition>
+
+## Ручное удаление Compose-стека
+
+```bash
+cd /opt/nginxions
+docker compose -f deploy/compose.yaml down --volumes --remove-orphans
+```
+
+Если использовался dev-стек:
+
+```bash
+docker compose -f deploy/compose.yaml -f deploy/compose.dev.yaml --profile attack down --volumes --remove-orphans
+```
+
+`--volumes` удаляет именованные тома проекта. Без него данные останутся, и следующая установка подхватит старую конфигурацию.
+
+## Удаление остатков
+
+Compose удаляет только то, что знает по текущим файлам. Если файлы менялись или каталог уже удалён, проверьте:
+
+```bash
+docker ps -a --filter name=nginxions
+docker volume ls --filter name=nginxions
+docker network ls --filter name=nginxions
+docker images | grep -E 'opensophy/nginxions|local/nginxions'
+```
+
+Удаление по именам:
+
+```bash
+docker rm -f nginxions nginxions-openappsec nginxions-control \
+  nginxions-postgres nginxions-crowdsec nginxions-clamav 2>/dev/null || true
+
+docker volume rm nginxions_secrets nginxions_nginxions-data nginxions_postgres-data \
+  nginxions_appsec-shm nginxions_appsec-conf nginxions_appsec-data \
+  nginxions_appsec-logs nginxions_appsec-localconfig nginxions_appsec-model \
+  nginxions_appsec-storage nginxions_crowdsec-conf nginxions_crowdsec-data \
+  nginxions_clamav-db nginxions_clamav-control 2>/dev/null || true
+
+docker network rm nginxions_edge nginxions_internal nginxions_control 2>/dev/null || true
+```
+
+Если тома создавались под другим именем проекта, замените префикс. Не удаляйте тома, которые принадлежат другим приложениям.
+
+## Удаление образов
+
+Если этого не сделать, переустановка может запустить старую сборку: тег уже есть локально, и `compose up` не обновит его.
+
+```bash
+docker image rm opensophy/nginxions:V1.0.0 opensophy/nginxions-openappsec:V1.0.0 2>/dev/null || true
+docker image rm local/nginxions:dev local/nginxions-openappsec:dev 2>/dev/null || true
+```
+
+Удаляйте только те теги, которые больше не используются. Удалённый образ скачается заново при следующем запуске.
+
+## Очистка браузера
+
+Интерфейс кэшируется в браузере, а тема и язык хранятся в данных сайта. После удаления очистите их:
+
+- **Chrome, Edge, Chromium:** F12 → Application → Storage → «Clear site data»;
+- **Firefox:** значок замка → «Удалить куки и данные сайта».
+
+Затем обновите страницу с Ctrl+Shift+R. Если домен перенаправляет на старый адрес, проверьте кэшированный редирект браузера.
+
+Сертификаты, импортированные в браузер или ОС, удаляются отдельно: корневой CA и клиентские `.p12` для mTLS.
+
+## Что проверить после удаления
+
+- Порты 80, 443 и 81 свободны: `ss -ltnp | grep -E ':(80|443|81)\b'`.
+- Правила firewall для NginxionS закрыты.
+- DNS-записи доменов перенаправлены или удалены.
+- Docker Hub: если вход выполнялся только ради NginxionS, можно выйти.
+- Резервные копии сохранены вне сервера.
+
+## Переустановка с нуля
+
+```bash
+git clone https://github.com/opensophy-projects/NginxionS ~/nginxions
+cd ~/nginxions
+docker compose -f deploy/compose.yaml up -d --pull always
+docker compose -f deploy/compose.yaml ps
+```
+
+`--pull always` скачивает образы заново, даже если тег уже есть на машине. Проверьте, что образы созданы недавно, а не в день первой установки.
+
+## Связанные разделы
+
+- [Резервное копирование и восстановление](/nginxions/backup-restore)
+- [Быстрая установка](/nginxions/quick-install)
+- [Обновление и откат](/nginxions/update-rollback)
+- [Troubleshooting](/nginxions/troubleshooting)

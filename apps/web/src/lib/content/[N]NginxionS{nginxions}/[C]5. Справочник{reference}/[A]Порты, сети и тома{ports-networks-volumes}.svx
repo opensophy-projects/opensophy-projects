@@ -1,0 +1,127 @@
+---
+title: Порты, сети и тома
+description: Справочник портов, внутренних адресов, Docker-сетей и томов NginxionS: кто публикует порты, где хранятся данные и что копировать.
+keywords: 'NginxionS, порты, сети, тома, Docker, edge, internal, control-rpc, 7777, 7811'
+priority: 36
+---
+
+# Порты, сети и тома
+
+Справочник фиксирует, что и где слушает, какие сети изолированы и какие тома нужно сохранять. Числа пригодятся при настройке firewall, диагностике и резервном копировании.
+
+## Публикуемые порты
+
+| Порт | Протокол | Назначение | По умолчанию |
+| --- | --- | --- | --- |
+| 80 | TCP | HTTP сайтов, ACME HTTP-01 | `0.0.0.0` |
+| 443 | TCP | HTTPS сайтов | `0.0.0.0` |
+| 443 | UDP | HTTP/3 (QUIC) | `0.0.0.0` |
+| 81 | TCP | Панель управления | `127.0.0.1` |
+
+Порты публикует контейнер `openappsec`, потому что он владеет network namespace. `nginxions` использует этот namespace и слушает порты изнутри.
+
+Переопределения в `deploy/.env`:
+
+```env
+NGINXIONS_BIND_IP=0.0.0.0
+NGINXIONS_ADMIN_BIND_IP=127.0.0.1
+NGINXIONS_HTTP_PORT=80
+NGINXIONS_HTTPS_PORT=443
+NGINXIONS_ADMIN_PORT=81
+```
+
+## Внутренние порты
+
+Не публикуются и доступны только внутри контейнеров или localhost namespace:
+
+| Порт | Сервис | Назначение |
+| --- | --- | --- |
+| 7777 | open-appsec agent | Локальный API агента |
+| 7811 | shared storage | Политика, разметка, общие данные |
+| 7813 | tuning | Обучение и подсказки |
+| 7815 | smartsync | Общее обучение узлов (менеджер) |
+| 7817 | storage relay | Ретранслятор хранилища на узле |
+| 7818 | smartsync relay | Ретранслятор обучения на узле |
+| 7480 | Hub index | Отдача снимка Hub для CrowdSec |
+| 7422 | AppSec | Движок виртуальных патчей CrowdSec |
+| 5432 | PostgreSQL | База данных |
+| 8080 | CrowdSec LAPI | Локальный API решений |
+
+Порт 7480 обслуживает `nginxions` и не выходит наружу: CrowdSec скачивает индекс Hub по внутреннему адресу.
+
+## Docker-сети
+
+| Сеть | Назначение | Доступ в интернет |
+| --- | --- | --- |
+| `edge` | Публикация портов | Да, для явно включённых функций |
+| `internal` | Сервисы между собой | Нет (`internal: true`) |
+| `control` | control ↔ backend? | Control работает без сети |
+
+Фактически:
+
+- `nginxions`, `openappsec`, `crowdsec`, `postgres`, `clamav` подключены к `internal`;
+- `openappsec` также в `edge`, потому что публикует порты;
+- `control` не имеет сети и общается через Unix-сокет в томе `control-rpc`;
+- Docker socket смонтирован только в `control`.
+
+<Admonition variant="warning">
+Если подключить свой контейнер к сети `nginxions_internal`, он получит доступ к PostgreSQL, CrowdSec и внутренним API. Подключайте только доверенные сервисы.
+</Admonition>
+
+## Тома
+
+| Том | Содержимое | Копировать |
+| --- | --- | --- |
+| `secrets` | Пароли, cookie, токены, ключ шифрования | Обязательно |
+| `nginxions-data` | Сертификаты, ключи, конфиги nginx, WAF-бэкапы, снимки обучения | Обязательно |
+| `postgres-data` | Хосты, пользователи, роли, события, аналитика | Обязательно |
+| `appsec-shm` | tmpfs для IPC | Нет |
+| `appsec-conf` | Конфигурация и обучение агента | Желательно |
+| `appsec-data` | Данные агента | Желательно |
+| `appsec-logs` | Журналы агента | По необходимости |
+| `appsec-localconfig` | `local_policy.yaml` | Желательно |
+| `appsec-model` | Загруженная ML-модель | По необходимости |
+| `appsec-storage` | Shared storage | Желательно |
+| `crowdsec-conf` | Конфигурация CrowdSec | Желательно |
+| `crowdsec-data` | База LAPI: алерты, решения, машины | Желательно |
+| `clamav-db` | Сигнатуры ClamAV | Нет |
+| `clamav-control` | Флаг и загруженные файлы | Нет |
+| `control-rpc` | Unix-сокет control | Нет |
+
+`appsec-shm` — tmpfs: данные исчезают при перезапуске. Это нормально.
+
+## Кто чем владеет
+
+| Ресурс | Владелец |
+| --- | --- |
+| Публикация 80/443/81 | `openappsec` |
+| IPC и `/dev/shm/check-point` | `openappsec` |
+| Docker API | `control` |
+| Конфигурация nginx | `nginxions` |
+| Политика WAF | `nginxions` пишет, `openappsec` применяет |
+| Решения CrowdSec | `crowdsec` |
+| Сертификаты и PKI | `nginxions` |
+| События и аналитика | `postgres` |
+
+## Проверка
+
+```bash
+docker compose -f deploy/compose.yaml ps
+sudo ss -lntup | grep -E ':(80|443|81)\b'
+docker network ls | grep nginxions
+docker volume ls | grep nginxions
+```
+
+Ожидаемо:
+
+- 80/443 на внешнем адресе;
+- 81 на `127.0.0.1`;
+- сети `nginxions_edge`, `nginxions_internal`, `nginxions_control`;
+- все тома из таблицы.
+
+## Связанные разделы
+
+- [Архитектура](/nginxions/architecture)
+- [Переменные окружения](/nginxions/environment)
+- [Резервное копирование](/nginxions/backup-restore)
+- [Hardening](/nginxions/hardening)
