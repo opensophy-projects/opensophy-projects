@@ -1,0 +1,184 @@
+name: Weekly security
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: weekly-security-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+jobs:
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      findings: ${{ steps.scan.outputs.findings }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Audit dependencies
+        id: scan
+        run: |
+          mkdir -p reports
+          rc=0
+          npm audit --json --audit-level=moderate > reports/npm-audit.json || rc=$?
+          node -e '
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync("reports/npm-audit.json", "utf8"));
+            const v = r.metadata?.vulnerabilities;
+            if (!v || r.error) throw new Error("Audit unavailable");
+            const s = ["critical","high","moderate","low","info"].map(k => k+": "+(v[k]||0)).join(", ");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "findings="+s+"\n");
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "Dependency audit: "+s+"\n");
+          '
+          exit "$rc"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-npm-audit
+          path: reports/
+          retention-days: 30
+  semgrep:
+    name: Semgrep SAST
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      security-events: write
+    outputs:
+      findings: ${{ steps.scan.outputs.findings }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install semgrep
+      - name: Scan source
+        id: scan
+        env:
+          SEMGREP_SEND_METRICS: "off"
+        run: |
+          mkdir -p reports
+          rc=0
+          semgrep scan --metrics=off --error --strict --config p/owasp-top-ten --config p/security-audit --config p/javascript --config p/typescript --json-output reports/semgrep.json --sarif-output reports/semgrep.sarif || rc=$?
+          jq -e '.results | type == "array"' reports/semgrep.json > /dev/null
+          echo "findings=$(jq '.results | length' reports/semgrep.json)" >> "$GITHUB_OUTPUT"
+          exit "$rc"
+      - uses: github/codeql-action/upload-sarif@v4
+        if: always() && hashFiles('reports/semgrep.sarif') != ''
+        with:
+          sarif_file: reports/semgrep.sarif
+          category: weekly-semgrep
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-semgrep
+          path: reports/
+          retention-days: 30
+  sonarcloud:
+    name: SonarCloud
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: SonarCloud scan and quality gate
+        uses: SonarSource/sonarqube-scan-action@v6
+        with:
+          args: -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-sonarcloud
+          path: .scannerwork/report-task.txt
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+  quality:
+    name: Types and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm test
+        if: success() || failure()
+  report:
+    name: Publish security report
+    if: always()
+    needs: [audit, semgrep, sonarcloud, quality]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      AUDIT: ${{ needs.audit.result }}
+      AUDIT_DETAILS: ${{ needs.audit.outputs.findings }}
+      SEMGREP: ${{ needs.semgrep.result }}
+      SEMGREP_DETAILS: ${{ needs.semgrep.outputs.findings }}
+      SONAR: ${{ needs.sonarcloud.result }}
+      QUALITY: ${{ needs.quality.result }}
+    steps:
+      - name: Generate report
+        run: |
+          day=$(date -u +%F)
+          mark="✅"
+          for result in "$AUDIT" "$SEMGREP" "$SONAR" "$QUALITY"; do
+            if [ "$result" != success ]; then mark="⚠️"; fi
+          done
+          {
+            echo "# $mark Еженедельный отчёт безопасности — $day"
+            echo
+            echo "Коммит: $GITHUB_SHA"
+            echo "Ветка: $GITHUB_REF_NAME"
+            echo "Прогон и артефакты: $RUN_URL"
+            echo
+            echo '| Проверка | Результат | Подробности |'
+            echo '|---|---|---|'
+            echo "| npm audit | $AUDIT | ${AUDIT_DETAILS:-Отчёт недоступен} |"
+            echo "| Semgrep | $SEMGREP | Найдено: ${SEMGREP_DETAILS:-нет данных} |"
+            echo "| SonarCloud | $SONAR | Quality Gate; подробности в SonarCloud и логах |"
+            echo "| Type check и тесты | $QUALITY | Логи прогона |"
+            echo
+            echo 'Неуспешная проверка означает находки или ошибку выполнения. Проверьте логи и артефакты. Отсутствие находок не гарантирует безопасность.'
+          } > security-report.md
+          cat security-report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "REPORT_TITLE=$mark Отчёт безопасности $day" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: security-report
+          path: security-report.md
+          retention-days: 90
+      - name: Publish issue
+        run: |
+          gh label create security --repo "$REPO" --color B60205 --description "Security reports" --force
+          gh issue create --repo "$REPO" --label security --title "$REPORT_TITLE" --body-file security-report.md
