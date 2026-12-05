@@ -30,6 +30,10 @@ import LatticeloaderSource from './Latticeloader.svelte?raw';
 import GooeyTextSource from './GooeyText.svelte?raw';
 import ElectriclogoSource from './Electriclogo.svelte?raw';
 import AsciiSweepSource from './AsciiSweep.svelte?raw';
+import LogoRevealSource from './LogoReveal.svelte?raw';
+import LogoLoaderSource from './LogoLoader.svelte?raw';
+import SvelosophySource from './Svelosophy.svelte?raw';
+import AnalyticsIllustrSource from './AnalyticsIllustr.svelte?raw';
 
 export {
 	ButtonSource,
@@ -64,4 +68,8 @@ export {
 	GooeyTextSource,
 	ElectriclogoSource,
 	AsciiSweepSource,
+	LogoRevealSource,
+	LogoLoaderSource,
+	SvelosophySource,
+	AnalyticsIllustrSource
 };

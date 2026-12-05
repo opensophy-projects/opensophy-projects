@@ -57,7 +57,7 @@ export const siteConfig = {
 		'открытый исходный код',
 		'документация',
 		'os.docs',
-		'os.ui',
+		'Svelosophy',
 		'os.mtls',
 		'NginxionS',
 		'WAF',

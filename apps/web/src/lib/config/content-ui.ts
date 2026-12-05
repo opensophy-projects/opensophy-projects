@@ -67,6 +67,11 @@ export type SectionUiConfig = {
 				label: string;
 				hrefTemplate: string;
 			};
+			deepwiki: {
+				enabled: boolean;
+				label: string;
+				hrefTemplate: string;
+			};
 		};
 	};
 	pagination: {
@@ -158,6 +163,11 @@ export const sectionUiDefaults: SectionUiConfig = {
 				enabled: true,
 				label: 'Открыть в Claude',
 				hrefTemplate: 'https://claude.ai/new?q={prompt}'
+			},
+			deepwiki: {
+				enabled: true,
+				label: 'Спросить у DeepWiki',
+				hrefTemplate: 'https://deepwiki.com/opensophy-projects/opensophy-projects'
 			}
 		}
 	},
@@ -242,7 +252,7 @@ export function resolveTocSelector(tocConfig: SectionUiConfig['toc'], slug = '')
 }
 
 /**
- * Формирует ссылки на AI-ассистентов (ChatGPT/Claude) для текущей страницы.
+ * Формирует ссылки на AI-ассистентов (ChatGPT/Claude/DeepWiki) для текущей страницы.
  *
  * @param pageActionsConfig Конфигурация действий страницы.
  * @param rawUrl Абсолютный URL текущей страницы.
@@ -255,7 +265,8 @@ export function resolveAssistantUrls(
 	if (!rawUrl || !pageActionsConfig.enabled) {
 		return {
 			chatGptUrl: null,
-			claudeUrl: null
+			claudeUrl: null,
+			deepWikiUrl: null
 		};
 	}
 
@@ -276,6 +287,9 @@ export function resolveAssistantUrls(
 			: null,
 		claudeUrl: pageActionsConfig.assistants.claude.enabled
 			? interpolateTemplate(pageActionsConfig.assistants.claude.hrefTemplate, templateVars)
+			: null,
+		deepWikiUrl: pageActionsConfig.assistants.deepwiki.enabled
+			? interpolateTemplate(pageActionsConfig.assistants.deepwiki.hrefTemplate, templateVars)
 			: null
 	};
 }
