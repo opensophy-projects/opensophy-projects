@@ -17,7 +17,7 @@ priority: 16
 | **Хосты** | Хосты, Списки доступа | `/hosts`, `/access` |
 | **Аналитика** | Аналитика, События WAF, Блокировки, Аудит | `/waf/analytics`, `/waf/events`, `/analytics/blocks`, `/audit-log` |
 | **Сертификаты** | — | `/certificates` |
-| **Агенты** | open-appsec, CrowdSec, Страница блокировки, Узлы | `/agents/open-appsec`, `/crowdsec`, `/agents/block-page`, `/agents/nodes` |
+| **Агенты** | open-appsec, CrowdSec, Страницы ответов, Узлы | `/agents/open-appsec`, `/crowdsec`, `/agents/block-page`, `/agents/nodes` |
 | **Администрирование** | Пользователи, Роли, Уведомления, Настройки | `/users`, `/roles`, `/system/notifications`, `/settings` |
 
 Раздел открывается на первой вкладке, доступной пользователю. Если у роли нет ни одной вкладки, раздел скрыт целиком. Прямой переход по адресу без прав возвращает отказ, даже если ссылка сохранена в закладках.
