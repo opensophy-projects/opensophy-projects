@@ -239,13 +239,13 @@
 {#if hasActions}
 	<div class="relative z-20 mt-8 flex w-full gap-2 lg:hidden">
 		{#if canShowCopy}
-			<div class="inset-shadow flex flex-1 rounded-xl bg-background-inset p-1.5">
+			<div class="inset-shadow flex flex-1 rounded-[12px] bg-background-inset p-1.5">
 				<button
 					type="button"
 					onclick={() => void handleCopy()}
 					aria-live="polite"
 					aria-disabled={copyState === 'success'}
-					class="card relative inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-lg border border-border bg-background px-3 text-sm font-medium tracking-normal text-foreground transition-colors duration-150 ease-out hover:border-accent/60 disabled:pointer-events-none disabled:opacity-50"
+					class="card relative inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-[8px] border border-border bg-background px-3 text-sm font-medium tracking-normal text-foreground transition-colors duration-150 ease-out hover:border-accent/60 disabled:pointer-events-none disabled:opacity-50"
 				>
 				<span class="grid place-items-center" style="grid-template-areas: 'content';">
 					{#key copyState}
@@ -285,12 +285,12 @@
 		{/if}
 
 		{#if hasMenuActions}
-			<div class="relative rounded-xl bg-background-inset p-1.5 inset-shadow">
+			<div class="relative rounded-[12px] bg-background-inset p-1.5 inset-shadow">
 				<button
 					id={dropdownTriggerId}
 					type="button"
 					onclick={toggleDropdown}
-					class="card relative inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors duration-150 ease-out hover:border-accent/60 disabled:pointer-events-none disabled:opacity-50"
+					class="card relative inline-flex size-9 items-center justify-center rounded-[8px] border border-border bg-background text-foreground transition-colors duration-150 ease-out hover:border-accent/60 disabled:pointer-events-none disabled:opacity-50"
 					aria-label={pageActionsConfig.moreActionsAriaLabel}
 					aria-haspopup="menu"
 					aria-controls={dropdownId}
