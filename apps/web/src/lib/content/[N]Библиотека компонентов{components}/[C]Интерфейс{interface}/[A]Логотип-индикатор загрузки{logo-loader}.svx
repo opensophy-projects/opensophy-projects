@@ -1,0 +1,134 @@
+---
+title: Логотип-индикатор загрузки
+description: WebGL-компонент, который проводит световую волну по логотипу, пока идёт загрузка.
+keywords: 'Opensophy, LogoLoader, logo loader, WebGL, индикатор загрузки, прелоадер, UI components, библиотека компонентов, open-source'
+---
+
+<script lang="ts">
+	import { ComponentPreview } from '$lib';
+	import LogoLoader from '$lib/components/ui-registry/LogoLoader.svelte';
+	import { LogoLoaderSource } from '$lib/components/ui-registry/ui-demo-sources';
+	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
+
+	const controls: ComponentPreviewControl[] = [
+		{
+			type: 'color',
+			name: 'color',
+			label: 'Цвет логотипа',
+			defaultValue: '#f43f5e'
+		},
+		{
+			type: 'number',
+			name: 'speed',
+			label: 'Скорость волны',
+			defaultValue: 0.32,
+			min: 0.05,
+			max: 2,
+			step: 0.01
+		},
+		{
+			type: 'number',
+			name: 'width',
+			label: 'Ширина волны',
+			defaultValue: 0.38,
+			min: 0.05,
+			max: 1,
+			step: 0.01
+		},
+		{
+			type: 'number',
+			name: 'dim',
+			label: 'Затемнение',
+			defaultValue: 0.16,
+			min: 0,
+			max: 1,
+			step: 0.01
+		},
+		{
+			type: 'number',
+			name: 'fill',
+			label: 'Размер логотипа',
+			defaultValue: 0.95,
+			min: 0.2,
+			max: 1,
+			step: 0.05
+		}
+	];
+</script>
+
+# Логотип-индикатор загрузки
+
+`LogoLoader` проводит световую волну по логотипу: яркость каждого пикселя задаёт его положение в очереди, а голова волны бежит по маске и подсвечивает логотип. Используется как индикатор загрузки и как превью интро-экрана.
+
+Как и `LogoReveal`, компонент работает на голом WebGL2 без сторонних библиотек.
+
+## Интерактивное демо
+
+<ComponentPreview
+	controls={controls}
+	sources={[{ name: 'LogoLoader.svelte', code: LogoLoaderSource, language: 'svelte' }]}
+>
+	{#snippet children(values)}
+		<div class="flex h-[360px] w-full items-center justify-center overflow-hidden rounded-lg bg-background-inset p-8">
+			<LogoLoader
+				class="h-full w-full"
+				color={values.color as string}
+				speed={values.speed as number}
+				width={values.width as number}
+				dim={values.dim as number}
+				fill={values.fill as number}
+			/>
+		</div>
+	{/snippet}
+</ComponentPreview>
+
+## Использование
+
+### Базовый вариант
+
+```svelte
+<script lang="ts">
+	import LogoLoader from '$lib/components/ui-registry/LogoLoader.svelte';
+</script>
+
+<LogoLoader class="h-16 w-16" />
+```
+
+### Пока идёт загрузка
+
+```svelte
+<script lang="ts">
+	import LogoLoader from '$lib/components/ui-registry/LogoLoader.svelte';
+
+	let loading = $state(true);
+</script>
+
+{#if loading}
+	<LogoLoader class="h-24 w-24" speed={0.5} />
+{:else}
+	<p>Готово</p>
+{/if}
+```
+
+## Пропсы
+
+| Пропс | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `src` | `string` | `'/logo.png'` | URL логотипа |
+| `maskSrc` | `string` | `'/logo-progress-mask.webp'` | URL маски, задающей порядок обхода пикселей |
+| `color` | `string` | `'#f43f5e'` | Цвет логотипа в HEX |
+| `fill` | `number` | `0.95` | Доля меньшей стороны контейнера, которую занимает логотип |
+| `speed` | `number` | `0.32` | Скорость бегущей волны |
+| `width` | `number` | `0.38` | Ширина светящейся полосы волны |
+| `dim` | `number` | `0.16` | Прозрачность непроявленных частей логотипа |
+| `onReady` | `() => void` | — | Колбэк после отрисовки первого кадра |
+| `onError` | `(error: Error) => void` | — | Колбэк, если WebGL недоступен или текстуры не загрузились |
+| `class` / `style` | `string` | `''` / — | CSS-классы и inline-стили контейнера |
+
+## Особенности
+
+- WebGL2 и GLSL ES 3.00 без сторонних библиотек
+- Плотность пикселей ограничена — компонент не тормозит на слабых устройствах
+- Размер canvas пересчитывается через `ResizeObserver`
+- GPU-ресурсы освобождаются при размонтировании компонента
+- Если WebGL недоступен, компонент сообщает об этом через `onError`

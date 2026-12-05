@@ -3,6 +3,7 @@
 	import './illustration-theme.css';
 	import { page } from '$app/state';
 	import CommandPalette from '$lib/components/content/search/CommandPalette.svelte';
+	import SiteIntro from '$lib/components/home/SiteIntro.svelte';
 	import { contentUiDefaults } from '$lib/config/content-ui';
 	import { siteConfig } from '$lib/config/site';
 	import { flagshipProducts } from '$lib/config/products';
@@ -177,5 +178,6 @@
 	{/if}
 </svelte:head>
 
+<SiteIntro />
 <CommandPalette {searchConfig} />
 {@render children()}

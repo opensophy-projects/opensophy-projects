@@ -52,10 +52,27 @@
 				.package-manager-tab[data-package-manager='yarn']::after {
 				opacity: 1;
 			}
+			/*
+			 * Интро сайта: экран с логотипом при первом визите. Отметка о
+			 * визите ставится скриптом ниже, до гидрации, поэтому при
+			 * повторном заходе экран скрыт сразу — без мигания.
+			 */
+			html[data-intro-seen='1'] .site-intro {
+				display: none !important;
+			}
 		</style>
 		<script>
 			(() => {
 				document.documentElement.classList.add('js');
+
+				// Отметка о первом визите: интро показывается один раз за сессию.
+				try {
+					if (sessionStorage.getItem('opensophy-intro-seen') === '1') {
+						document.documentElement.dataset.introSeen = '1';
+					}
+				} catch {
+					// Приватный режим может запрещать хранилище — не критично.
+				}
 
 				// Восстановление темы из localStorage или системных настроек
 				const storageKey = 'docs-theme';

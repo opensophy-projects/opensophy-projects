@@ -1,0 +1,139 @@
+---
+title: Логотип с эффектом проявления
+description: WebGL-компонент, который проявляет логотип по маске прогресса с бегущей световой волной.
+keywords: 'Opensophy, LogoReveal, logo reveal, WebGL, интро, заставка, UI components, библиотека компонентов, open-source'
+---
+
+<script lang="ts">
+	import { ComponentPreview } from '$lib';
+	import LogoReveal from '$lib/components/ui-registry/LogoReveal.svelte';
+	import { LogoRevealSource } from '$lib/components/ui-registry/ui-demo-sources';
+	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
+
+	const controls: ComponentPreviewControl[] = [
+		{
+			type: 'color',
+			name: 'color',
+			label: 'Цвет логотипа',
+			defaultValue: '#f43f5e'
+		},
+		{
+			type: 'number',
+			name: 'revealDuration',
+			label: 'Длительность проявления',
+			defaultValue: 2.4,
+			min: 0.5,
+			max: 6,
+			step: 0.1,
+			unit: 'с'
+		},
+		{
+			type: 'number',
+			name: 'delay',
+			label: 'Задержка',
+			defaultValue: 0,
+			min: 0,
+			max: 4,
+			step: 0.1,
+			unit: 'с'
+		},
+		{
+			type: 'number',
+			name: 'fill',
+			label: 'Размер логотипа',
+			defaultValue: 0.95,
+			min: 0.2,
+			max: 1,
+			step: 0.05
+		}
+	];
+</script>
+
+# Логотип с эффектом проявления
+
+`LogoReveal` проявляет логотип по маске прогресса: пиксели появляются в порядке яркости маски, а за фронтом проявления идёт световая волна. Рендер — WebGL2 на голом GLSL, без сторонних библиотек, поэтому компонент стартует быстро даже на медленной сети.
+
+Маска по умолчанию — плоское серое поле (`/logo-progress-mask.webp`), поэтому логотип проявляется диагональной волной. Свою маску можно подключить пропсом `maskSrc`: чем светлее пиксель маски, тем раньше он появится.
+
+## Интерактивное демо
+
+<ComponentPreview
+	controls={controls}
+	sources={[{ name: 'LogoReveal.svelte', code: LogoRevealSource, language: 'svelte' }]}
+>
+	{#snippet children(values)}
+		<div class="flex h-[360px] w-full items-center justify-center overflow-hidden rounded-lg bg-background-inset p-8">
+			<LogoReveal
+				class="h-full w-full"
+				color={values.color as string}
+				revealDuration={values.revealDuration as number}
+				delay={values.delay as number}
+				fill={values.fill as number}
+			/>
+		</div>
+	{/snippet}
+</ComponentPreview>
+
+## Использование
+
+### Базовый вариант
+
+```svelte
+<script lang="ts">
+	import LogoReveal from '$lib/components/ui-registry/LogoReveal.svelte';
+</script>
+
+<LogoReveal class="h-64 w-64" />
+```
+
+### Интро с ожиданием загрузки страницы
+
+Компонент сообщает о завершении проявления через `onComplete` — по нему можно убирать экран-заставку.
+
+```svelte
+<script lang="ts">
+	import LogoReveal from '$lib/components/ui-registry/LogoReveal.svelte';
+
+	let ready = $state(false);
+</script>
+
+<LogoReveal
+	class="h-72 w-72"
+	revealDuration={2.4}
+	onComplete={() => (ready = true)}
+	onError={(error) => console.warn(error.message)}
+/>
+
+{#if !ready}
+	<p>Загружаем сайт</p>
+{/if}
+```
+
+### Своя маска проявления
+
+```svelte
+<LogoReveal maskSrc="/my-progress-map.png" src="/my-logo.png" color="#38bdf8" />
+```
+
+## Пропсы
+
+| Пропс | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `src` | `string` | `'/logo.png'` | URL логотипа |
+| `maskSrc` | `string` | `'/logo-progress-mask.webp'` | URL маски прогресса |
+| `color` | `string` | `'#f43f5e'` | Цвет логотипа в HEX |
+| `fill` | `number` | `0.95` | Доля меньшей стороны контейнера, которую занимает логотип |
+| `revealDuration` | `number` | `3.2` | Длительность проявления в секундах |
+| `delay` | `number` | `0` | Задержка перед началом проявления в секундах |
+| `onReady` | `() => void` | — | Колбэк после отрисовки первого кадра |
+| `onComplete` | `() => void` | — | Колбэк после полного проявления |
+| `onError` | `(error: Error) => void` | — | Колбэк, если WebGL недоступен или текстуры не загрузились |
+| `class` / `style` | `string` | `''` / — | CSS-классы и inline-стили контейнера |
+
+## Особенности
+
+- WebGL2 и GLSL ES 3.00 без сторонних библиотек: нет тяжёлого бандла
+- Плотность пикселей ограничена, поэтому компонент не тормозит на слабых устройствах
+- Размер canvas пересчитывается через `ResizeObserver`
+- GPU-ресурсы освобождаются при размонтировании компонента
+- Если WebGL недоступен, компонент сообщает об этом через `onError` — вызывающая страница может показать обычное изображение логотипа
