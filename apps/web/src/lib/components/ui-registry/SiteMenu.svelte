@@ -34,16 +34,10 @@
       links: [
         {
           label: "NginxionS",
-          description: "Обратный прокси с ML-WAF, CrowdSec, своим PKI и mTLS. В разработке.",
+          description: "Обратный прокси с ML-WAF, CrowdSec, своим PKI и mTLS.",
           href: "/nginxions",
           icon: IbmCloudGateKeeper,
           flame: true,
-        },
-        {
-          label: "os.docs",
-          description: "Платформа для документации и публикации контента.",
-          href: "/docs/opensophy-docs",
-          icon: DocumentMultiple_01,
         },
       ],
     },
@@ -51,7 +45,7 @@
       title: "Библиотеки",
       links: [
         {
-          label: "os.ui",
+          label: "Svelosophy",
           description:
             "Библиотека готовых UI-компонентов с живым превью и гибкими настройками.",
           href: "/components/overview",
@@ -61,8 +55,14 @@
       ],
     },
     {
-      title: "Инструменты",
+      title: "Архив",
       links: [
+        {
+          label: "os.docs",
+          description: "Платформа для документации и публикации контента.",
+          href: "/docs/opensophy-docs",
+          icon: DocumentMultiple_01,
+        },
         {
           label: "os.mtls",
           description:
@@ -76,13 +76,6 @@
 
   // Огонь в цвет акцента сайта (#f43f5e), невысокий — чтобы помещался в панель
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
-
-  // ---- Компоненты: прямая ссылка в навигации (без выпадающей панели) ----
-  const _componentsLink = {
-    id: "components",
-    label: "Компоненты",
-    href: "/components",
-  };
 
   // ---- Решения: плоский ряд карточек ----
   const solutionLinks = [

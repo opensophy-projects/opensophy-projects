@@ -18,7 +18,6 @@
 
   const GITHUB_UI_REGISTRY_URL =
     "https://github.com/opensophy-projects/site/tree/main/apps/web/src/lib/components/ui-registry";
-
   import { onMount } from "svelte";
   let accentColor = $state("#ffffff");
 
@@ -31,8 +30,8 @@
 </script>
 
 <PageSeo
-  title="Библиотека компонентов — opensophy"
-  description="Готовые Svelte-компоненты Opensophy для интерфейса, карточек, типографики, медиа, текстур, иллюстраций, графиков и документации."
+  title="Svelosophy — библиотека компонентов — opensophy"
+  description="Готовые Svelte-компоненты Svelosophy для интерфейса, карточек, типографики, медиа, текстур, иллюстраций, графиков и документации."
   type="website"
 />
 
@@ -52,7 +51,7 @@
     <div
       class="relative z-10 flex w-full max-w-5xl flex-col items-center gap-6 text-center"
     >
-      <p class="hero-name">Библиотека компонентов</p>
+      <p class="hero-name">Svelosophy</p>
       <h1 class="hero-lead">
         Готовые Svelte-компоненты для <TextLoop
           texts={heroLoopTexts}

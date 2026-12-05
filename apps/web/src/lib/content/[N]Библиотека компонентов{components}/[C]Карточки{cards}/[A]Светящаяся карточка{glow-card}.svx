@@ -38,7 +38,7 @@ keywords: 'Opensophy, Светящаяся карточка, UI, UI components, 
 			borderRadius={12}
 		>
 			<div class="p-4">
-				<span class="text-sm font-bold font-mono text-foreground">os.ui</span>
+				<span class="text-sm font-bold font-mono text-foreground">Svelosophy</span>
 				<p class="text-xs text-foreground-muted mt-1">Библиотека компонентов</p>
 			</div>
 		</CardProject>

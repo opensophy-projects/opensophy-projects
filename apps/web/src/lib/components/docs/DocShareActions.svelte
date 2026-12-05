@@ -36,9 +36,10 @@
 	const assistantUrls = $derived(resolveAssistantUrls(pageActionsConfig, rawUrl));
 	const chatGptUrl = $derived(assistantUrls.chatGptUrl);
 	const claudeUrl = $derived(assistantUrls.claudeUrl);
+	const deepWikiUrl = $derived(assistantUrls.deepWikiUrl);
 	const canShowCopy = $derived(pageActionsConfig.showCopyMarkdown && Boolean(rawPath));
 	const hasActions = $derived(
-		canShowCopy || Boolean(chatGptUrl) || Boolean(claudeUrl)
+		canShowCopy || Boolean(chatGptUrl) || Boolean(claudeUrl) || Boolean(deepWikiUrl)
 	);
 	const actionItemClass =
 		'relative z-10 flex items-center gap-2 rounded-sm px-3 py-1.5 text-left font-medium tracking-normal text-foreground-muted transition-colors duration-150 ease-out hover:text-foreground focus-visible:text-foreground';
@@ -243,6 +244,37 @@
 						/>
 					</svg>
 					<span>{pageActionsConfig.assistants.claude.label}</span>
+					<Launch class="ml-auto size-4 flex-none" />
+					<span class="sr-only">{opensInNewTabLabel}</span>
+				</a>
+			{/if}
+
+			{#if deepWikiUrl}
+				<a
+					class={actionItemClass}
+					href={deepWikiUrl}
+					target="_blank"
+					rel="external"
+					onmouseenter={(event) => { showHoverIndicator(event.currentTarget); }}
+					onfocus={(event) => { showHoverIndicator(event.currentTarget); }}
+				>
+					<svg
+						role="img"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.6"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						aria-hidden="true"
+						class="size-4 flex-none"
+					>
+						<title>DeepWiki</title>
+						<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" />
+						<path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
+						<path d="M9 8.5h.01M15 8.5h.01" />
+					</svg>
+					<span>{pageActionsConfig.assistants.deepwiki.label}</span>
 					<Launch class="ml-auto size-4 flex-none" />
 					<span class="sr-only">{opensInNewTabLabel}</span>
 				</a>

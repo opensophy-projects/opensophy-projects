@@ -1,0 +1,84 @@
+---
+title: Svelosophy
+description: Иллюстрация ленты-змейки с орбитами и узлами — фирменный знак библиотеки компонентов Svelosophy.
+keywords: 'Opensophy, Svelosophy, Svelte, SVG, illustration, UI components'
+---
+
+<script lang="ts">
+	import { ComponentPreview } from '$lib';
+	import Svelosophy from '$lib/components/ui-registry/Svelosophy.svelte';
+	import source from '$lib/components/ui-registry/Svelosophy.svelte?raw';
+	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
+
+	const controls: ComponentPreviewControl[] = [
+		{ type: 'color', name: 'accent', label: 'Акцент', defaultValue: '#f43f5e' },
+		{
+			type: 'number',
+			name: 'intensity',
+			label: 'Реакция на курсор',
+			defaultValue: 1,
+			min: 0,
+			max: 2,
+			step: 0.1
+		}
+	];
+</script>
+
+# Svelosophy
+
+`Svelosophy` — иллюстрация-лента с орбитами и узлами. Это знак библиотеки компонентов: тонкая линия, минимум деталей и живая реакция на курсор.
+
+Рисунок построен на токенах темы, поэтому одинаково читается в светлой и тёмной теме. Наведите курсор: лента и орбиты слегка расходятся в разные стороны.
+
+## Интерактивное демо
+
+<ComponentPreview controls={controls} sources={[{ name: 'Svelosophy.svelte', code: source, language: 'svelte' }]}>
+	{#snippet children(values)}
+		<Svelosophy
+			accent={values.accent as string}
+			intensity={values.intensity as number}
+		/>
+	{/snippet}
+</ComponentPreview>
+
+## Использование
+
+```svelte
+<script lang="ts">
+	import Svelosophy from '$lib/components/ui-registry/Svelosophy.svelte';
+</script>
+
+<Svelosophy accent="#f43f5e" intensity={1} />
+```
+
+## Пропсы
+
+| Пропс | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `accent` | `string` | `'var(--accent)'` | Цвет ленты и точек-узлов |
+| `intensity` | `number` | `1` | Амплитуда реакции на курсор; `0` — без реакции |
+| `width` | `string` | `'min(92vw, 520px)'` | CSS-ширина иллюстрации |
+| `label` | `string` | `'Лента Svelosophy с орбитами и узлами'` | Доступное имя SVG |
+
+## Темизация
+
+Цвета берутся из токенов сайта. Их можно переопределить через CSS-переменные:
+
+| Переменная | Назначение | По умолчанию |
+| --- | --- | --- |
+| `--svl-ink` | Цвет линий основной фигуры | `var(--foreground)` |
+| `--svl-paper` | Заливка фигуры | `var(--background)` |
+| `--svl-soft` | Приглушённые линии орбит | `var(--foreground-muted)` |
+| `--svl-accent` | Акцентные элементы | `var(--accent)` |
+
+```svelte
+<Svelosophy class="my-logo" />
+```
+
+```css
+.my-logo {
+	--svl-ink: #e4e4e7;
+	--svl-paper: #19191d;
+	--svl-accent: #f43f5e;
+}
+```

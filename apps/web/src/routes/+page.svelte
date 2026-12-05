@@ -8,7 +8,8 @@
   import Terminal from "$lib/components/ui-registry/Terminal.svelte";
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import ProductsPanel from "$lib/components/home/ProductsPanel.svelte";
+  import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
+  import AnalyticsIllustr from "$lib/components/ui-registry/AnalyticsIllustr.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
   // ─── Порядок загрузки hero ────────────────────────────────────
@@ -288,6 +289,18 @@
     <h2 class="section-overline"><Badge variant="accent">О нас</Badge></h2>
     <div class="component-grid">
       <article class="component-cell">
+        <div class="component-visual component-visual-svelosophy">
+          <Svelosophy width="100%" />
+        </div>
+        <div class="component-copy">
+          <h2>Современный дизайн</h2>
+          <p>
+            <span class="text-strong">Собираем интерфейсы из библиотеки Svelosophy:</span>
+            <span class="text-accent">современный дизайн,</span> готовые компоненты с живым превью и настройками — от иллюстраций и графиков до анимаций.
+          </p>
+        </div>
+      </article>
+      <article class="component-cell">
         <div class="component-visual component-visual-shield">
           <ShieldInfinity accent="#f43f5e" width="100%" />
         </div>
@@ -335,36 +348,18 @@
           </p>
         </div>
       </article>
-    </div>
-
-    <div class="services-actions showcase-actions">
-      <a class="services-action services-action-primary" href="/solutions">Посмотреть все услуги</a>
-    </div>
-  </section>
-
-  <!-- Продукты -->
-  <ProductsPanel />
-
-  <!-- Contacts -->
-  <section class="section-block contact-section" aria-label="Контакты">
-    <p class="section-overline"><Badge variant="accent">Контакты</Badge></p>
-    <div class="inset-shadow relative overflow-hidden rounded-xl bg-background-inset p-1.5">
-      <div class="contact-card card rounded-lg bg-background">
-        <h2 class="contact-title">
-          <span class="text-foreground">Остались вопросы?</span>
-          <span class="text-accent">Напишите нам</span>
-        </h2>
-        <p class="contact-text">
-          Расскажите о задаче — подскажем, как её решить, и подберём подходящую услугу.
-        </p>
-        <div class="services-actions contact-actions">
-          <button
-            type="button"
-            class="services-action services-action-primary"
-            onclick={() => contactsState.open()}>Написать нам</button
-          >
+      <article class="component-cell">
+        <div class="component-visual component-visual-analytics">
+          <AnalyticsIllustr width="100%" />
         </div>
-      </div>
+        <div class="component-copy">
+          <h2>Управляйте и защищайте как enterprise</h2>
+          <p>
+            <span class="text-strong">NginxionS закрывает весь контур эксплуатации:</span>
+            <span class="text-accent">аналитика трафика, WAF, CrowdSec, свой PKI и mTLS</span> — в одном интерфейсе, с ролями, аудитом и уведомлениями.
+          </p>
+        </div>
+      </article>
     </div>
   </section>
 </main>
@@ -484,16 +479,17 @@
     opacity: 0.9;
   }
 
+  /* Три колонки на ПК: текст слева, ASCII-логотип по центру, кнопки справа */
   .hero-inner {
     position: relative;
     z-index: 10;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
     align-items: center;
-    column-gap: clamp(1.5rem, 4vw, 4rem);
+    column-gap: clamp(1rem, 3vw, 3rem);
     row-gap: 0;
     width: calc(100% - 2rem);
-    max-width: 80rem;
+    max-width: 90rem;
     margin: 0 auto;
     padding: 0 1.25rem;
   }
@@ -521,27 +517,28 @@
     color: var(--foreground-muted);
     grid-column: 1;
     grid-row: 1;
-    align-self: end;
+    align-self: center;
   }
 
   .hero-lead-line {
     display: block;
   }
 
+  /* Кнопки уходят в правую колонку */
   .services-actions.hero-actions {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: start;
-    justify-content: flex-start;
-    margin-top: 1.5rem;
+    grid-column: 3;
+    grid-row: 1;
+    align-self: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
   }
 
   .hero-logo {
     position: relative;
     width: 100%;
-    justify-self: end;
+    justify-self: center;
     grid-column: 2;
-    grid-row: 1 / span 2;
+    grid-row: 1;
     align-self: center;
     height: clamp(22rem, 34vw, 36rem);
     color: var(--accent);
@@ -758,35 +755,20 @@
 
   /* ─── Component showcase ─────────────────────────────────── */
   .component-showcase {
-    width: calc(100% - 2rem);
-    max-width: 92rem;
+    width: 100%;
+    max-width: none;
     margin: 0 auto;
-    padding: 0.5rem 1.25rem clamp(3rem, 6vw, 6rem);
+    padding: 0.5rem clamp(1rem, 2.2vw, 2.5rem) clamp(3rem, 6vw, 6rem);
     box-sizing: border-box;
   }
 
+  /* Шесть иллюстраций в одну линию на широких экранах */
   .component-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     align-items: start;
-    gap: clamp(1.5rem, 2.5vw, 3rem);
+    gap: clamp(1rem, 1.8vw, 2rem);
     width: 100%;
-  }
-
-  .component-showcase .showcase-actions {
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-  }
-
-  @media (max-width: 767px) {
-    .component-showcase .showcase-actions {
-      flex-direction: column;
-      align-items: stretch;
-      flex-wrap: nowrap;
-      width: 100%;
-      max-width: 24rem;
-      margin-left: auto;
-      margin-right: auto;
-    }
   }
 
   .component-cell {
@@ -827,9 +809,9 @@
   }
 
   .component-copy h2 {
-    margin: 0 0 0.85rem;
+    margin: 0 0 0.75rem;
     color: var(--foreground);
-    font-size: clamp(1.1rem, 1.4vw, 1.4rem);
+    font-size: clamp(1rem, 1.05vw, 1.2rem);
     font-weight: 600;
     line-height: 1.25;
     letter-spacing: -0.025em;
@@ -838,7 +820,7 @@
   .component-copy p {
     margin: 0;
     color: var(--foreground-muted);
-    font-size: clamp(1.1rem, 1.5vw, 1.45rem);
+    font-size: clamp(0.95rem, 0.95vw, 1.15rem);
     font-weight: 500;
     line-height: 1.45;
     letter-spacing: -0.02em;
@@ -852,6 +834,17 @@
     color: var(--accent);
   }
 
+  @media (max-width: 1279px) {
+    .component-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem);
+    }
+
+    .component-visual {
+      min-height: clamp(13rem, 22vw, 18rem);
+    }
+  }
+
   @media (max-width: 1099px) {
     .component-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -863,11 +856,11 @@
     }
 
     .component-copy h2 {
-      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
     }
 
     .component-copy p {
-      font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
     }
   }
 
@@ -896,11 +889,6 @@
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
-  .section-block {
-    padding-top: clamp(0.75rem, 1.5vw, 1.25rem);
-    padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
-  }
-
   .section-overline {
     display: flex;
     justify-content: center;
@@ -941,59 +929,5 @@
     border-color: transparent;
     background: var(--accent);
     color: #fff;
-  }
-
-  /* ─── Contacts ─────────────────────────────────────────────── */
-  .contact-section {
-    width: 82rem;
-    max-width: calc(100vw - 2rem);
-    margin: 0 auto;
-    box-sizing: border-box;
-    padding-bottom: clamp(3rem, 6vw, 6rem);
-  }
-
-  .contact-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.9rem;
-    padding: 2.5rem 1.5rem;
-    text-align: center;
-    box-sizing: border-box;
-  }
-
-  .contact-title {
-    margin: 0;
-    font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-    font-weight: 500;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-  }
-
-  .contact-title span {
-    display: block;
-  }
-
-  .contact-text {
-    margin: 0;
-    max-width: 34rem;
-    font-size: clamp(1rem, 1.35vw, 1.2rem);
-    font-weight: 500;
-    line-height: 1.45;
-    letter-spacing: -0.02em;
-    color: var(--foreground-muted);
-  }
-
-  @media (max-width: 767px) {
-    .contact-card {
-      padding: 2rem 1.25rem;
-    }
-
-    .contact-actions {
-      flex-direction: column;
-      align-items: stretch;
-      width: 100%;
-      max-width: 20rem;
-    }
   }
 </style>

@@ -2,6 +2,8 @@
 .component-visual-shield .hl,
 .component-visual-phosphor .hl-wrap,
 .component-visual-terminal .hl-wrap,
+.component-visual-svelosophy .svl,
+.component-visual-analytics .anl,
 .hl-wrap,
 .radar {
   --hl-bg: var(--background);
@@ -19,6 +21,8 @@
 .dark .component-visual-shield .hl,
 .dark .component-visual-phosphor .hl-wrap,
 .dark .component-visual-terminal .hl-wrap,
+.dark .component-visual-svelosophy .svl,
+.dark .component-visual-analytics .anl,
 .dark .hl-wrap,
 .dark .radar {
   --hl-bg: #090909;

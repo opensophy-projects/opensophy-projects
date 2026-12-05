@@ -72,7 +72,7 @@
 	const navigationLinks = [
 		['NginxionS', '/nginxions'],
 		['Услуги', '/solutions'],
-		['Библиотека компонентов os.ui', '/components/overview'],
+		['Библиотека компонентов Svelosophy', '/components/overview'],
 		['База знаний', '/article/general'],
 		['Новости', '/news'],
 		['Статус', '/status']

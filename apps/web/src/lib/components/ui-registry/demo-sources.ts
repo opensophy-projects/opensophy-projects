@@ -32,6 +32,8 @@ import ElectriclogoSource from './Electriclogo.svelte?raw';
 import AsciiSweepSource from './AsciiSweep.svelte?raw';
 import LogoRevealSource from './LogoReveal.svelte?raw';
 import LogoLoaderSource from './LogoLoader.svelte?raw';
+import SvelosophySource from './Svelosophy.svelte?raw';
+import AnalyticsIllustrSource from './AnalyticsIllustr.svelte?raw';
 
 export {
 	ButtonSource,
@@ -67,5 +69,7 @@ export {
 	ElectriclogoSource,
 	AsciiSweepSource,
 	LogoRevealSource,
-	LogoLoaderSource
+	LogoLoaderSource,
+	SvelosophySource,
+	AnalyticsIllustrSource
 };

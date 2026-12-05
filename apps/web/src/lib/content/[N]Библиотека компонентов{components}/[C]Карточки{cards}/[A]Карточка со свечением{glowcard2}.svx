@@ -94,7 +94,7 @@ keywords: 'Opensophy, Карточка со свечением, glowcard, UI, б
 <GlowCard
 	eyebrow="ДОКУМЕНТАЦИЯ"
 	title="Изучить компоненты"
-	href="/components"
+	href="/components/overview"
 >
 	<p>Открыть библиотеку компонентов.</p>
 </GlowCard>

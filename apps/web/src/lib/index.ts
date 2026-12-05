@@ -8,8 +8,12 @@ export { default as ScrollArea } from './components/ui-registry/ScrollArea.svelt
 export { default as DiaText } from './components/ui-registry/DiaText.svelte';
 export { default as LogoReveal } from './components/ui-registry/LogoReveal.svelte';
 export { default as LogoLoader } from './components/ui-registry/LogoLoader.svelte';
+export { default as Svelosophy } from './components/ui-registry/Svelosophy.svelte';
+export { default as AnalyticsIllustr } from './components/ui-registry/AnalyticsIllustr.svelte';
 export type { LogoRevealProps } from './components/ui-registry/LogoReveal.svelte';
 export type { LogoLoaderProps } from './components/ui-registry/LogoLoader.svelte';
+export type { SvelosophyProps } from './components/ui-registry/Svelosophy.svelte';
+export type { AnalyticsIllustrProps } from './components/ui-registry/AnalyticsIllustr.svelte';
 export {
 	DEFAULT_LOGO_COLOR,
 	DEFAULT_LOGO_MASK_SRC,

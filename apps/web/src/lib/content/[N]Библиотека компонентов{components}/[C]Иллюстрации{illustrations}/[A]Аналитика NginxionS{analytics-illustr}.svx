@@ -1,0 +1,85 @@
+---
+title: Аналитика NginxionS
+description: Иллюстрация панели аналитики под лупой — трафик, запросы, производительность и безопасность в NginxionS.
+keywords: 'Opensophy, NginxionS, аналитика, SVG, illustration, UI components'
+---
+
+<script lang="ts">
+	import { ComponentPreview } from '$lib';
+	import AnalyticsIllustr from '$lib/components/ui-registry/AnalyticsIllustr.svelte';
+	import source from '$lib/components/ui-registry/AnalyticsIllustr.svelte?raw';
+	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
+
+	const controls: ComponentPreviewControl[] = [
+		{ type: 'color', name: 'accent', label: 'Акцент', defaultValue: '#f43f5e' },
+		{
+			type: 'number',
+			name: 'intensity',
+			label: 'Реакция на курсор',
+			defaultValue: 1,
+			min: 0,
+			max: 2,
+			step: 0.1
+		}
+	];
+</script>
+
+# Аналитика NginxionS
+
+`AnalyticsIllustr` — иллюстрация панели аналитики под лупой. Это визуальный символ NginxionS: весь трафик, запросы, производительность и безопасность видны в одном интерфейсе.
+
+Рисунок построен на токенах темы, поэтому одинаково читается в светлой и тёмной теме. Наведите курсор: лупа сместится за указателем, а столбцы нагрузки вытянутся рядом с ней.
+
+## Интерактивное демо
+
+<ComponentPreview controls={controls} sources={[{ name: 'AnalyticsIllustr.svelte', code: source, language: 'svelte' }]}>
+	{#snippet children(values)}
+		<AnalyticsIllustr
+			accent={values.accent as string}
+			intensity={values.intensity as number}
+		/>
+	{/snippet}
+</ComponentPreview>
+
+## Использование
+
+```svelte
+<script lang="ts">
+	import AnalyticsIllustr from '$lib/components/ui-registry/AnalyticsIllustr.svelte';
+</script>
+
+<AnalyticsIllustr accent="#f43f5e" intensity={1} />
+```
+
+## Пропсы
+
+| Пропс | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `accent` | `string` | `'var(--accent)'` | Цвет столбцов, линии тренда и лупы |
+| `intensity` | `number` | `1` | Амплитуда реакции на курсор; `0` — без реакции |
+| `width` | `string` | `'min(92vw, 520px)'` | CSS-ширина иллюстрации |
+| `label` | `string` | `'Панель аналитики NginxionS под лупой'` | Доступное имя SVG |
+
+## Темизация
+
+Цвета берутся из токенов сайта. Их можно переопределить через CSS-переменные:
+
+| Переменная | Назначение | По умолчанию |
+| --- | --- | --- |
+| `--anl-ink` | Цвет линий основной фигуры | `var(--foreground)` |
+| `--anl-paper` | Заливка карточки и лупы | `var(--background)` |
+| `--anl-edge` | Заливка полей и подложек | `var(--background-inset)` |
+| `--anl-muted` | Приглушённые линии | `var(--foreground-muted)` |
+| `--anl-accent` | Акцентные элементы | `var(--accent)` |
+
+```svelte
+<AnalyticsIllustr class="my-analytics" />
+```
+
+```css
+.my-analytics {
+	--anl-ink: #e4e4e7;
+	--anl-paper: #19191d;
+	--anl-accent: #f43f5e;
+}
+```

@@ -452,6 +452,31 @@
 		{#if showThemeToggle}
 			<ThemeToggle />
 		{/if}
+		<a
+			class="group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95]"
+			href={contentUiDefaults.pageActions.assistants.deepwiki.hrefTemplate}
+			target="_blank"
+			rel="external"
+			aria-label="Спросить у DeepWiki (opens in a new tab)"
+			title="Спросить у DeepWiki"
+		>
+			<svg
+				role="img"
+				viewBox="0 0 24 24"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="1.6"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+				class="size-4 flex-none"
+			>
+				<title>DeepWiki</title>
+				<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z" />
+				<path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z" />
+				<path d="M9 8.5h.01M15 8.5h.01" />
+			</svg>
+		</a>
 		{#if showRepositoryLink}
 			<a
 				class="group transition-scale inset-shadow relative inline-flex size-7 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground duration-150 ease-out active:scale-[0.95]"
