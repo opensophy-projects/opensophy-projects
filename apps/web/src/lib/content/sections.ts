@@ -181,7 +181,7 @@ function generateNavigationFromSection(
 	// Получаем название секции из имени [N]-директории
 	const sectionDirName = sectionDirPath.split('/').pop() ?? sectionId;
 	const sectionParsed = parseNamedContentPath(sectionDirName);
-	const sectionLabel = sectionParsed?.title ?? slugToDisplay(sectionId);
+	const sectionLabel = sectionId === 'components' ? 'Svelosophy' : (sectionParsed?.title ?? slugToDisplay(sectionId));
 
 	sortItemsByPriority(items);
 

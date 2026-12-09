@@ -1,10 +1,10 @@
 ---
-title: Библиотека компонентов
+title: Svelosophy
 description: Готовые Svelte-компоненты для документации, лендингов и интерфейсов — с живым превью и исходным кодом.
-keywords: 'Opensophy, Библиотека компонентов, UI, UI components, библиотека компонентов, open-source'
+keywords: 'Svelosophy, Opensophy, Библиотека компонентов, UI, UI components, библиотека компонентов, open-source'
 ---
 
-# Библиотека компонентов
+# Svelosophy
 
 [Ссылка на проект](https://github.com/opensophy-projects/site/tree/main/apps/web/src/lib/components/ui-registry)
 
