@@ -60,13 +60,13 @@
 	}
 </script>
 
-<span class="inset-shadow my-8 block overflow-hidden rounded-lg bg-background-inset p-1.5">
+<span class="inset-shadow mx-auto my-8 block w-fit max-w-full overflow-hidden rounded-lg bg-background-inset p-1.5">
 	<img
 		{...restProps}
 		{alt}
 		{src}
 		class={cn(
-			'block w-full cursor-zoom-in rounded-md bg-background object-cover card',
+			'article-image mx-auto block h-auto w-auto max-w-full cursor-zoom-in rounded-md bg-background object-contain card',
 			className
 		)}
 		onclick={openImage}
@@ -126,3 +126,10 @@
 		</div>
 	</Overlay>
 {/if}
+
+<style>
+	.article-image {
+		max-width: min(100%, 45rem);
+		max-height: min(60vh, 27.5rem);
+	}
+</style>
