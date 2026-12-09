@@ -27,7 +27,7 @@
 	}: Props = $props();
 
 	let index = $state(0);
-	let nextIndex = $state(0);
+	let previousIndex = $state(-1);
 	let animate = $state(false);
 
 	const groups = $derived.by(() => {
@@ -50,7 +50,7 @@
 
 	$effect(() => {
 		index = 0;
-		nextIndex = groupsLength > 1 ? 1 : 0;
+		previousIndex = -1;
 		animate = false;
 	});
 
@@ -74,9 +74,8 @@
 		}
 
 		const intervalId = window.setInterval(() => {
-			const newIndex = (index + 1) % groupsLength;
-			index = newIndex;
-			nextIndex = (newIndex + 1) % groupsLength;
+			previousIndex = index;
+			index = (index + 1) % groupsLength;
 		}, interval);
 
 		return () => {
@@ -89,20 +88,22 @@
 	<div class="grid w-full place-items-center" {...props}>
 		{#each groups as group, groupIndex (groupIndex)}
 			{@const isCurrent = groupIndex === index}
-			{@const isNext = canLoop && animate && groupIndex === nextIndex}
-			{@const isVisible = canLoop ? isCurrent || isNext : isCurrent}
+			{@const isPrevious = canLoop && animate && groupIndex === previousIndex}
+			{@const isVisible = canLoop ? isCurrent || isPrevious : isCurrent}
 
 			<div
 				class={cn("flex w-full items-center justify-center gap-10 bg-transparent", className)}
 				style:grid-area="1 / 1"
-				style:pointer-events={isVisible ? "auto" : "none"}
+				style:pointer-events={isCurrent ? "auto" : "none"}
+				inert={!isCurrent}
+				aria-hidden={!isCurrent}
 			>
 				{#each group as item, itemIndex (`${groupIndex}-${itemIndex}`)}
 					<div
-						class:logo-enter={animate && isVisible && !isCurrent}
-						class:logo-exit={animate && isVisible && isCurrent}
+						class:logo-enter={animate && isCurrent && previousIndex !== -1}
+						class:logo-exit={isPrevious}
 						class:logo-hidden={(animate && !isVisible) || (!animate && !isCurrent)}
-						class:logo-static={!animate && isCurrent}
+						class:logo-static={isCurrent && (!animate || previousIndex === -1)}
 						style:animation-delay={`${itemIndex * stagger}s`}
 						style:animation-duration={`${duration}ms`}
 						style:animation-fill-mode="both"
