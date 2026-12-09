@@ -708,7 +708,11 @@
     font-weight: 600;
     letter-spacing: -0.01em;
     white-space: nowrap;
-    color: var(--foreground);
+    color: #202024;
+  }
+
+  :global(html.dark) .sponsor-text {
+    color: #f5f5f5;
   }
 
   @media (max-width: 1023px) {
