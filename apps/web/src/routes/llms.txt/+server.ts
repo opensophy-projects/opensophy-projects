@@ -21,9 +21,9 @@ type ContentEntry = {
 const summary = `${siteConfig.name} is ${siteConfig.description}`;
 
 const overviewParagraphs = [
-	'Opensophy — инициатива, которая развивает DevSecOps и Open Source и делает их доступнее для разработчиков и команд.', '',
+	'Opensophy — мастерская DevSecOps, которая помогает бизнесу автоматизировать процессы, создавать цифровые продукты и защищать инфраструктуру.', '',
 	'## Чем занимается', '',
-	'Внедрение DevSecOps: автоматизация, безопасность и инфраструктура; развитие open-source инструментов и образовательных материалов.', '',
+	'Автоматизация защиты бизнеса и повторяющихся задач; разработка цифровых продуктов и устранение технических проблем; аудит безопасности и устранение рисков; проектирование интерфейсов на базе Svelosophy; управление инфраструктурой и защита сервисов с NginxionS. Развитие open-source инструментов и образовательных материалов.', '',
 	'## Услуги', '',
 	'- Проверка безопасности (blackbox, graybox, whitebox).', '- Code review безопасности.', '- Поиск утечек данных (Data Leak Search).', '- Интеграция DevSecOps.', '- Консультация.', '- Поиск и устранение неполадок.', '',
 	'## Продукты', '',
@@ -45,7 +45,7 @@ type StaticPage = {
 };
 
 const staticPages: StaticPage[] = [
-	{ title: 'Главная', path: '/', description: 'Обзор Opensophy, услуг DevSecOps и open-source продуктов.' },
+	{ title: 'Главная', path: '/', description: 'Шесть направлений работы Opensophy: DevSecOps, автоматизация, разработка, аудит безопасности, интерфейсы Svelosophy и управление инфраструктурой с NginxionS.' },
 	{ title: 'Услуги', path: '/solutions', description: 'Аудит безопасности, Code review, DevSecOps, консультации и устранение неполадок.' },
 	{ title: 'NginxionS', path: '/nginxions', description: 'Open-source обратный прокси на nginx с ML-WAF, CrowdSec, своим PKI и mTLS. В разработке.' },
 	{ title: 'Библиотека компонентов Svelosophy', path: '/components', description: 'Обзор библиотеки Svelte-компонентов Opensophy.' },
