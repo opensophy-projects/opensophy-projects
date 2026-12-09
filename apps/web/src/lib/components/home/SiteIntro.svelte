@@ -210,6 +210,10 @@
 		pointer-events: none;
 	}
 
+	:global(html.dark) .site-intro-aura {
+		display: none;
+	}
+
 	.site-intro-done {
 		/* Сначала гаснет логотип, затем плавно растворяется фон. */
 		animation: site-intro-leave 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
