@@ -752,10 +752,10 @@
     box-sizing: border-box;
   }
 
-  /* Five cards on wide screens; wrap as available CSS width decreases. */
+  /* Keep all five cards on one row on desktop; wrap only on smaller screens. */
   .component-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: start;
     gap: 2.5rem clamp(1rem, 1.8vw, 2rem);
     width: 100%;
@@ -835,6 +835,12 @@
 
   .component-copy .text-accent {
     color: var(--accent);
+  }
+
+  @media (max-width: 1023px) {
+    .component-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 767px) {
