@@ -421,7 +421,7 @@
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
     <CardSection variant="cases" />
     <div class="cases-links">
-      <a class="services-action cases-services" href="/solutions">Посмотреть все услуги</a>
+      <a class="services-action cases-services" href="/solutions">Посмотреть услуги</a>
       <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
         Контакты
       </button>
