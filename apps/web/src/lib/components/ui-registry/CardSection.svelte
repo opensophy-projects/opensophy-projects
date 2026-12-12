@@ -477,7 +477,7 @@
             ariaLabel="Схематичная динамика аудитории, не фактические данные по месяцам"
             class="h-full w-full" />
           </div>
-          <span class="case-chart-note">Иллюстративная динамика</span>
+          <span class="case-chart-note">Примерные данные</span>
         </div>
         <div class="card-body">
           <p class="card-badge">Открытые знания</p>
