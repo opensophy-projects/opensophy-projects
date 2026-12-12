@@ -1,4 +1,19 @@
 <script lang="ts">
+  import AreaChart from "$lib/components/charts/AreaChart.svelte";
+  import type { ChartConfig } from "$lib/components/charts/chart-utils";
+  import Electriclogo from "./Electriclogo.svelte";
+  import { themeStore } from "$lib/stores/theme.svelte";
+
+  let { variant = "services" }: { variant?: "services" | "cases" } = $props();
+
+  // Illustrative trend only: no measured monthly time series was provided.
+  const audienceTrend = [50, 50, 50, 48, 47, 51, 49, 49, 52, 50, 50, 51]
+    .map((value, index) => ({ period: String(index + 1), value }));
+  const audienceConfig = {
+    value: { label: "Условная динамика", colors: { light: ["#f43f5e"], dark: ["#f43f5e"] } }
+  } satisfies ChartConfig;
+  const agentVisible = ["мониторинг состояния серверов", "диагностика неполадок", "помощь инженерам"];
+  const agentHidden = ["управление инфраструктурой", "автоматизация рутинных операций"];
   // ─── Automation checklist items ───────────────────────────────────────────
   const automationVisible = [
     "ежедневный бэкап данных и логов",
@@ -12,7 +27,7 @@
   ];
 </script>
 
-<section class="services-grid">
+<section class="services-grid" class:cases-grid={variant === "cases"}>
   <style>
     /* ── Grid layout ─────────────────────────────────────────────────── */
     .services-grid {
@@ -451,6 +466,76 @@
     }
   </style>
 
+  {#if variant === "cases"}
+    <div class="card-shell case-wide">
+      <div class="card-inner case-audience">
+        <div class="visual-area case-chart">
+          <AreaChart data={audienceTrend} config={audienceConfig} xDataKey="period"
+            variant="gradient" strokeVariant="solid" curveType="linear"
+            grid={false} xAxis={false} yAxis={false} tooltip={false}
+            ariaLabel="Схематичная динамика аудитории, не фактические данные по месяцам"
+            class="h-full w-full" />
+          <span class="case-chart-note">Иллюстративная динамика</span>
+        </div>
+        <div class="card-body">
+          <p class="card-badge">Открытые знания</p>
+          <h3 class="card-title case-stat">≈ 50 000 читателей в месяц</h3>
+          <p class="card-desc">Наши учебные материалы, технические кейсы и исследования ежемесячно читают в среднем 50 тысяч человек. Делимся инженерным опытом и практическими знаниями.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-shell case-half">
+      <div class="card-inner">
+        <div class="visual-area case-logo" aria-hidden="true">
+          <Electriclogo theme={themeStore.isDark ? "dark" : "light"} color="#f43f5e" glowColor="#f43f5e" />
+        </div>
+        <div class="card-body">
+          <p class="card-badge">Дизайн и разработка</p>
+          <h3 class="card-title">Интерфейсы с характером</h3>
+          <p class="card-desc">Создаём выразительный визуальный дизайн и удобные интерфейсы, объединяя интерактивную графику, анимации и продуманный пользовательский опыт.</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-shell case-half">
+      <div class="card-inner">
+        <div class="visual-area case-visual">
+          <div class="pt-visual" aria-hidden="true">
+            <div class="pt-vline"></div>
+            <div class="pt-arc-outer"></div>
+            <div class="pt-arc-outer-accent"></div>
+            <div class="pt-arc-inner"></div>
+            <div class="pt-arc-inner-accent"></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-badge">Кибербезопасность</p>
+          <h3 class="card-title">От WAF к NGFW</h3>
+          <p class="card-desc">Разработали WAF на базе машинного обучения для защиты веб-приложений. Продолжаем развивать решение в направлении межсетевого экрана нового поколения (NGFW).</p>
+        </div>
+      </div>
+    </div>
+    <div class="card-shell card-automation case-wide">
+      <div class="card-inner">
+        <div class="visual-area">
+          <div class="auto-visual" aria-hidden="true">
+            {#each agentVisible as item (item)}
+              <div class="auto-item"><span class="auto-check">✓</span><span>{item}</span></div>
+            {/each}
+            <div class="auto-hidden">
+              {#each agentHidden as item (item)}
+                <div class="auto-item auto-item-muted"><span class="auto-check">✓</span><span>{item}</span></div>
+              {/each}
+            </div>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-badge">Автоматизация</p>
+          <h3 class="card-title">Агентная инфраструктура</h3>
+          <p class="card-desc">Разработали агентов для управления серверами и поддержки инженеров. Они помогают отслеживать состояние инфраструктуры, диагностировать проблемы и автоматизировать рутинные задачи.</p>
+        </div>
+      </div>
+    </div>
+  {:else}
   <!-- ══════════════════════════════════════════════════════════════════════
 	     CARD 1 — Автоматическая проверка безопасности
 	     ══════════════════════════════════════════════════════════════════════ -->
@@ -763,9 +848,27 @@
       </div>
     </div>
   </div>
+  {/if}
 </section>
 
 <style>
+  .cases-grid { grid-template-rows: auto; }
+  .cases-grid .case-wide { grid-column: 1 / -1; grid-row: auto; }
+  .cases-grid .case-half { grid-column: auto; grid-row: auto; }
+  .cases-grid .card-inner { height: 100%; }
+  .cases-grid .case-audience { min-height: 0; }
+  .cases-grid .case-chart { height: 13rem; padding: 1rem 1rem 1.5rem; }
+  .case-chart-note { position: absolute; right: 1rem; bottom: 0.3rem; font-size: 0.7rem; color: var(--foreground-muted); }
+  .cases-grid .case-logo, .cases-grid .case-visual { height: 13rem; }
+  .cases-grid .card-title { font-size: clamp(1.15rem, 2vw, 1.5rem); }
+  .cases-grid .card-title.case-stat { font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
+  .cases-grid .card-desc { font-size: 1rem; }
+  .cases-grid .card-automation .card-inner { min-height: 16rem; }
+  @media (max-width: 600px) {
+    .cases-grid .case-half, .cases-grid .case-wide { grid-column: 1; }
+    .cases-grid .card-automation .visual-area { height: 12rem; }
+  }
+
   @keyframes bookFloat {
     0%,
     100% {
