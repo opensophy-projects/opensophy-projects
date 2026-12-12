@@ -32,7 +32,7 @@
 
 	const siteName = siteConfig.name;
 	const authorName = siteConfig.author;
-	const homeTitle = `${siteConfig.name} — DevSecOps, автоматизация и разработка`;
+	const homeTitle = `${siteConfig.name} — Мастерская DevSecOps`;
 	const homeDescription = siteConfig.description;
 	const homeKeywords = siteConfig.keywords.slice(0, 24).join(', ');
 	const sharedOgImage = new URL(siteConfig.ogImage, siteOrigin).href;
