@@ -5,6 +5,7 @@
   export let neoVariant: 'none' | 'inset' | 'raised' | 'concave' = 'none';
   export let neoDepth = 8;
   export let neoIntensity = 0.22;
+  export let neoTone: 'neutral' | 'surface' = 'neutral';
   export let edgeSensitivity = 30;
   export let glowColor = '40 80 80';
   export let backgroundColor = 'var(--background, #120F17)';
@@ -208,6 +209,7 @@
   on:pointerleave={handlePointerLeave}
   class="relative grid isolate {className}"
   data-neo={neoVariant}
+  data-neo-tone={neoTone}
   style:--project-neo-depth={`${Math.max(0, neoDepth)}px`}
   style:--project-neo-blur={`${Math.max(0, neoDepth) * 2.2}px`}
   style:--project-neo-strength={`${Math.min(1, Math.max(0, neoIntensity)) * 100}%`}
@@ -297,6 +299,24 @@
     --project-neo-shadow: color-mix(in srgb, black clamp(0%, calc(var(--project-neo-strength) * 1.8), 100%), transparent);
     --project-neo-light: color-mix(in srgb, white calc(var(--project-neo-strength) * 0.35), transparent);
   }
+  /* Chromatic relief: derive shadows and highlights from the surface hue
+     rather than painting black/white shadows directly onto saturated colors. */
+  [data-neo-tone='surface']:not([data-neo='none']) {
+    --project-neo-shadow: color-mix(in oklch,
+      color-mix(in oklch, var(--project-neo-bg) 62%, #291021)
+      clamp(0%, calc(var(--project-neo-strength) * 2), 100%), transparent);
+    --project-neo-light: color-mix(in oklch,
+      color-mix(in oklch, var(--project-neo-bg) 65%, #ffd1d9)
+      clamp(0%, calc(var(--project-neo-strength) * 1.65), 100%), transparent);
+  }
+  :global(.dark) [data-neo-tone='surface']:not([data-neo='none']) {
+    --project-neo-shadow: color-mix(in oklch,
+      color-mix(in oklch, var(--project-neo-bg) 57%, #291021)
+      clamp(0%, calc(var(--project-neo-strength) * 2.15), 100%), transparent);
+    --project-neo-light: color-mix(in oklch,
+      color-mix(in oklch, var(--project-neo-bg) 78%, #ffd1d9)
+      clamp(0%, calc(var(--project-neo-strength) * 1.4), 100%), transparent);
+  }
   [data-neo='inset'] { box-shadow: var(--project-neo-inset); }
   [data-neo='raised'] { box-shadow: var(--project-neo-raised); }
   [data-neo='concave'] {
@@ -304,5 +324,11 @@
       color-mix(in srgb, var(--project-neo-bg) 86%, black),
       color-mix(in srgb, var(--project-neo-bg) 95%, white));
     box-shadow: var(--project-neo-inset);
+  }
+  [data-neo-tone='surface'][data-neo='concave'] {
+    --project-neo-surface: linear-gradient(135deg,
+      color-mix(in oklch, var(--project-neo-bg) 94%, #291021),
+      var(--project-neo-bg) 48%,
+      color-mix(in oklch, var(--project-neo-bg) 91%, #ffd1d9));
   }
 </style>
