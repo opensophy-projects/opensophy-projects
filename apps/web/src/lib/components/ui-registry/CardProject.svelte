@@ -8,6 +8,7 @@
   export let borderRadius = 28;
   export let glowRadius = 40;
   export let glowIntensity = 1.0;
+  export let glowBlendMode: 'screen' | 'normal' | 'multiply' = 'screen';
   export let coneSpread = 25;
   export let animated = false;
   export let colors: string[] = ['#c084fc', '#f472b6', '#38bdf8'];
@@ -254,7 +255,7 @@
         mask-image: {glowMaskImage};
         -webkit-mask-image: {glowMaskImage};
         opacity: {glowOpacity};
-        mix-blend-mode: screen;
+        mix-blend-mode: {glowBlendMode};
         transition: {transitionStyle};
       "
     >
