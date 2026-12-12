@@ -7,7 +7,6 @@
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import Terminal from "$lib/components/ui-registry/Terminal.svelte";
   import Radar from "$lib/components/ui-registry/Radar.svelte";
-  import GlowCard from "$lib/components/ui-registry/glowcard.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
   import CardSection from "$lib/components/ui-registry/CardSection.svelte";
@@ -422,18 +421,13 @@
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
     <CardSection variant="cases" />
     <div class="cases-links">
-      <GlowCard class="cases-contact-card" radius="md">
-        <button type="button" class="cases-contact-button" onclick={() => contactsState.open()}>
-          Контакты
-        </button>
-      </GlowCard>
-      <nav class="cases-side-links" aria-label="Услуги и политики">
-        <GlowCard href="/solutions" class="cases-services-card" radius="md">
-          Посмотреть все услуги
-        </GlowCard>
-        <a href="/service-policy">Политика услуг</a>
-        <a href="/data-policy">Политика конфиденциальности</a>
-      </nav>
+      <a class="services-action cases-services" href="/solutions">Посмотреть все услуги</a>
+      <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
+        Контакты
+      </button>
+      <a class="services-action cases-service-policy" href="/service-policy">Посмотреть политику услуг</a>
+      <a class="services-action cases-articles" href="/article">Посмотреть статьи</a>
+      <a class="services-action cases-data-policy" href="/data-policy">Политика конфиденциальности</a>
     </div>
   </section>
 </main>
@@ -1004,78 +998,57 @@
 
   .cases-links {
     display: grid;
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      "services contact service-policy"
+      "articles contact data-policy";
+    gap: 0.75rem;
     margin-top: 1.5rem;
     align-items: stretch;
   }
-  .cases-links :global(.cases-contact-card) {
-    display: grid;
+
+  .cases-links .services-action {
     min-width: 0;
-  }
-  .cases-links :global(.cases-contact-card > .card) {
-    display: grid;
-    padding: 0;
-  }
-  .cases-links :global(.cases-contact-card > .card > .mt-2) {
-    display: grid;
+    min-height: 3.25rem;
     margin: 0;
-  }
-  .cases-contact-button {
-    display: grid;
-    place-items: center;
-    min-height: 10rem;
-    width: 100%;
-    border: 0;
-    background: transparent;
-    color: var(--foreground);
+    text-align: center;
+    overflow-wrap: anywhere;
     font-family: inherit;
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
+  }
+
+  .cases-services { grid-area: services; }
+  .cases-articles { grid-area: articles; }
+  .cases-service-policy { grid-area: service-policy; }
+  .cases-data-policy { grid-area: data-policy; }
+
+  .cases-links .cases-contact-button {
+    grid-area: contact;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
     font-weight: 500;
     letter-spacing: -0.025em;
-    cursor: pointer;
   }
-  .cases-side-links {
-    display: grid;
-    gap: 0.6rem;
-  }
-  .cases-side-links > a {
-    display: flex;
-    align-items: center;
-    min-height: 3.25rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: var(--background-inset);
-    color: var(--foreground);
-    text-decoration: none;
-  }
-  .cases-side-links > a:hover { background: var(--background); }
-  .cases-side-links :global(.cases-services-card) {
-    display: grid;
-    min-width: 0;
-  }
-  .cases-side-links :global(.cases-services-card > a) {
-    display: flex;
-    align-items: center;
-    padding: 0.75rem 1rem;
-  }
-  .cases-side-links :global(.cases-services-card > a > .mt-2) {
-    margin: 0;
-    color: var(--foreground);
-    font-size: inherit;
-  }
-  .cases-side-links :global(.cases-services-card a:focus-visible) {
-    outline: 2px solid var(--foreground);
-    outline-offset: -3px;
-  }
-  .cases-contact-button:focus-visible, .cases-side-links a:focus-visible {
+
+  .cases-links .services-action:focus-visible {
     outline: 2px solid var(--foreground);
     outline-offset: 3px;
   }
+
   @media (max-width: 767px) {
-    .cases-links { grid-template-columns: 1fr; }
-    .cases-contact-button { min-height: 6rem; }
+    .cases-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "contact contact"
+        "services articles"
+        "service-policy data-policy";
+    }
+    .cases-links .cases-contact-button { min-height: 5rem; }
+  }
+
+  @media (max-width: 420px) {
+    .cases-links {
+      grid-template-columns: 1fr;
+      grid-template-areas: "contact" "services" "articles" "service-policy" "data-policy";
+    }
   }
 
   .cases-section .section-overline {
