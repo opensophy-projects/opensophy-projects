@@ -837,9 +837,17 @@
     color: var(--accent);
   }
 
-  @media (max-width: 1023px) {
+  @media (min-width: 768px) and (max-width: 1023px) {
     .component-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .component-cell {
+      grid-column: span 2;
+    }
+
+    .component-cell:last-child {
+      grid-column: 2 / span 2;
     }
   }
 
