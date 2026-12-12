@@ -426,6 +426,8 @@
           {#each workBenefits as benefit (benefit.title)}
             <CardProject
               className="benefit-card"
+              backgroundColor="var(--accent)"
+              baseBorderColor="transparent"
               neoVariant={benefit.neoVariant}
               neoDepth={benefit.neoDepth}
               neoIntensity={benefit.neoIntensity}
@@ -1031,7 +1033,7 @@
     margin: 0;
     font-size: 1rem;
     line-height: 1.55;
-    color: var(--foreground-muted);
+    color: var(--foreground);
   }
 
   @media (max-width: 767px) {
