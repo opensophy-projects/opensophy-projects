@@ -183,14 +183,23 @@
   const workBenefits = [
     {
       title: "Win-win подход",
+      neoVariant: "inset" as const,
+      neoDepth: 14,
+      neoIntensity: 0.38,
       description: "Ищем решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
     },
     {
       title: "Чёткие договорённости",
+      neoVariant: "raised" as const,
+      neoDepth: 8,
+      neoIntensity: 0.24,
       description: "Заранее фиксируем объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
     },
     {
       title: "Прозрачная стоимость",
+      neoVariant: "concave" as const,
+      neoDepth: 7,
+      neoIntensity: 0.18,
       description: "Согласовываем стоимость до начала работ, а дополнительные расходы обсуждаем отдельно.",
     },
   ];
@@ -417,6 +426,9 @@
           {#each workBenefits as benefit (benefit.title)}
             <CardProject
               className="benefit-card"
+              neoVariant={benefit.neoVariant}
+              neoDepth={benefit.neoDepth}
+              neoIntensity={benefit.neoIntensity}
               colors={benefitGlowColors}
               glowColor={benefitGlowColor}
               glowBlendMode={themeStore.isDark ? "screen" : "multiply"}
