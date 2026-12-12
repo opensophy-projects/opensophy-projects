@@ -9,6 +9,7 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
+  import GooeyText from "$lib/components/ui-registry/GooeyText.svelte";
   import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
@@ -158,6 +159,12 @@
       if (rafId) cancelAnimationFrame(rafId);
     };
   });
+
+  const workSteps = [
+    "Подбираем услуги под ваши задачи",
+    "Заключаем договор и согласовываем границы работ",
+    "Выполняем работу и передаём готовый результат",
+  ];
 
   // Цвет пламени совпадает с акцентом сайта (#f43f5e)
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
@@ -350,7 +357,7 @@
       </article>
     </div>
   </section>
-  <!-- Placeholder for the next homepage section -->
+  <!-- How we work -->
   <NeumorphicCard
     variant="inset"
     background="var(--accent)"
@@ -368,6 +375,21 @@
       opacity={0.22}
       colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, black)", "black"]}
     />
+    <section class="work-content" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="section-overline">
+        <Badge class="work-badge">Как мы работаем</Badge>
+      </h2>
+      <GooeyText
+        texts={workSteps}
+        color="var(--work-ink)"
+        fontWeight={600}
+        morphTime={0.9}
+        cooldownTime={4.5}
+        class="work-gooey"
+        textClass="work-gooey-item"
+        style="width: 100%; height: auto; min-height: 12em;"
+      />
+    </section>
   </NeumorphicCard>
 </main>
 
@@ -894,6 +916,44 @@
     overflow: hidden;
     width: 100%;
     min-height: 100svh;
+    display: grid;
+    place-items: center;
+    --work-ink: #000;
+    --work-badge-bg: #fff;
+  }
+
+  :global(.dark) :global(.accent-section) {
+    --work-ink: #fff;
+    --work-badge-bg: #000;
+  }
+
+  .work-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 76rem);
+    min-width: 0;
+    padding: 3rem clamp(1.25rem, 5vw, 4rem);
+    text-align: center;
+    color: var(--work-ink);
+  }
+
+  .work-content :global(.work-badge) {
+    background: var(--work-badge-bg);
+    color: var(--work-ink);
+  }
+
+  .work-content :global(.work-gooey) {
+    font-size: clamp(2rem, 5.5vw, 5rem);
+    min-height: 4.5em !important;
+  }
+
+  .work-content :global(.work-gooey-item) {
+    font-size: inherit !important;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+    padding: 0.25em;
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
