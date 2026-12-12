@@ -9,6 +9,7 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
+  import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
@@ -356,7 +357,18 @@
     radius={0}
     padding={0}
     class="accent-section"
-  />
+  >
+    <GlowHorizon
+      variant="bottom"
+      opacity={0.28}
+      colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, white)", "white"]}
+    />
+    <GlowHorizon
+      variant="top"
+      opacity={0.22}
+      colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, black)", "black"]}
+    />
+  </NeumorphicCard>
 </main>
 
 {#snippet sponsorFace(s: Sponsor)}
@@ -877,6 +889,9 @@
   }
 
   :global(.accent-section) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     width: 100%;
     min-height: 100svh;
   }
