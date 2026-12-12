@@ -972,7 +972,7 @@
     isolation: isolate;
     overflow: hidden;
     width: 100%;
-    min-height: 100svh;
+    min-height: 0;
     display: grid;
     align-items: start;
     justify-items: center;
