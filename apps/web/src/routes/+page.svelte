@@ -7,6 +7,7 @@
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import Terminal from "$lib/components/ui-registry/Terminal.svelte";
   import Radar from "$lib/components/ui-registry/Radar.svelte";
+  import FlameWrap from "$lib/components/ui-registry/FlameWrap.svelte";
   import ElectricBorder from "$lib/components/ui-registry/ElectricBorder.svelte";
   import { themeStore } from "$lib/stores/theme.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
@@ -17,7 +18,6 @@
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
-  let servicesFlameArc = $state<HTMLSpanElement | null>(null);
 
   // ─── Порядок загрузки hero ────────────────────────────────────
   // 1. Постер ASCII-логотипа — предзагружается первым (hooks.server.ts).
@@ -438,11 +438,10 @@
         </button>
       </ElectricBorder>
       <nav class="cases-side-links" aria-label="Услуги и политики">
-        <a class="cases-services-flame" href="/solutions">
-          <span class="cases-flame-arc" bind:this={servicesFlameArc} aria-hidden="true"></span>
-          <ArcFlame arc={servicesFlameArc} height={28} intensity={0.65} smoke={0.1} sparks={0.5} melt={1.5} />
-          <span class="cases-services-label">Посмотреть все услуги</span>
-        </a>
+        <FlameWrap class="cases-services-flame" radius={12} height={36} spread={8}
+          intensity={0.65} sparks={0.5} smoke={0.1} melt={1.5} distortion={0}>
+          <a href="/solutions">Посмотреть все услуги</a>
+        </FlameWrap>
         <a href="/service-policy">Политика услуг</a>
         <a href="/data-policy">Политика конфиденциальности</a>
       </nav>
@@ -973,9 +972,9 @@
     overflow: hidden;
     width: 100%;
     min-height: 0;
-    display: grid;
-    align-items: start;
-    justify-items: center;
+    height: auto;
+    flex: none;
+    display: block;
   }
 
   .work-content {
@@ -983,7 +982,9 @@
     z-index: 1;
     width: min(100%, 76rem);
     min-width: 0;
-    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 4rem;
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 2rem;
   }
 
   .work-content :global(.work-features) {
@@ -1034,8 +1035,10 @@
     border-radius: inherit;
     background: var(--background-inset);
     color: var(--foreground);
-    font-size: clamp(1.5rem, 3vw, 2.5rem);
-    font-weight: 650;
+    font-family: inherit;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
     cursor: pointer;
   }
   .cases-side-links {
@@ -1056,23 +1059,13 @@
     text-decoration: none;
   }
   .cases-side-links a:hover, .cases-contact-button:hover { background: var(--background); }
-  .cases-services-flame {
-    position: relative;
+  .cases-side-links :global(.cases-services-flame) {
+    min-width: 0;
     isolation: isolate;
-    overflow: hidden;
   }
-  .cases-flame-arc {
-    position: absolute;
-    pointer-events: none;
-    left: -15%;
-    width: 130%;
-    height: 5rem;
-    bottom: -5rem;
-    border-radius: 50%;
-  }
-  .cases-services-label {
-    position: relative;
-    z-index: 1;
+  .cases-side-links :global(.cases-services-flame) a {
+    height: 100%;
+    box-sizing: border-box;
   }
   .cases-contact-button:focus-visible, .cases-side-links a:focus-visible {
     outline: 2px solid var(--foreground);
