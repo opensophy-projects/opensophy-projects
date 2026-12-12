@@ -650,7 +650,7 @@ void main() {
 </script>
 
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { untrack } from "svelte";
 
   let {
     src = PROJECT_LOGO,
@@ -677,6 +677,8 @@ void main() {
   }: ElectricLogoProps = $props();
 
   let container: HTMLDivElement;
+  let ready = $state(false);
+  let generation = $state(0);
 
   // Не реактивное состояние: читается внутри rAF-цикла
   let tracedShape: Shape | null = null;
@@ -727,13 +729,21 @@ void main() {
     };
   });
 
-  onMount(() => {
-    const renderer = new Renderer({
+  $effect(() => {
+    generation;
+    ready = false;
+    return untrack(() => {
+    let renderer: Renderer;
+    try {
+      renderer = new Renderer({
       dpr: Math.min(window.devicePixelRatio || 1, 2),
       alpha: true,
       premultipliedAlpha: true,
       antialias: false
-    });
+      });
+    } catch {
+      return;
+    }
     const gl = renderer.gl;
     const gl2 = gl as WebGL2RenderingContext;
     if (!renderer.isWebgl2) {
@@ -745,6 +755,9 @@ void main() {
     canvas.style.display = 'block';
     canvas.style.width = '100%';
     canvas.style.height = '100%';
+    canvas.style.position = 'absolute';
+    canvas.style.inset = '0';
+    canvas.style.opacity = '0';
     // OGL creates its canvas imperatively and cleanup is handled in onMount.
     // eslint-disable-next-line svelte/no-dom-manipulating
     container.appendChild(canvas);
@@ -843,6 +856,18 @@ void main() {
     let raf = 0;
     let last = performance.now();
     let visible = true;
+    let lost = false;
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      lost = true;
+      ready = false;
+      canvas.style.opacity = "0";
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+    const onRestored = () => { generation += 1; };
+    canvas.addEventListener("webglcontextlost", onLost);
+    canvas.addEventListener("webglcontextrestored", onRestored);
 
     const load = (slot: Slot, next: Shape) => {
       slot.shape = next;
@@ -876,6 +901,7 @@ void main() {
 
     const frame = (now: number) => {
       raf = 0;
+      if (lost || gl.isContextLost()) return;
       const s = getSettings();
       const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
       last = now;
@@ -1021,7 +1047,17 @@ void main() {
         ink += ((s.theme === 'light' ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
         uniforms.uInk.value = ink;
-        renderer.render({ scene: mesh });
+        try {
+          renderer.render({ scene: mesh });
+        } catch {
+          ready = false;
+          canvas.style.opacity = "0";
+          return;
+        }
+        if (!gl.isContextLost() && presence > 0.8) {
+          ready = true;
+          canvas.style.opacity = "1";
+        }
         s.onRender?.(canvas);
       }
 
@@ -1029,7 +1065,7 @@ void main() {
     };
 
     const start = () => {
-      if (raf || !visible) return;
+      if (raf || !visible || lost) return;
       last = performance.now();
       raf = requestAnimationFrame(frame);
     };
@@ -1075,15 +1111,31 @@ void main() {
       container.removeEventListener('pointerdown', onDown);
       container.removeEventListener('pointerleave', onLeave);
       container.removeEventListener('pointercancel', onLeave);
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
+      canvas.removeEventListener('webglcontextlost', onLost);
+      canvas.removeEventListener('webglcontextrestored', onRestored);
+      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext();
       if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
     };
+    });
   });
 </script>
 
-<div bind:this={container} class="electric-logo {className}" {style}></div>
+<div bind:this={container} class="electric-logo {className}" {style}>
+  <img class="electric-poster" class:poster-hidden={ready} src={src || PROJECT_LOGO} alt="" decoding="async" draggable="false" />
+</div>
 
 <style>
+  .electric-poster {
+    position: absolute;
+    inset: 18%;
+    width: 64%;
+    height: 64%;
+    object-fit: contain;
+    opacity: 1;
+    transition: opacity 180ms ease;
+    pointer-events: none;
+  }
+  .poster-hidden { opacity: 0; }
   .electric-logo {
     position: relative;
     width: 100%;
