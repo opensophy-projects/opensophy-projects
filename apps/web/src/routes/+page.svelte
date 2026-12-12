@@ -348,6 +348,8 @@
       </article>
     </div>
   </section>
+  <!-- Placeholder for the next homepage section -->
+  <div class="accent-section"></div>
 </main>
 
 {#snippet sponsorFace(s: Sponsor)}
@@ -865,6 +867,12 @@
       max-width: 38rem;
       margin-inline: auto;
     }
+  }
+
+  .accent-section {
+    width: 100%;
+    min-height: 100svh;
+    background: var(--accent);
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
