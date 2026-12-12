@@ -9,7 +9,7 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
-  import GooeyText from "$lib/components/ui-registry/GooeyText.svelte";
+  import GlowCard from "$lib/components/ui-registry/glowcard.svelte";
   import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
@@ -161,9 +161,21 @@
   });
 
   const workSteps = [
-    "Подбираем услуги под ваши задачи",
-    "Заключаем договор и согласовываем границы работ",
-    "Выполняем работу и передаём готовый результат",
+    {
+      number: "01",
+      title: "Подбираем решение",
+      description: "Обсуждаем ваши задачи и подбираем услуги, которые действительно нужны вашему проекту.",
+    },
+    {
+      number: "02",
+      title: "Согласовываем условия",
+      description: "Заключаем договор, определяем точные границы работ, сроки и стоимость.",
+    },
+    {
+      number: "03",
+      title: "Передаём результат",
+      description: "Выполняем согласованные работы и передаём готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
+    },
   ];
 
   // Цвет пламени совпадает с акцентом сайта (#f43f5e)
@@ -376,19 +388,14 @@
       colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, black)", "black"]}
     />
     <section class="work-content" aria-labelledby="work-heading">
-      <h2 id="work-heading" class="section-overline">
-        <Badge class="work-badge">Как мы работаем</Badge>
-      </h2>
-      <GooeyText
-        texts={workSteps}
-        color="var(--work-ink)"
-        fontWeight={600}
-        morphTime={0.9}
-        cooldownTime={4.5}
-        class="work-gooey"
-        textClass="work-gooey-item"
-        style="width: 100%; height: auto; min-height: 12em;"
-      />
+      <h2 id="work-heading" class="section-overline"><Badge variant="default">Как мы работаем</Badge></h2>
+      <div class="work-grid">
+        {#each workSteps as step (step.number)}
+          <GlowCard eyebrow={step.number} title={step.title} class="work-card">
+            {step.description}
+          </GlowCard>
+        {/each}
+      </div>
     </section>
   </NeumorphicCard>
 </main>
@@ -918,13 +925,6 @@
     min-height: 100svh;
     display: grid;
     place-items: center;
-    --work-ink: #000;
-    --work-badge-bg: #fff;
-  }
-
-  :global(.dark) :global(.accent-section) {
-    --work-ink: #fff;
-    --work-badge-bg: #000;
   }
 
   .work-content {
@@ -933,27 +933,32 @@
     width: min(100%, 76rem);
     min-width: 0;
     padding: 3rem clamp(1.25rem, 5vw, 4rem);
-    text-align: center;
-    color: var(--work-ink);
   }
 
-  .work-content :global(.work-badge) {
-    background: var(--work-badge-bg);
-    color: var(--work-ink);
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.5rem);
+    margin-top: 2rem;
   }
 
-  .work-content :global(.work-gooey) {
-    font-size: clamp(2rem, 5.5vw, 5rem);
-    min-height: 4.5em !important;
+  .work-grid :global(.work-card) {
+    min-width: 0;
   }
 
-  .work-content :global(.work-gooey-item) {
-    font-size: inherit !important;
-    white-space: normal;
-    line-height: 1.15;
-    text-align: center;
-    overflow-wrap: anywhere;
-    padding: 0.25em;
+  .work-grid :global(.work-card > .card) {
+    height: 100%;
+    min-height: 13rem;
+  }
+
+  @media (max-width: 767px) {
+    .work-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .work-grid :global(.work-card > .card) {
+      min-height: 0;
+    }
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
