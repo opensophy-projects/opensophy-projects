@@ -477,7 +477,6 @@
             ariaLabel="Схематичная динамика аудитории, не фактические данные по месяцам"
             class="h-full w-full" />
           </div>
-          <span class="case-chart-note">Примерные данные</span>
         </div>
         <div class="card-body">
           <p class="card-badge">Открытые знания</p>
@@ -864,7 +863,6 @@
   .cases-grid .case-chart { height: 13rem; padding: 1rem 1rem 1.5rem; }
   .case-chart-fade { width: 100%; height: 100%; mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
   .cases-grid .case-logo { padding: 0.5rem 1rem 1rem; box-sizing: border-box; }
-  .case-chart-note { position: absolute; right: 1rem; bottom: 0.3rem; font-size: 0.7rem; color: var(--foreground-muted); }
   .cases-grid .case-logo, .cases-grid .case-visual { height: 13rem; }
   .cases-grid .card-title { font-size: clamp(1.15rem, 2vw, 1.5rem); }
   .cases-grid .card-title.case-stat { font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
