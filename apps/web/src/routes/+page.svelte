@@ -7,6 +7,8 @@
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import Terminal from "$lib/components/ui-registry/Terminal.svelte";
   import Radar from "$lib/components/ui-registry/Radar.svelte";
+  import ElectricBorder from "$lib/components/ui-registry/ElectricBorder.svelte";
+  import { themeStore } from "$lib/stores/theme.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
   import CardSection from "$lib/components/ui-registry/CardSection.svelte";
@@ -14,6 +16,8 @@
   import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
+
+  let servicesFlameArc = $state<HTMLSpanElement | null>(null);
 
   // ─── Порядок загрузки hero ────────────────────────────────────
   // 1. Постер ASCII-логотипа — предзагружается первым (hooks.server.ts).
@@ -420,16 +424,27 @@
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
     <CardSection variant="cases" />
     <div class="cases-links">
-      <NeumorphicCard variant="convex" background="var(--accent)" radius={20} padding={0}
-        depth={8} blur={20} intensity={0.18} class="cases-contact-card">
+      <ElectricBorder
+        class="cases-contact-card"
+        theme={themeStore.isDark ? "dark" : "light"}
+        color={themeStore.isDark ? "#ffffff" : "#000000"}
+        glowColor={themeStore.isDark ? "#ffffff" : "#000000"}
+        borderRadius={12}
+        intensity={0.75}
+        glow={0.65}
+      >
         <button type="button" class="cases-contact-button" onclick={() => contactsState.open()}>
-          Контакты <span aria-hidden="true">↗</span>
+          Контакты
         </button>
-      </NeumorphicCard>
+      </ElectricBorder>
       <nav class="cases-side-links" aria-label="Услуги и политики">
-        <a href="/solutions">Посмотреть все услуги <span aria-hidden="true">↗</span></a>
-        <a href="/service-policy">Политика услуг <span aria-hidden="true">↗</span></a>
-        <a href="/data-policy">Политика конфиденциальности <span aria-hidden="true">↗</span></a>
+        <a class="cases-services-flame" href="/solutions">
+          <span class="cases-flame-arc" bind:this={servicesFlameArc} aria-hidden="true"></span>
+          <ArcFlame arc={servicesFlameArc} height={28} intensity={0.65} smoke={0.1} sparks={0.5} melt={1.5} />
+          <span class="cases-services-label">Посмотреть все услуги</span>
+        </a>
+        <a href="/service-policy">Политика услуг</a>
+        <a href="/data-policy">Политика конфиденциальности</a>
       </nav>
     </div>
   </section>
@@ -1015,10 +1030,10 @@
     gap: 1rem;
     min-height: 10rem;
     width: 100%;
-    border: 0;
+    border: 1px solid var(--border);
     border-radius: inherit;
-    background: transparent;
-    color: #141014;
+    background: var(--background-inset);
+    color: var(--foreground);
     font-size: clamp(1.5rem, 3vw, 2.5rem);
     font-weight: 650;
     cursor: pointer;
@@ -1040,7 +1055,25 @@
     color: var(--foreground);
     text-decoration: none;
   }
-  .cases-side-links a:hover { background: var(--background); }
+  .cases-side-links a:hover, .cases-contact-button:hover { background: var(--background); }
+  .cases-services-flame {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .cases-flame-arc {
+    position: absolute;
+    pointer-events: none;
+    left: -15%;
+    width: 130%;
+    height: 5rem;
+    bottom: -5rem;
+    border-radius: 50%;
+  }
+  .cases-services-label {
+    position: relative;
+    z-index: 1;
+  }
   .cases-contact-button:focus-visible, .cases-side-links a:focus-visible {
     outline: 2px solid var(--foreground);
     outline-offset: 3px;
