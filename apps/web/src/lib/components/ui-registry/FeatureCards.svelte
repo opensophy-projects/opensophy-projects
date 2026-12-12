@@ -39,6 +39,7 @@
 	type Props = {
 		class?: string;
 		cards?: FeatureCard[];
+		separate?: boolean;
 	};
 	const defaultCards: FeatureCard[] = [
 		{
@@ -66,16 +67,16 @@
 			icon: 'diagnostics'
 		}
 	];
-	let { class: className = '', cards = defaultCards }: Props = $props();
+	let { class: className = '', cards = defaultCards, separate = false }: Props = $props();
 </script>
 
-<div class={cn('inset-shadow w-full overflow-hidden rounded-xl bg-background-inset p-2', className)}>
-	<div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+<div class={cn('w-full', !separate && 'inset-shadow overflow-hidden rounded-xl bg-background-inset p-2', className)}>
+	<div class={cn('grid grid-cols-1 sm:grid-cols-2', separate ? 'gap-4' : 'gap-2')}>
 		{#each cards as card (card.title)}
 			<div
 				class="inset-shadow relative overflow-hidden rounded-lg bg-background-inset p-1.5"
 			>
-				<article class="grid min-h-54 content-start gap-3 rounded-md bg-background p-4 card sm:min-h-72 sm:gap-4 sm:p-6">
+				<article class={cn('grid h-full content-start gap-3 rounded-md bg-background p-4 card sm:gap-4 sm:p-6', separate ? 'min-h-44' : 'min-h-54 sm:min-h-72')}>
 					<div class="flex items-center gap-3">
 						<div
 							class="inset-shadow grid size-9 shrink-0 place-items-center rounded-sm bg-background-inset text-accent"

@@ -9,8 +9,12 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
-  import AnalyticsIllustr from "$lib/components/ui-registry/AnalyticsIllustr.svelte";
+  import CardSection from "$lib/components/ui-registry/CardSection.svelte";
+  import FeatureCards from "$lib/components/ui-registry/FeatureCards.svelte";
+  import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
+  import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
+
 
   // ─── Порядок загрузки hero ────────────────────────────────────
   // 1. Постер ASCII-логотипа — предзагружается первым (hooks.server.ts).
@@ -158,6 +162,42 @@
     };
   });
 
+  const workSteps = [
+    {
+      icon: "chat" as const,
+      title: "Подбираем решение",
+      description: "Обсуждаем ваши задачи и подбираем услуги, которые действительно нужны вашему проекту.",
+    },
+    {
+      icon: "document" as const,
+      title: "Согласовываем условия",
+      description: "Заключаем договор, определяем точные границы работ, сроки и стоимость.",
+    },
+    {
+      icon: "processing" as const,
+      title: "Передаём результат",
+      description: "Выполняем согласованные работы и передаём готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
+    },
+  ];
+
+  const workBenefits = [
+    {
+      title: "Win-win подход",
+      icon: "contracts" as const,
+      description: "Ищем решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
+    },
+    {
+      title: "Чёткие договорённости",
+      icon: "document" as const,
+      description: "Заранее фиксируем объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
+    },
+    {
+      title: "Прозрачная стоимость",
+      icon: "triage" as const,
+      description: "Согласовываем стоимость до начала работ, а дополнительные расходы обсуждаем отдельно.",
+    },
+  ];
+
   // Цвет пламени совпадает с акцентом сайта (#f43f5e)
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
 </script>
@@ -289,22 +329,11 @@
     <h2 class="section-overline"><Badge variant="accent">О нас</Badge></h2>
     <div class="component-grid">
       <article class="component-cell">
-        <div class="component-visual component-visual-svelosophy">
-          <Svelosophy width="100%" />
-        </div>
-        <div class="component-copy">
-          <h2>Проектируем современные интерфейсы</h2>
-          <p>
-            <span class="text-strong">Создаём удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Используем готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
-          </p>
-        </div>
-      </article>
-      <article class="component-cell">
         <div class="component-visual component-visual-shield">
           <ShieldInfinity accent="#f43f5e" width="100%" />
         </div>
         <div class="component-copy">
-          <h2>Автоматизируем защиту бизнеса</h2>
+          <h3>Автоматизируем защиту бизнеса</h3>
           <p>
             <span class="text-strong">Настраиваем систему так, чтобы она сама проверяла код и настройки</span>
             <span class="text-accent">на каждом этапе.</span> Используем машинное обучение для обнаружения новых угроз и автоматического блокирования атак.
@@ -316,10 +345,21 @@
           <Phosphor accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h2>Автоматизируем повторяющиеся задачи</h2>
+          <h3>Автоматизируем повторяющиеся задачи</h3>
           <p>
             <span class="text-strong">Автоматизируем выгрузку отчетов, рассылку уведомлений и проверку данных:</span>
             <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а команда займётся реальной работой.
+          </p>
+        </div>
+      </article>
+      <article class="component-cell">
+        <div class="component-visual component-visual-svelosophy">
+          <Svelosophy width="100%" />
+        </div>
+        <div class="component-copy">
+          <h3>Проектируем современные интерфейсы</h3>
+          <p>
+            <span class="text-strong">Создаём удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Используем готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
           </p>
         </div>
       </article>
@@ -328,7 +368,7 @@
           <Terminal accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h2>Разрабатываем продукты и решаем технические проблемы</h2>
+          <h3>Разрабатываем продукты и решаем технические проблемы</h3>
           <p>
             <span class="text-strong">Разрабатываем платформы и внутренние инструменты, настраиваем серверы и устраняем сбои.</span> Если система тормозит или не запускается —
             <span class="text-accent">найдём причину и наладим работу.</span>
@@ -340,24 +380,54 @@
           <Radar scope="self" />
         </div>
         <div class="component-copy">
-          <h2>Выявляем уязвимости и устраняем риски</h2>
+          <h3>Выявляем уязвимости и устраняем риски</h3>
           <p>
             <span class="text-strong">Проводим полный пассивный и процессный аудит вашей компании,</span>
             <span class="text-accent">выявляя уязвимости до того, как о них узнают хакеры или регуляторы.</span>
           </p>
         </div>
       </article>
-      <article class="component-cell">
-        <div class="component-visual component-visual-analytics">
-          <AnalyticsIllustr width="100%" />
-        </div>
-        <div class="component-copy">
-          <h2>Управляем инфраструктурой и защищаем сервисы</h2>
-          <p>
-            <span class="text-strong">Объединяем управление трафиком, мониторинг и безопасность в одной платформе NginxionS.</span> Настраиваем защиту приложений, сертификаты и права доступа, чтобы <span class="text-accent">инфраструктура оставалась стабильной и подконтрольной.</span>
-          </p>
-        </div>
-      </article>
+    </div>
+  </section>
+  <!-- How we work -->
+  <NeumorphicCard
+    variant="inset"
+    background="var(--accent)"
+    radius={0}
+    padding={0}
+    class="accent-section"
+  >
+    <GlowHorizon
+      variant="bottom"
+      opacity={0.28}
+      colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, white)", "white"]}
+    />
+    <GlowHorizon
+      variant="top"
+      opacity={0.22}
+      colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, black)", "black"]}
+    />
+    <section class="work-content" aria-labelledby="work-heading">
+      <h2 id="work-heading" class="section-overline"><Badge variant="default">Как мы работаем</Badge></h2>
+      <FeatureCards cards={workSteps} separate class="work-features" />
+      <section class="benefits-content" aria-labelledby="benefits-heading">
+        <h2 id="benefits-heading" class="section-overline"><Badge variant="default">Почему выбирают нас</Badge></h2>
+        <FeatureCards cards={workBenefits} separate class="work-features" />
+      </section>
+    </section>
+  </NeumorphicCard>
+
+  <section class="cases-section" aria-labelledby="cases-heading">
+    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
+    <CardSection variant="cases" />
+    <div class="cases-links">
+      <a class="services-action cases-services" href="/solutions">Посмотреть услуги</a>
+      <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
+        Контакты
+      </button>
+      <a class="services-action cases-service-policy" href="/service-policy">Посмотреть политику услуг</a>
+      <a class="services-action cases-articles" href="/article">Посмотреть статьи</a>
+      <a class="services-action cases-data-policy" href="/data-policy">Политика конфиденциальности</a>
     </div>
   </section>
 </main>
@@ -764,38 +834,49 @@
     box-sizing: border-box;
   }
 
-  /* Шесть иллюстраций в одну линию на широких экранах */
+  /* Keep all five cards on one row on desktop; wrap only on smaller screens. */
   .component-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     align-items: start;
-    gap: clamp(1rem, 1.8vw, 2rem);
+    gap: 2.5rem clamp(1rem, 1.8vw, 2rem);
     width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
   }
 
   .component-cell {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     min-width: 0;
     gap: 1.25rem;
-    overflow: visible;
   }
 
   .component-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: 100%;
-    min-height: clamp(14rem, 20vw, 22rem);
+    max-width: 24rem;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+  }
+
+  /* Phosphor and Terminal have a flex wrapper that must not shrink to
+     the intrinsic size of their percentage-width SVG. */
+  .component-visual :global(.hl-wrap) {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    justify-content: center;
   }
 
   .component-visual :global(svg) {
     display: block;
     width: 100%;
+    height: 100%;
     max-width: 100%;
-    max-height: none;
+    max-height: 100%;
   }
 
   .component-visual-radar {
@@ -807,24 +888,26 @@
 
   .component-copy {
     width: 100%;
+    min-width: 0;
     text-align: left;
+    overflow-wrap: anywhere;
   }
 
-  .component-copy h2 {
+  .component-copy h3 {
     margin: 0 0 0.75rem;
     color: var(--foreground);
-    font-size: clamp(1rem, 1.05vw, 1.2rem);
+    font-size: 1.25rem;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.35;
     letter-spacing: -0.025em;
   }
 
   .component-copy p {
     margin: 0;
     color: var(--foreground-muted);
-    font-size: clamp(0.95rem, 0.95vw, 1.15rem);
+    font-size: 1.125rem;
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.6;
     letter-spacing: -0.02em;
   }
 
@@ -836,41 +919,23 @@
     color: var(--accent);
   }
 
-  @media (max-width: 1279px) {
+  @media (min-width: 768px) and (max-width: 1023px) {
     .component-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .component-visual {
-      min-height: clamp(13rem, 22vw, 18rem);
-    }
-  }
-
-  @media (max-width: 1099px) {
-    .component-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3rem clamp(1.5rem, 3.5vw, 3rem);
+    .component-cell {
+      grid-column: span 2;
     }
 
-    .component-visual {
-      min-height: clamp(16rem, 32vw, 22rem);
-    }
-
-    .component-copy h2 {
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-    }
-
-    .component-copy p {
-      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+    .component-cell:last-child {
+      grid-column: 2 / span 2;
     }
   }
 
   @media (max-width: 767px) {
     .component-showcase {
-      width: 100%;
-      padding-left: 1rem;
-      padding-right: 1rem;
+      padding-inline: 1rem;
     }
 
     .component-grid {
@@ -878,16 +943,116 @@
       gap: 3rem;
     }
 
-    .component-visual {
-      min-height: 0;
-      max-width: 28rem;
-      margin: 0 auto;
-    }
-
     .component-copy {
       max-width: 38rem;
-      margin: 0 auto;
+      margin-inline: auto;
     }
+  }
+
+  :global(.accent-section) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    flex: none;
+    display: block;
+  }
+
+  .work-content {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 76rem);
+    min-width: 0;
+    margin-inline: auto;
+    box-sizing: border-box;
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 2rem;
+  }
+
+  .work-content :global(.work-features) {
+    margin-top: 2rem;
+  }
+
+  @media (min-width: 768px) {
+    .work-content :global(.work-features > .grid) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    .work-content :global(.work-features > .grid) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .benefits-content {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .cases-section {
+    width: min(100%, 76rem);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+    background: var(--background);
+  }
+
+  .cases-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+    grid-template-areas:
+      "services contact service-policy"
+      "articles contact data-policy";
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    align-items: stretch;
+  }
+
+  .cases-links .services-action {
+    min-width: 0;
+    min-height: 3.25rem;
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+    font-family: inherit;
+  }
+
+  .cases-services { grid-area: services; }
+  .cases-articles { grid-area: articles; }
+  .cases-service-policy { grid-area: service-policy; }
+  .cases-data-policy { grid-area: data-policy; }
+
+  .cases-links .cases-contact-button {
+    grid-area: contact;
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+
+  .cases-links .services-action:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 767px) {
+    .cases-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "contact contact"
+        "services articles"
+        "service-policy data-policy";
+    }
+    .cases-links .cases-contact-button { min-height: 5rem; }
+  }
+
+  @media (max-width: 420px) {
+    .cases-links {
+      grid-template-columns: 1fr;
+      grid-template-areas: "contact" "services" "articles" "service-policy" "data-policy";
+    }
+  }
+
+  .cases-section .section-overline {
+    margin-bottom: 2rem;
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */

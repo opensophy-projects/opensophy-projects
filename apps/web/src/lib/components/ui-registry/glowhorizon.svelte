@@ -5,27 +5,30 @@
 		class?: string;
 		variant?: GlowHorizonVariant;
 		opacity?: number;
+		colors?: [string, string, string];
 	};
 
 	let {
 		class: className = '',
 		variant = 'top',
-		opacity = 0.28
+		opacity = 0.28,
+		colors = ['#f43f5e', '#fda4af', '#fff1f2']
 	}: Props = $props();
 
-	const gradients: Record<GlowHorizonVariant, string> = {
-		top: 'radial-gradient(125% 125% at 50% 0%, transparent 40%, #f43f5e 68%, #fda4af 86%, #fff1f2 100%)',
-		bottom:
-			'radial-gradient(125% 125% at 50% 100%, transparent 40%, #f43f5e 68%, #fda4af 86%, #fff1f2 100%)',
-		left: 'radial-gradient(125% 125% at 0% 50%, transparent 40%, #f43f5e 68%, #fda4af 86%, #fff1f2 100%)',
-		right:
-			'radial-gradient(125% 125% at 100% 50%, transparent 40%, #f43f5e 68%, #fda4af 86%, #fff1f2 100%)'
+	const positions: Record<GlowHorizonVariant, string> = {
+		top: '50% 0%',
+		bottom: '50% 100%',
+		left: '0% 50%',
+		right: '100% 50%'
 	};
+	let gradient = $derived(
+		`radial-gradient(125% 125% at ${positions[variant]}, transparent 40%, ${colors[0]} 68%, ${colors[1]} 86%, ${colors[2]} 100%)`
+	);
 </script>
 
 <div
 	class="glow-horizon {className}"
-	style="background: {gradients[variant]}; opacity: {opacity};"
+	style="background: {gradient}; --glow-opacity: {opacity};"
 	aria-hidden="true"
 ></div>
 
@@ -35,6 +38,7 @@
 		inset: 0;
 		z-index: 0;
 		pointer-events: none;
+		opacity: var(--glow-opacity, 0.28);
 	}
 
 	:global(.dark) .glow-horizon {

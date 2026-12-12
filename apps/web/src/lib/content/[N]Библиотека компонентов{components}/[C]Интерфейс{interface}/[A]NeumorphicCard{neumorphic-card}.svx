@@ -1,0 +1,45 @@
+---
+title: NeumorphicCard
+description: Неоморфная карточка с пятью вариантами рельефа и настраиваемыми тенями.
+keywords: 'Opensophy, Svelosophy, NeumorphicCard, Neumorphism, UI'
+---
+
+<script lang="ts">
+  import NeumorphicCardDemo from '$lib/components/ui-registry/NeumorphicCardDemo.svelte';
+</script>
+
+# NeumorphicCard
+
+Неоморфная карточка с мягким светом и тенями. Поддерживает выпуклые, утопленные и плоские поверхности, светлую и тёмную темы.
+
+## Интерактивное демо
+
+<NeumorphicCardDemo />
+
+## Использование
+
+```svelte
+<script>
+  import NeumorphicCard from '$lib/components/ui-registry/NeumorphicCard.svelte';
+</script>
+
+<NeumorphicCard variant="inset" radius={24}>
+  Содержимое карточки
+</NeumorphicCard>
+```
+
+## Пропсы
+
+| Пропс | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `variant` | `string` | `raised` | raised, inset, flat, convex, concave |
+| `theme` | `string` | `auto` | auto, light, dark |
+| `radius` | `number` | 24 | Скругление, px |
+| `depth` | `number` | 10 | Смещение теней, px |
+| `blur` | `number` | 22 | Размытие, px |
+| `intensity` | `number` | 0.22 | Интенсивность теней от 0 до 1 |
+| `angle` | `number` | 45 | Угол освещения |
+| `padding` | `number` | 24 | Внутренний отступ, px |
+| `background` | `string` | — | CSS-цвет фона |
+| `children` | `Snippet` | — | Содержимое |
+| `class`, `style` | HTML-атрибуты | — | Дополнительное оформление |
