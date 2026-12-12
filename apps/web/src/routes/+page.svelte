@@ -7,9 +7,7 @@
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import Terminal from "$lib/components/ui-registry/Terminal.svelte";
   import Radar from "$lib/components/ui-registry/Radar.svelte";
-  import FlameWrap from "$lib/components/ui-registry/FlameWrap.svelte";
-  import ElectricBorder from "$lib/components/ui-registry/ElectricBorder.svelte";
-  import { themeStore } from "$lib/stores/theme.svelte";
+  import GlowCard from "$lib/components/ui-registry/glowcard.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
   import CardSection from "$lib/components/ui-registry/CardSection.svelte";
@@ -424,24 +422,15 @@
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
     <CardSection variant="cases" />
     <div class="cases-links">
-      <ElectricBorder
-        class="cases-contact-card"
-        theme={themeStore.isDark ? "dark" : "light"}
-        color={themeStore.isDark ? "#ffffff" : "#000000"}
-        glowColor={themeStore.isDark ? "#ffffff" : "#000000"}
-        borderRadius={12}
-        intensity={0.75}
-        glow={0.65}
-      >
+      <GlowCard class="cases-contact-card" radius="md">
         <button type="button" class="cases-contact-button" onclick={() => contactsState.open()}>
           Контакты
         </button>
-      </ElectricBorder>
+      </GlowCard>
       <nav class="cases-side-links" aria-label="Услуги и политики">
-        <FlameWrap class="cases-services-flame" radius={12} height={36} spread={8}
-          intensity={0.65} sparks={0.5} smoke={0.1} melt={1.5} distortion={0}>
-          <a href="/solutions">Посмотреть все услуги</a>
-        </FlameWrap>
+        <GlowCard href="/solutions" class="cases-services-card" radius="md">
+          Посмотреть все услуги
+        </GlowCard>
         <a href="/service-policy">Политика услуг</a>
         <a href="/data-policy">Политика конфиденциальности</a>
       </nav>
@@ -1024,16 +1013,21 @@
     display: grid;
     min-width: 0;
   }
+  .cases-links :global(.cases-contact-card > .card) {
+    display: grid;
+    padding: 0;
+  }
+  .cases-links :global(.cases-contact-card > .card > .mt-2) {
+    display: grid;
+    margin: 0;
+  }
   .cases-contact-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 1rem;
+    display: grid;
+    place-items: center;
     min-height: 10rem;
     width: 100%;
-    border: 1px solid var(--border);
-    border-radius: inherit;
-    background: var(--background-inset);
+    border: 0;
+    background: transparent;
     color: var(--foreground);
     font-family: inherit;
     font-size: clamp(1.25rem, 2vw, 1.5rem);
@@ -1045,11 +1039,9 @@
     display: grid;
     gap: 0.6rem;
   }
-  .cases-side-links a {
+  .cases-side-links > a {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
     min-height: 3.25rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--border);
@@ -1058,14 +1050,24 @@
     color: var(--foreground);
     text-decoration: none;
   }
-  .cases-side-links a:hover, .cases-contact-button:hover { background: var(--background); }
-  .cases-side-links :global(.cases-services-flame) {
+  .cases-side-links > a:hover { background: var(--background); }
+  .cases-side-links :global(.cases-services-card) {
+    display: grid;
     min-width: 0;
-    isolation: isolate;
   }
-  .cases-side-links :global(.cases-services-flame a) {
-    height: 100%;
-    box-sizing: border-box;
+  .cases-side-links :global(.cases-services-card > a) {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+  }
+  .cases-side-links :global(.cases-services-card > a > .mt-2) {
+    margin: 0;
+    color: var(--foreground);
+    font-size: inherit;
+  }
+  .cases-side-links :global(.cases-services-card a:focus-visible) {
+    outline: 2px solid var(--foreground);
+    outline-offset: -3px;
   }
   .cases-contact-button:focus-visible, .cases-side-links a:focus-visible {
     outline: 2px solid var(--foreground);
