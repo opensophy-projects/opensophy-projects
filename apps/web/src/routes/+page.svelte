@@ -872,7 +872,19 @@
   .accent-section {
     width: 100%;
     min-height: 100svh;
+    /* Soft, tone-on-tone relief without adding placeholder content. */
+    --accent-light: color-mix(in srgb, var(--accent) 84%, white);
+    --accent-shadow: color-mix(in srgb, var(--accent) 76%, black);
     background: var(--accent);
+    background-image: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--accent) 94%, white),
+      var(--accent) 48%,
+      color-mix(in srgb, var(--accent) 93%, black)
+    );
+    box-shadow:
+      inset 0 12px 28px -16px var(--accent-shadow),
+      inset 0 -12px 28px -16px var(--accent-light);
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
