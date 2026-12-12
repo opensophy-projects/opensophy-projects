@@ -9,6 +9,7 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
+  import CardSection from "$lib/components/ui-registry/CardSection.svelte";
   import FeatureCards from "$lib/components/ui-registry/FeatureCards.svelte";
   import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
@@ -414,6 +415,11 @@
       </section>
     </section>
   </NeumorphicCard>
+
+  <section class="cases-section" aria-labelledby="cases-heading">
+    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
+    <CardSection variant="cases" />
+  </section>
 </main>
 
 {#snippet sponsorFace(s: Sponsor)}
@@ -970,6 +976,16 @@
 
   .benefits-content {
     margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .cases-section {
+    width: min(100%, 76rem);
+    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+    background: var(--background);
+  }
+
+  .cases-section .section-overline {
+    margin-bottom: 2rem;
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
