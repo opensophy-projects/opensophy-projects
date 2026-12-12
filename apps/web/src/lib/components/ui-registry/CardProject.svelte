@@ -2,6 +2,9 @@
   import { onMount } from 'svelte';
 
   export let className = '';
+  export let neoVariant: 'none' | 'inset' | 'raised' | 'concave' = 'none';
+  export let neoDepth = 8;
+  export let neoIntensity = 0.22;
   export let edgeSensitivity = 30;
   export let glowColor = '40 80 80';
   export let backgroundColor = 'var(--background, #120F17)';
@@ -204,8 +207,13 @@
   on:pointerenter={handlePointerEnter}
   on:pointerleave={handlePointerLeave}
   class="relative grid isolate {className}"
+  data-neo={neoVariant}
+  style:--project-neo-depth={`${Math.max(0, neoDepth)}px`}
+  style:--project-neo-blur={`${Math.max(0, neoDepth) * 2.2}px`}
+  style:--project-neo-strength={`${Math.min(1, Math.max(0, neoIntensity)) * 100}%`}
+  style:--project-neo-bg={backgroundColor}
   style="
-    background: {backgroundColor};
+    background: var(--project-neo-surface, {backgroundColor});
     border-radius: {borderRadius}px;
     border: 1px solid {baseBorderColor};
     overflow: hidden;
@@ -274,3 +282,27 @@
     <slot />
   </div>
 </div>
+
+<style>
+  [data-neo]:not([data-neo='none']) {
+    --project-neo-shadow: color-mix(in srgb, black var(--project-neo-strength), transparent);
+    --project-neo-light: color-mix(in srgb, white calc(var(--project-neo-strength) * 0.9), transparent);
+    --project-neo-negative: calc(-1 * var(--project-neo-depth));
+    --project-neo-raised: var(--project-neo-depth) var(--project-neo-depth) var(--project-neo-blur) var(--project-neo-shadow),
+      var(--project-neo-negative) var(--project-neo-negative) var(--project-neo-blur) var(--project-neo-light);
+    --project-neo-inset: inset var(--project-neo-depth) var(--project-neo-depth) var(--project-neo-blur) var(--project-neo-shadow),
+      inset var(--project-neo-negative) var(--project-neo-negative) var(--project-neo-blur) var(--project-neo-light);
+  }
+  :global(.dark) [data-neo]:not([data-neo='none']) {
+    --project-neo-shadow: color-mix(in srgb, black clamp(0%, calc(var(--project-neo-strength) * 1.8), 100%), transparent);
+    --project-neo-light: color-mix(in srgb, white calc(var(--project-neo-strength) * 0.35), transparent);
+  }
+  [data-neo='inset'] { box-shadow: var(--project-neo-inset); }
+  [data-neo='raised'] { box-shadow: var(--project-neo-raised); }
+  [data-neo='concave'] {
+    --project-neo-surface: linear-gradient(135deg,
+      color-mix(in srgb, var(--project-neo-bg) 86%, black),
+      color-mix(in srgb, var(--project-neo-bg) 95%, white));
+    box-shadow: var(--project-neo-inset);
+  }
+</style>
