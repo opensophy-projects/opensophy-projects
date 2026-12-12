@@ -730,7 +730,7 @@ void main() {
   });
 
   $effect(() => {
-    generation;
+    void generation;
     ready = false;
     return untrack(() => {
     let renderer: Renderer;
