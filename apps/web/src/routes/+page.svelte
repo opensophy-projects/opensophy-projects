@@ -419,6 +419,19 @@
   <section class="cases-section" aria-labelledby="cases-heading">
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
     <CardSection variant="cases" />
+    <div class="cases-links">
+      <NeumorphicCard variant="convex" background="var(--accent)" radius={20} padding={0}
+        depth={8} blur={20} intensity={0.18} class="cases-contact-card">
+        <button type="button" class="cases-contact-button" onclick={() => contactsState.open()}>
+          Контакты <span aria-hidden="true">↗</span>
+        </button>
+      </NeumorphicCard>
+      <nav class="cases-side-links" aria-label="Услуги и политики">
+        <a href="/solutions">Посмотреть все услуги <span aria-hidden="true">↗</span></a>
+        <a href="/service-policy">Политика услуг <span aria-hidden="true">↗</span></a>
+        <a href="/data-policy">Политика конфиденциальности <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
   </section>
 </main>
 
@@ -982,6 +995,59 @@
     width: min(100%, 76rem);
     padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
     background: var(--background);
+  }
+
+  .cases-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    align-items: stretch;
+  }
+  .cases-links :global(.cases-contact-card) {
+    display: grid;
+    min-width: 0;
+  }
+  .cases-contact-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    min-height: 10rem;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: #141014;
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .cases-side-links {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .cases-side-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--background-inset);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .cases-side-links a:hover { background: var(--background); }
+  .cases-contact-button:focus-visible, .cases-side-links a:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+  @media (max-width: 767px) {
+    .cases-links { grid-template-columns: 1fr; }
+    .cases-contact-button { min-height: 6rem; }
   }
 
   .cases-section .section-overline {
