@@ -9,7 +9,7 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
-  import GlowCard from "$lib/components/ui-registry/glowcard.svelte";
+  import FeatureCards from "$lib/components/ui-registry/FeatureCards.svelte";
   import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
@@ -162,17 +162,17 @@
 
   const workSteps = [
     {
-      number: "01",
+      icon: "chat" as const,
       title: "Подбираем решение",
       description: "Обсуждаем ваши задачи и подбираем услуги, которые действительно нужны вашему проекту.",
     },
     {
-      number: "02",
+      icon: "document" as const,
       title: "Согласовываем условия",
       description: "Заключаем договор, определяем точные границы работ, сроки и стоимость.",
     },
     {
-      number: "03",
+      icon: "processing" as const,
       title: "Передаём результат",
       description: "Выполняем согласованные работы и передаём готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
     },
@@ -389,13 +389,7 @@
     />
     <section class="work-content" aria-labelledby="work-heading">
       <h2 id="work-heading" class="section-overline"><Badge variant="default">Как мы работаем</Badge></h2>
-      <div class="work-grid">
-        {#each workSteps as step (step.number)}
-          <GlowCard eyebrow={step.number} title={step.title} class="work-card">
-            {step.description}
-          </GlowCard>
-        {/each}
-      </div>
+      <FeatureCards cards={workSteps} class="work-features" />
     </section>
   </NeumorphicCard>
 </main>
@@ -924,7 +918,8 @@
     width: 100%;
     min-height: 100svh;
     display: grid;
-    place-items: center;
+    align-items: start;
+    justify-items: center;
   }
 
   .work-content {
@@ -932,32 +927,22 @@
     z-index: 1;
     width: min(100%, 76rem);
     min-width: 0;
-    padding: 3rem clamp(1.25rem, 5vw, 4rem);
+    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 4rem;
   }
 
-  .work-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 1.5rem);
+  .work-content :global(.work-features) {
     margin-top: 2rem;
   }
 
-  .work-grid :global(.work-card) {
-    min-width: 0;
-  }
-
-  .work-grid :global(.work-card > .card) {
-    height: 100%;
-    min-height: 13rem;
+  @media (min-width: 768px) {
+    .work-content :global(.work-features > .grid) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   @media (max-width: 767px) {
-    .work-grid {
+    .work-content :global(.work-features > .grid) {
       grid-template-columns: 1fr;
-    }
-
-    .work-grid :global(.work-card > .card) {
-      min-height: 0;
     }
   }
 
