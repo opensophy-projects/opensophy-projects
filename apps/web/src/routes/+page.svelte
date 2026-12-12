@@ -9,6 +9,8 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
+  import CardProject from "$lib/components/ui-registry/CardProject.svelte";
+  import { themeStore } from "$lib/stores/theme.svelte";
   import FeatureCards from "$lib/components/ui-registry/FeatureCards.svelte";
   import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
@@ -177,6 +179,25 @@
       description: "Выполняем согласованные работы и передаём готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
     },
   ];
+
+  const workBenefits = [
+    {
+      title: "Win-win подход",
+      description: "Ищем решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
+    },
+    {
+      title: "Чёткие договорённости",
+      description: "Заранее фиксируем объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
+    },
+    {
+      title: "Прозрачная стоимость",
+      description: "Согласовываем стоимость до начала работ, а дополнительные расходы обсуждаем отдельно.",
+    },
+  ];
+  const benefitGlowColor = $derived(themeStore.isDark ? "0 0 100" : "0 0 0");
+  const benefitGlowColors = $derived(themeStore.isDark
+    ? ["#ffffff", "#e5e5e5", "#bfbfbf"]
+    : ["#000000", "#171717", "#404040"]);
 
   // Цвет пламени совпадает с акцентом сайта (#f43f5e)
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
@@ -390,6 +411,26 @@
     <section class="work-content" aria-labelledby="work-heading">
       <h2 id="work-heading" class="section-overline"><Badge variant="default">Как мы работаем</Badge></h2>
       <FeatureCards cards={workSteps} class="work-features" />
+      <section class="benefits-content" aria-labelledby="benefits-heading">
+        <h2 id="benefits-heading" class="section-overline"><Badge variant="default">Почему выбирают нас</Badge></h2>
+        <div class="benefits-grid">
+          {#each workBenefits as benefit (benefit.title)}
+            <CardProject
+              className="benefit-card"
+              colors={benefitGlowColors}
+              glowColor={benefitGlowColor}
+              glowBlendMode={themeStore.isDark ? "screen" : "multiply"}
+              borderRadius={16}
+              glowIntensity={0.65}
+            >
+              <article class="benefit-copy">
+                <h3>{benefit.title}</h3>
+                <p>{benefit.description}</p>
+              </article>
+            </CardProject>
+          {/each}
+        </div>
+      </section>
     </section>
   </NeumorphicCard>
 </main>
@@ -943,6 +984,51 @@
   @media (max-width: 767px) {
     .work-content :global(.work-features > .grid) {
       grid-template-columns: 1fr;
+    }
+  }
+
+  .benefits-content {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.8vw, 1.5rem);
+    margin-top: 2rem;
+  }
+
+  .benefits-grid :global(.benefit-card) {
+    min-width: 0;
+  }
+
+  .benefit-copy {
+    min-height: 10rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    overflow-wrap: anywhere;
+  }
+
+  .benefit-copy h3 {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.125rem, 1.7vw, 1.4rem);
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  .benefit-copy p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: var(--foreground-muted);
+  }
+
+  @media (max-width: 767px) {
+    .benefits-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .benefit-copy {
+      min-height: 0;
     }
   }
 
