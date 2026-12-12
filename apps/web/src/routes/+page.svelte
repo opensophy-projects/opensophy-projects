@@ -1063,7 +1063,7 @@
     min-width: 0;
     isolation: isolate;
   }
-  .cases-side-links :global(.cases-services-flame) a {
+  .cases-side-links :global(.cases-services-flame a) {
     height: 100%;
     box-sizing: border-box;
   }
