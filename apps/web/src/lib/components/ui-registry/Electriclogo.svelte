@@ -730,7 +730,7 @@ void main() {
   });
 
   $effect(() => {
-    void generation;
+    const currentGeneration = generation;
     ready = false;
     return untrack(() => {
     let renderer: Renderer;
@@ -865,7 +865,9 @@ void main() {
       cancelAnimationFrame(raf);
       raf = 0;
     };
-    const onRestored = () => { generation += 1; };
+    const onRestored = () => {
+      if (generation === currentGeneration) generation += 1;
+    };
     canvas.addEventListener("webglcontextlost", onLost);
     canvas.addEventListener("webglcontextrestored", onRestored);
 
