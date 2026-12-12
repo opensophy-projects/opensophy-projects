@@ -184,22 +184,22 @@
     {
       title: "Win-win подход",
       neoVariant: "inset" as const,
-      neoDepth: 14,
-      neoIntensity: 0.38,
+      neoDepth: 11,
+      neoIntensity: 0.30,
       description: "Ищем решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
     },
     {
       title: "Чёткие договорённости",
       neoVariant: "raised" as const,
       neoDepth: 8,
-      neoIntensity: 0.24,
+      neoIntensity: 0.22,
       description: "Заранее фиксируем объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
     },
     {
       title: "Прозрачная стоимость",
       neoVariant: "concave" as const,
-      neoDepth: 7,
-      neoIntensity: 0.18,
+      neoDepth: 6,
+      neoIntensity: 0.16,
       description: "Согласовываем стоимость до начала работ, а дополнительные расходы обсуждаем отдельно.",
     },
   ];
@@ -428,6 +428,7 @@
               className="benefit-card"
               backgroundColor="var(--accent)"
               baseBorderColor="transparent"
+              neoTone="surface"
               neoVariant={benefit.neoVariant}
               neoDepth={benefit.neoDepth}
               neoIntensity={benefit.neoIntensity}
@@ -435,7 +436,7 @@
               glowColor={benefitGlowColor}
               glowBlendMode={themeStore.isDark ? "screen" : "multiply"}
               borderRadius={16}
-              glowIntensity={0.65}
+              glowIntensity={0.45}
             >
               <article class="benefit-copy">
                 <h3>{benefit.title}</h3>
