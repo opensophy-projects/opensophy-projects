@@ -7,7 +7,7 @@
   let { variant = "services" }: { variant?: "services" | "cases" } = $props();
 
   // Illustrative trend only: no measured monthly time series was provided.
-  const audienceTrend = [50, 50, 50, 48, 47, 51, 49, 49, 52, 50, 50, 51]
+  const audienceTrend = [40, 45, 60, 60, 50, 60]
     .map((value, index) => ({ period: String(index + 1), value }));
   const audienceConfig = {
     value: { label: "Условная динамика", colors: { light: ["#f43f5e"], dark: ["#f43f5e"] } }
@@ -470,11 +470,13 @@
     <div class="card-shell case-wide">
       <div class="card-inner case-audience">
         <div class="visual-area case-chart">
+          <div class="case-chart-fade">
           <AreaChart data={audienceTrend} config={audienceConfig} xDataKey="period"
-            variant="gradient" strokeVariant="solid" curveType="linear"
-            grid={false} xAxis={false} yAxis={false} tooltip={false}
+            variant="gradient" strokeVariant="dashed" curveType="linear"
+            dot="colored-border" grid={true} xAxis={false} yAxis={false} tooltip={false}
             ariaLabel="Схематичная динамика аудитории, не фактические данные по месяцам"
             class="h-full w-full" />
+          </div>
           <span class="case-chart-note">Иллюстративная динамика</span>
         </div>
         <div class="card-body">
@@ -487,7 +489,9 @@
     <div class="card-shell case-half">
       <div class="card-inner">
         <div class="visual-area case-logo" aria-hidden="true">
-          <Electriclogo theme={themeStore.isDark ? "dark" : "light"} color="#f43f5e" glowColor="#f43f5e" />
+          <Electriclogo theme={themeStore.isDark ? "dark" : "light"} color="#f43f5e" glowColor="#f43f5e"
+            scale={0.57} intensity={themeStore.isDark ? 0.78 : 1} glow={themeStore.isDark ? 0.58 : 0.75}
+            thickness={1.3} />
         </div>
         <div class="card-body">
           <p class="card-badge">Дизайн и разработка</p>
@@ -858,6 +862,8 @@
   .cases-grid .card-inner { height: 100%; }
   .cases-grid .case-audience { min-height: 0; }
   .cases-grid .case-chart { height: 13rem; padding: 1rem 1rem 1.5rem; }
+  .case-chart-fade { width: 100%; height: 100%; mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
+  .cases-grid .case-logo { padding: 0.5rem 1rem 1rem; box-sizing: border-box; }
   .case-chart-note { position: absolute; right: 1rem; bottom: 0.3rem; font-size: 0.7rem; color: var(--foreground-muted); }
   .cases-grid .case-logo, .cases-grid .case-visual { height: 13rem; }
   .cases-grid .card-title { font-size: clamp(1.15rem, 2vw, 1.5rem); }
