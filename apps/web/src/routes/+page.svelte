@@ -9,7 +9,6 @@
   import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
-  import AnalyticsIllustr from "$lib/components/ui-registry/AnalyticsIllustr.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
   // ─── Порядок загрузки hero ────────────────────────────────────
@@ -289,22 +288,11 @@
     <h2 class="section-overline"><Badge variant="accent">О нас</Badge></h2>
     <div class="component-grid">
       <article class="component-cell">
-        <div class="component-visual component-visual-svelosophy">
-          <Svelosophy width="100%" />
-        </div>
-        <div class="component-copy">
-          <h2>Проектируем современные интерфейсы</h2>
-          <p>
-            <span class="text-strong">Создаём удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Используем готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
-          </p>
-        </div>
-      </article>
-      <article class="component-cell">
         <div class="component-visual component-visual-shield">
           <ShieldInfinity accent="#f43f5e" width="100%" />
         </div>
         <div class="component-copy">
-          <h2>Автоматизируем защиту бизнеса</h2>
+          <h3>Автоматизируем защиту бизнеса</h3>
           <p>
             <span class="text-strong">Настраиваем систему так, чтобы она сама проверяла код и настройки</span>
             <span class="text-accent">на каждом этапе.</span> Используем машинное обучение для обнаружения новых угроз и автоматического блокирования атак.
@@ -316,10 +304,21 @@
           <Phosphor accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h2>Автоматизируем повторяющиеся задачи</h2>
+          <h3>Автоматизируем повторяющиеся задачи</h3>
           <p>
             <span class="text-strong">Автоматизируем выгрузку отчетов, рассылку уведомлений и проверку данных:</span>
             <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а команда займётся реальной работой.
+          </p>
+        </div>
+      </article>
+      <article class="component-cell">
+        <div class="component-visual component-visual-svelosophy">
+          <Svelosophy width="100%" />
+        </div>
+        <div class="component-copy">
+          <h3>Проектируем современные интерфейсы</h3>
+          <p>
+            <span class="text-strong">Создаём удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Используем готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
           </p>
         </div>
       </article>
@@ -328,7 +327,7 @@
           <Terminal accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h2>Разрабатываем продукты и решаем технические проблемы</h2>
+          <h3>Разрабатываем продукты и решаем технические проблемы</h3>
           <p>
             <span class="text-strong">Разрабатываем платформы и внутренние инструменты, настраиваем серверы и устраняем сбои.</span> Если система тормозит или не запускается —
             <span class="text-accent">найдём причину и наладим работу.</span>
@@ -340,21 +339,10 @@
           <Radar scope="self" />
         </div>
         <div class="component-copy">
-          <h2>Выявляем уязвимости и устраняем риски</h2>
+          <h3>Выявляем уязвимости и устраняем риски</h3>
           <p>
             <span class="text-strong">Проводим полный пассивный и процессный аудит вашей компании,</span>
             <span class="text-accent">выявляя уязвимости до того, как о них узнают хакеры или регуляторы.</span>
-          </p>
-        </div>
-      </article>
-      <article class="component-cell">
-        <div class="component-visual component-visual-analytics">
-          <AnalyticsIllustr width="100%" />
-        </div>
-        <div class="component-copy">
-          <h2>Управляем инфраструктурой и защищаем сервисы</h2>
-          <p>
-            <span class="text-strong">Объединяем управление трафиком, мониторинг и безопасность в одной платформе NginxionS.</span> Настраиваем защиту приложений, сертификаты и права доступа, чтобы <span class="text-accent">инфраструктура оставалась стабильной и подконтрольной.</span>
           </p>
         </div>
       </article>
@@ -764,38 +752,49 @@
     box-sizing: border-box;
   }
 
-  /* Шесть иллюстраций в одну линию на широких экранах */
+  /* Five cards on wide screens; wrap as available CSS width decreases. */
   .component-grid {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
     align-items: start;
-    gap: clamp(1rem, 1.8vw, 2rem);
+    gap: 2.5rem clamp(1rem, 1.8vw, 2rem);
     width: 100%;
+    max-width: 110rem;
+    margin-inline: auto;
   }
 
   .component-cell {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     min-width: 0;
     gap: 1.25rem;
-    overflow: visible;
   }
 
   .component-visual {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    place-items: center;
     width: 100%;
-    min-height: clamp(14rem, 20vw, 22rem);
+    max-width: 24rem;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+  }
+
+  /* Phosphor and Terminal have a flex wrapper that must not shrink to
+     the intrinsic size of their percentage-width SVG. */
+  .component-visual :global(.hl-wrap) {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    justify-content: center;
   }
 
   .component-visual :global(svg) {
     display: block;
     width: 100%;
+    height: 100%;
     max-width: 100%;
-    max-height: none;
+    max-height: 100%;
   }
 
   .component-visual-radar {
@@ -807,24 +806,26 @@
 
   .component-copy {
     width: 100%;
+    min-width: 0;
     text-align: left;
+    overflow-wrap: anywhere;
   }
 
-  .component-copy h2 {
+  .component-copy h3 {
     margin: 0 0 0.75rem;
     color: var(--foreground);
-    font-size: clamp(1rem, 1.05vw, 1.2rem);
+    font-size: 1.25rem;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.35;
     letter-spacing: -0.025em;
   }
 
   .component-copy p {
     margin: 0;
     color: var(--foreground-muted);
-    font-size: clamp(0.95rem, 0.95vw, 1.15rem);
+    font-size: 1.125rem;
     font-weight: 500;
-    line-height: 1.45;
+    line-height: 1.6;
     letter-spacing: -0.02em;
   }
 
@@ -836,41 +837,9 @@
     color: var(--accent);
   }
 
-  @media (max-width: 1279px) {
-    .component-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 2.5rem clamp(1.25rem, 2.5vw, 2rem);
-    }
-
-    .component-visual {
-      min-height: clamp(13rem, 22vw, 18rem);
-    }
-  }
-
-  @media (max-width: 1099px) {
-    .component-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 3rem clamp(1.5rem, 3.5vw, 3rem);
-    }
-
-    .component-visual {
-      min-height: clamp(16rem, 32vw, 22rem);
-    }
-
-    .component-copy h2 {
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
-    }
-
-    .component-copy p {
-      font-size: clamp(0.95rem, 1.2vw, 1.1rem);
-    }
-  }
-
   @media (max-width: 767px) {
     .component-showcase {
-      width: 100%;
-      padding-left: 1rem;
-      padding-right: 1rem;
+      padding-inline: 1rem;
     }
 
     .component-grid {
@@ -878,15 +847,9 @@
       gap: 3rem;
     }
 
-    .component-visual {
-      min-height: 0;
-      max-width: 28rem;
-      margin: 0 auto;
-    }
-
     .component-copy {
       max-width: 38rem;
-      margin: 0 auto;
+      margin-inline: auto;
     }
   }
 
