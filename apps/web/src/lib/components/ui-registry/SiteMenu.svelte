@@ -17,7 +17,7 @@
   import widgetsIcon from '@iconify-icons/solar/widget-4-bold-duotone';
   import shieldIcon from '@iconify-icons/solar/shield-check-bold-duotone';
   import bookIcon from '@iconify-icons/solar/book-bold-duotone';
-  import locationCurrentIcon from '@iconify-icons/solar/target-bold-duotone';
+  import telegramIcon from '@iconify-icons/solar/plane-2-bold-duotone';
 
   // ---- Продукты ----
   // flame: у флагманских продуктов вокруг иконки горит огонь
@@ -382,7 +382,7 @@
           rel="noreferrer"
           class="flex items-center gap-3 rounded-sm border border-border bg-background-inset px-4 py-3 text-sm font-medium text-foreground-muted transition-colors duration-150 ease-out hover:bg-background-muted hover:text-foreground"
         >
-          <SolarIcon icon={locationCurrentIcon} width={18} />
+          <SolarIcon icon={telegramIcon} width={18} />
           <span>Telegram: @opensophy</span>
         </a>
         <div class="rounded-sm border border-border bg-background-inset p-4">

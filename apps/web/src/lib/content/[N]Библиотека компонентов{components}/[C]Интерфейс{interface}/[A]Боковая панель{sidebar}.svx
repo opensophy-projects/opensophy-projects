@@ -1,5 +1,5 @@
 ---
-icon: sidebar-minimalistic-bold-duotone
+icon: panel-left-bold-duotone
 title: Боковая панель
 description: Навигационная панель с древовидной структурой, hover-индикаторами и активной позицией.
 keywords: 'Opensophy, Боковая панель, UI, UI components, библиотека компонентов, open-source'

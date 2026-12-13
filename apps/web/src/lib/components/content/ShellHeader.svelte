@@ -1,7 +1,6 @@
 <script lang="ts">
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import rightPanelCloseIcon from '@iconify-icons/solar/sidebar-minimalistic-bold-duotone';
-	import rightPanelOpenIcon from '@iconify-icons/solar/sidebar-minimalistic-bold-duotone';
+	import rightPanelIcon from '@iconify-icons/solar/sidebar-minimalistic-bold-duotone';
 	import WidthPicker from './ContentWidth.svelte';
 	import type { ContentWidth } from './content-width';
 	import ShellThemeToggle from '$lib/components/content/ShellThemeToggle.svelte';
@@ -39,51 +38,27 @@
 		class="notch absolute -top-px -right-px z-20 hidden lg:flex"
 		style={`height: ${NOTCH_HEIGHT}px`}
 	>
-		<svg
-			class="block shrink-0"
-			width={SLANT_WIDTH}
-			height={NOTCH_HEIGHT}
-			viewBox={`0 0 ${SLANT_WIDTH} ${NOTCH_HEIGHT}`}
-			aria-hidden="true"
-		>
-			<path
-				class="notch-fill"
-				d={`M0 0 H${SLANT_WIDTH} V${edgeY} C${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH / 2} 0.5 0 0.5 Z`}
-			/>
-			<path
-				class="notch-stroke"
-				d={`M0 0.5 C${SLANT_WIDTH / 2} 0.5 ${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH} ${edgeY}`}
-			/>
-		</svg>
-
-		<div class="relative flex items-center gap-1.5 bg-background pr-2 pl-1">
-			<span class="absolute bottom-0 left-0 h-px bg-border" style={`right: ${CORNER}px`}></span>
-
-			{#if showThemeToggle}
-				<ShellThemeToggle class={buttonClass} />
-			{/if}
-
-			{#if width}
-				<WidthPicker value={width} onSelect={onWidthChange} {buttonClass} />
-			{/if}
-
-			{#if showAsideToggle}
-				<button
-					type="button"
-					onclick={onToggleAside}
-					class={buttonClass}
-					aria-label={asideVisible ? 'Скрыть правую панель' : 'Показать правую панель'}
-					aria-pressed={!asideVisible}
-					title={asideVisible ? 'Скрыть правую панель' : 'Показать правую панель'}
-				>
-					{#if asideVisible}
-						<SolarIcon icon={rightPanelCloseIcon} width={16} />
-					{:else}
-						<SolarIcon icon={rightPanelOpenIcon} flip="horizontal" width={16} />
-					{/if}
-				</button>
-			{/if}
-
+		<!-- One silhouette keeps the shadow continuous across the slope and the rounded corner. -->
+		<div class="notch-edge pointer-events-none absolute inset-0 flex" aria-hidden="true">
+			<svg
+				class="block shrink-0"
+				width={SLANT_WIDTH}
+				height={NOTCH_HEIGHT}
+				viewBox={`0 0 ${SLANT_WIDTH} ${NOTCH_HEIGHT}`}
+				aria-hidden="true"
+			>
+				<path
+					class="notch-fill"
+					d={`M0 0 H${SLANT_WIDTH} V${edgeY} C${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH / 2} 0.5 0 0.5 Z`}
+				/>
+				<path
+					class="notch-stroke"
+					d={`M0 0.5 C${SLANT_WIDTH / 2} 0.5 ${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH} ${edgeY}`}
+				/>
+			</svg>
+			<div class="relative flex-1 bg-background">
+				<span class="absolute bottom-0 left-0 h-px bg-border" style={`right: ${CORNER}px`}></span>
+			</div>
 			<svg
 				class="absolute right-0 block"
 				style={`top: ${NOTCH_HEIGHT - 1}px`}
@@ -102,10 +77,39 @@
 				/>
 			</svg>
 		</div>
+		<div class="relative flex items-center gap-1.5 pr-2 pl-1" style={`margin-left: ${SLANT_WIDTH}px`}>
+			{#if showThemeToggle}
+				<ShellThemeToggle class={buttonClass} />
+			{/if}
+
+			{#if width}
+				<WidthPicker value={width} onSelect={onWidthChange} {buttonClass} />
+			{/if}
+
+			{#if showAsideToggle}
+				<button
+					type="button"
+					onclick={onToggleAside}
+					class={buttonClass}
+					aria-label={asideVisible ? 'Скрыть правую панель' : 'Показать правую панель'}
+					aria-pressed={!asideVisible}
+					title={asideVisible ? 'Скрыть правую панель' : 'Показать правую панель'}
+				>
+					<SolarIcon icon={rightPanelIcon} width={16} />
+				</button>
+			{/if}
+		</div>
 	</div>
 {/if}
 
 <style>
+	.notch-edge {
+		clip-path: inset(0 0 -12px);
+		filter: drop-shadow(0 1px 0.5px rgb(0 0 0 / 6%))
+			drop-shadow(0 1.5px 1.5px rgb(0 0 0 / 6%))
+			drop-shadow(0 3px 3px rgb(0 0 0 / 6%));
+	}
+
 	.notch-fill {
 		fill: var(--color-background);
 	}

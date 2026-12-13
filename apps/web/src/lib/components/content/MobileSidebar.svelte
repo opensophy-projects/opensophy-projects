@@ -13,7 +13,7 @@
 	import Logo from '$lib/components/ui-registry/Logo.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
 	import closeIcon from '@iconify-icons/solar/close-circle-bold-duotone';
-	import openPanelFilledLeftIcon from '@iconify-icons/solar/sidebar-minimalistic-bold-duotone';
+	import openPanelFilledLeftIcon from '@iconify-icons/solar/panel-left-bold-duotone';
 	import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 

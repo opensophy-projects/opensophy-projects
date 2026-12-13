@@ -1,5 +1,5 @@
 ---
-icon: sun-bold-duotone
+icon: sun-2-bold-duotone
 title: Переключатель темы
 description: Кнопка переключения между светлой и тёмной темой с плавной анимацией иконок.
 keywords: 'Opensophy, Переключатель темы, UI, UI components, библиотека компонентов, open-source'
