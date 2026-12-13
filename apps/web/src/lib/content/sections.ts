@@ -230,10 +230,11 @@ function buildCategoryHierarchy(
 	const categoryPath = hierarchy.map(h => h.slug).join('/');
 
 	if (!categories.has(categoryPath)) {
+		const prefix = /^(\d+)\.\s+/.exec(currentLevel.title);
 		const categoryItem: ContentItem = {
 			slug: currentLevel.slug,
-			name: currentLevel.title.replace(/^\d+\.\s+/, ''),
-			priority: Number(currentLevel.title.match(/^(\d+)\.\s/)?.[1]) || undefined,
+			name: currentLevel.title.slice(prefix?.[0].length ?? 0),
+			priority: prefix ? Number(prefix[1]) : undefined,
 			items: []
 		};
 		categories.set(categoryPath, { item: categoryItem, path: categoryPath });
