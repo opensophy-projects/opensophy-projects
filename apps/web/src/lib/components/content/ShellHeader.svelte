@@ -41,7 +41,7 @@
 		<!-- One silhouette keeps the shadow continuous across the slope and the rounded corner. -->
 		<div class="notch-edge pointer-events-none absolute inset-0 flex" aria-hidden="true">
 			<svg
-				class="block shrink-0"
+				class="block shrink-0 overflow-visible"
 				width={SLANT_WIDTH}
 				height={NOTCH_HEIGHT}
 				viewBox={`0 0 ${SLANT_WIDTH} ${NOTCH_HEIGHT}`}
@@ -49,14 +49,14 @@
 			>
 				<path
 					class="notch-fill"
-					d={`M0 0 H${SLANT_WIDTH} V${edgeY} C${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH / 2} 0.5 0 0.5 Z`}
+					d={`M0 0 H${SLANT_WIDTH + 2} V${edgeY} H${SLANT_WIDTH} C${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH / 2} 0.5 0 0.5 Z`}
 				/>
 				<path
 					class="notch-stroke"
 					d={`M0 0.5 C${SLANT_WIDTH / 2} 0.5 ${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH} ${edgeY}`}
 				/>
 			</svg>
-			<div class="relative flex-1 bg-background">
+			<div class="notch-bar relative flex-1 bg-background">
 				<span class="absolute bottom-0 left-0 h-px bg-border" style={`right: ${CORNER}px`}></span>
 			</div>
 			<svg
@@ -104,10 +104,20 @@
 
 <style>
 	.notch-edge {
-		clip-path: inset(0 0 -12px);
+		clip-path: polygon(0 0, calc(100% + 2px) 0, calc(100% + 2px) 100%, 100% 100%,
+			100% calc(100% + 12px), 0 calc(100% + 12px));
 		filter: drop-shadow(0 1px 0.5px rgb(0 0 0 / 6%))
 			drop-shadow(0 1.5px 1.5px rgb(0 0 0 / 6%))
 			drop-shadow(0 3px 3px rgb(0 0 0 / 6%));
+	}
+
+	/* Overlap the joins at fractional zoom and keep the outer shadow off the right edge. */
+	.notch-bar::after {
+		content: '';
+		position: absolute;
+		inset: 0 -12px 0 0;
+		z-index: -1;
+		background: var(--color-background);
 	}
 
 	.notch-fill {
