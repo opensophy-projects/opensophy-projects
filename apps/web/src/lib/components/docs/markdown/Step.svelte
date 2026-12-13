@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import type { Snippet } from 'svelte';
-	import Checkmark from 'carbon-icons-svelte/lib/Checkmark.svelte';
-	import Time from 'carbon-icons-svelte/lib/Time.svelte';
-	import Warning from 'carbon-icons-svelte/lib/Warning.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
+	import timeIcon from '@iconify-icons/solar/clock-circle-linear';
+	import warningIcon from '@iconify-icons/solar/danger-triangle-linear';
 
 	type Status = 'todo' | 'active' | 'done' | 'warning';
 	let {
@@ -28,11 +29,11 @@
 			)}
 		>
 			{#if status === 'done'}
-				<Checkmark size={16} />
+				<SolarIcon icon={checkmarkIcon} width={16} />
 			{:else if status === 'active'}
-				<Time size={16} />
+				<SolarIcon icon={timeIcon} width={16} />
 			{:else if status === 'warning'}
-				<Warning size={16} />
+				<SolarIcon icon={warningIcon} width={16} />
 			{:else}
 				<span class="before:content-[counter(step)]"></span>
 			{/if}

@@ -5,9 +5,10 @@
 	} from './types';
 	import { cn } from '$lib/utils/cn';
 	import ScrollArea from '$lib/components/ui-registry/ScrollArea.svelte';
-	import Maximize from 'carbon-icons-svelte/lib/Maximize.svelte';
-	import Minimize from 'carbon-icons-svelte/lib/Minimize.svelte';
-	import Reset from 'carbon-icons-svelte/lib/Reset.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import maximizeIcon from '@iconify-icons/solar/full-screen-linear';
+	import minimizeIcon from '@iconify-icons/solar/quit-full-screen-linear';
+	import resetIcon from '@iconify-icons/solar/restart-linear';
 
 	type Props = {
 		children?: ComponentPreviewChildren;
@@ -51,7 +52,7 @@
 			class="inset-shadow absolute top-2 right-10 z-30 flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground transition-transform duration-150 ease-out active:scale-[0.95]"
 			aria-label="Перезагрузить превью"
 		>
-			<Reset size={16} />
+			<SolarIcon icon={resetIcon} width={16} />
 		</button>
 		<button
 			onclick={onToggleFullScreen}
@@ -59,9 +60,9 @@
 			aria-label={isFullScreen ? 'Выйти из полноэкранного режима' : 'На весь экран'}
 		>
 			{#if isFullScreen}
-				<Minimize size={16} />
+				<SolarIcon icon={minimizeIcon} width={16} />
 			{:else}
-				<Maximize size={16} />
+				<SolarIcon icon={maximizeIcon} width={16} />
 			{/if}
 		</button>
 		<ScrollArea

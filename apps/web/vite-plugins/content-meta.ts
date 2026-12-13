@@ -8,6 +8,8 @@ import { parseContentSource } from '../src/lib/content/frontmatter';
  */
 export type ContentMeta = {
 	title?: string;
+	icon?: string;
+	categoryIcon?: string;
 	name?: string;
 	description?: string;
 	keywords?: string;
@@ -42,6 +44,8 @@ export function buildContentMeta(rawSource: string): ContentMeta {
 	const { metadata, body } = parseContentSource(rawSource);
 	return {
 		title: metadata.title,
+		icon: metadata.icon,
+		categoryIcon: metadata.categoryIcon,
 		name: metadata.name,
 		description: metadata.description,
 		keywords: metadata.keywords,
@@ -72,7 +76,17 @@ export function contentMeta(): Plugin {
 			const file = id.slice(VIRTUAL_PREFIX.length, -VIRTUAL_SUFFIX.length);
 			this.addWatchFile(file);
 			const meta = buildContentMeta(await readFile(file, 'utf8'));
-			return `export default ${JSON.stringify(meta)};`;
+			// Import only the Solar icons named by this page. Missing icons fail the build.
+			const imports: string[] = [];
+			const fields: string[] = [];
+			for (const key of ['icon', 'categoryIcon'] as const) {
+				const name = meta[key];
+				if (!name) continue;
+				if (!/^[a-z0-9-]+$/.test(name)) this.error(`Invalid Solar icon in ${file}: ${name}`);
+				imports.push(`import ${key} from '@iconify-icons/solar/${name}';`);
+				fields.push(`${key}Data: ${key}`);
+			}
+			return `${imports.join('\n')}\nexport default { ...${JSON.stringify(meta)}, ${fields.join(', ')} };`;
 		}
 	};
 }

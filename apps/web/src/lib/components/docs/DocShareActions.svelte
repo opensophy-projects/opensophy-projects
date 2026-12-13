@@ -7,8 +7,9 @@
 		type SectionUiConfig
 	} from '$lib/config/content-ui';
 	import { copyToClipboard } from '$lib/utils/copy';
-	import Checkmark from 'carbon-icons-svelte/lib/Checkmark.svelte';
-	import Launch from 'carbon-icons-svelte/lib/Launch.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
+	import launchIcon from '@iconify-icons/solar/square-top-down-linear';
 
 	type Props = {
 		rawPath?: string | null;
@@ -168,7 +169,7 @@
 								out:fly={{ y: -20, duration: 300, easing: backOut }}
 							>
 								{#if copyState === 'success'}
-									<Checkmark class="size-4 flex-none" />
+									<SolarIcon icon={checkmarkIcon} class="size-4 flex-none" />
 								{:else}
 									<svg
 										role="img"
@@ -217,7 +218,7 @@
 						/>
 					</svg>
 					<span>{pageActionsConfig.assistants.chatgpt.label}</span>
-					<Launch class="ml-auto size-4 flex-none" />
+					<SolarIcon icon={launchIcon} class="ml-auto size-4 flex-none" />
 					<span class="sr-only">{opensInNewTabLabel}</span>
 				</a>
 			{/if}
@@ -244,7 +245,7 @@
 						/>
 					</svg>
 					<span>{pageActionsConfig.assistants.claude.label}</span>
-					<Launch class="ml-auto size-4 flex-none" />
+					<SolarIcon icon={launchIcon} class="ml-auto size-4 flex-none" />
 					<span class="sr-only">{opensInNewTabLabel}</span>
 				</a>
 			{/if}
@@ -275,7 +276,7 @@
 						<path d="M9 8.5h.01M15 8.5h.01" />
 					</svg>
 					<span>{pageActionsConfig.assistants.deepwiki.label}</span>
-					<Launch class="ml-auto size-4 flex-none" />
+					<SolarIcon icon={launchIcon} class="ml-auto size-4 flex-none" />
 					<span class="sr-only">{opensInNewTabLabel}</span>
 				</a>
 			{/if}

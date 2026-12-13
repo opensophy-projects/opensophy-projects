@@ -5,7 +5,8 @@
 		ComponentPreviewValues
 	} from './types';
 	import ControlField from './ControlField.svelte';
-	import Reset from 'carbon-icons-svelte/lib/Reset.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import resetIcon from '@iconify-icons/solar/restart-linear';
 
 	type Props = {
 		controls: ComponentPreviewControl[];
@@ -26,7 +27,7 @@
 				class="inset-shadow flex size-7 items-center justify-center rounded-sm bg-background-inset text-foreground transition-transform duration-150 ease-out active:scale-[0.95]"
 				aria-label="Сбросить настройки"
 			>
-				<Reset size={16} />
+				<SolarIcon icon={resetIcon} width={16} />
 			</button>
 		</div>
 		<div class="grid gap-2 p-3 md:grid-cols-2 xl:grid-cols-3">

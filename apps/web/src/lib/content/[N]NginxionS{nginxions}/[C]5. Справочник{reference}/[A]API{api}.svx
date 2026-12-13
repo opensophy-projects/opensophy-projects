@@ -1,4 +1,6 @@
 ---
+icon: code-square-linear
+categoryIcon: book-2-linear
 title: API
 description: REST API NginxionS: базовый путь, вход по сессии и сервисному токену, формат ошибок, лимиты, группы маршрутов, области хостов и примеры запросов.
 keywords: 'NginxionS, API, REST, Bearer, сервисный токен, сессия, JSON, ошибки, лимиты, endpoints'

@@ -1,4 +1,6 @@
 ---
+icon: list-linear
+categoryIcon: document-text-linear
 title: TOC индикатор
 description: Оглавление страницы с активным индикатором, SVG-линиями связи и pulse-анимацией.
 keywords: 'Opensophy, TOC индикатор, UI, UI components, библиотека компонентов, open-source'

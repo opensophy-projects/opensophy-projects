@@ -1,4 +1,6 @@
 ---
+icon: rocket-linear
+categoryIcon: download-linear
 title: Быстрая установка
 description: Установка NginxionS скриптом: клонирование, флаги install.sh, каталог /opt/nginxions, проверка контейнеров и первый вход.
 keywords: 'NginxionS, установка, install.sh, Docker Compose, /opt/nginxions, первый запуск'

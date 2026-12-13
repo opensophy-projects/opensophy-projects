@@ -1,4 +1,6 @@
 ---
+icon: git-branch-linear
+categoryIcon: chart-square-linear
 title: Диаграмма Санки
 description: SankeyChart — потоки между узлами: варианты окраски связей, подписи внутри и снаружи узлов, значения и подсветка связанных узлов.
 keywords: 'Opensophy, SankeyChart, диаграмма Санки, sankey, графики, Svelte, UI components, библиотека компонентов, open-source'

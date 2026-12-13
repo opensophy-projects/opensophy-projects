@@ -1,4 +1,5 @@
 ---
+icon: bug-linear
 title: Решение проблем
 description: Диагностика NginxionS по симптомам: панель, TLS, 502/504, WAF, CrowdSec, ClamAV, PKI, mTLS, узлы, уведомления, база и диск.
 keywords: 'NginxionS, troubleshooting, ошибки, 502, 504, 403, TLS, WAF, CrowdSec, mTLS, узлы, база'

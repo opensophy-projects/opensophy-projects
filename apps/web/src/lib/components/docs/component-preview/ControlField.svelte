@@ -4,7 +4,8 @@
 	import type { ComponentPreviewControl, ComponentPreviewValue } from './types';
 	import { getDefaultControlValue } from './types';
 	import ColorPicker from './ColorPicker.svelte';
-	import ChevronSort from 'carbon-icons-svelte/lib/ChevronSort.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import chevronSortIcon from '@iconify-icons/solar/sort-vertical-linear';
 
 	type Props = {
 		control: ComponentPreviewControl;
@@ -378,7 +379,7 @@
 					class="inset-shadow flex h-8 w-full cursor-default items-center justify-between gap-1 rounded-sm bg-background-inset px-3 text-sm font-medium text-foreground transition-colors duration-150"
 				>
 					<span class="truncate">{activeOption?.label ?? 'Выберите…'}</span>
-					<ChevronSort
+					<SolarIcon icon={chevronSortIcon}
 						class={cn(
 							'size-3.5 shrink-0 text-foreground-muted transition-transform duration-150',
 							selectOpen && 'rotate-180'

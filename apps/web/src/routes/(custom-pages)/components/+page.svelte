@@ -30,7 +30,7 @@
 </script>
 
 <PageSeo
-  title="Svelosophy — библиотека компонентов — opensophy"
+  title="Библиотека UI-компонентов — opensophy"
   description="Готовые Svelte-компоненты Svelosophy для интерфейса, карточек, типографики, медиа, текстур, иллюстраций, графиков и документации."
   type="website"
 />
@@ -51,7 +51,7 @@
     <div
       class="relative z-10 flex w-full max-w-5xl flex-col items-center gap-6 text-center"
     >
-      <p class="hero-name">Svelosophy</p>
+      <p class="hero-name">Библиотека UI-компонентов</p>
       <h1 class="hero-lead">
         Готовые Svelte-компоненты для <TextLoop
           texts={heroLoopTexts}

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import Overlay from '$lib/components/ui-registry/Overlay.svelte';
-	import Close from 'carbon-icons-svelte/lib/Close.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import closeIcon from '@iconify-icons/solar/close-circle-linear';
 
 	let {
 		class: className = '',
@@ -85,7 +86,7 @@
 				onclick={closeImage}
 				aria-label="Закрыть"
 			>
-				<Close size={20} />
+				<SolarIcon icon={closeIcon} width={20} />
 			</button>
 
 			<!-- svelte-ignore a11y_no_static_element_interactions -->

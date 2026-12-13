@@ -1,4 +1,5 @@
 ---
+icon: star-linear
 title: Логотип-индикатор загрузки
 description: WebGL-компонент, который проводит световую волну по логотипу, пока идёт загрузка.
 keywords: 'Opensophy, LogoLoader, logo loader, WebGL, индикатор загрузки, прелоадер, UI components, библиотека компонентов, open-source'

@@ -1,4 +1,5 @@
 ---
+icon: user-id-linear
 title: Роли и права
 description: RBAC NginxionS: встроенные роли, ресурсы и действия, области хостов, собственные роли, OIDC-группы и сервисные токены.
 keywords: 'NginxionS, RBAC, роли, права, Administrator, Operator, Security Analyst, Viewer, OIDC, токены'

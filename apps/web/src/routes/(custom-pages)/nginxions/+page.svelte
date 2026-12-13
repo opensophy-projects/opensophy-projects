@@ -1,5 +1,6 @@
 <script lang="ts">
-	import LogoGithub from 'carbon-icons-svelte/lib/LogoGithub.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import repositoryIcon from '@iconify-icons/solar/code-circle-linear';
 	import PageSeo from '$lib/components/seo/PageSeo.svelte';
 	import SiteMenu from '$lib/components/ui-registry/SiteMenu.svelte';
 	import Badge from '$lib/components/ui-registry/Badge.svelte';
@@ -72,7 +73,7 @@
 			<div class="actions">
 				<a class="btn btn-primary" href="/nginxions/overview">Открыть документацию</a>
 				<a class="btn" href={nginxionsLinks.github} target="_blank" rel="noopener noreferrer">
-					<LogoGithub size={16} /> Открыть на GitHub
+					<SolarIcon icon={repositoryIcon} width={16} /> Открыть на GitHub
 				</a>
 			</div>
 		</div>

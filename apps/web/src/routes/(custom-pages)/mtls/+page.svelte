@@ -5,10 +5,11 @@
   import Badge from "$lib/components/ui-registry/Badge.svelte";
   import MtlsRevocation from "$lib/components/ui-registry/MtlsRevocation.svelte";
   import Button from "$lib/components/ui-registry/Button.svelte";
-  import ArrowRight from "carbon-icons-svelte/lib/ArrowRight.svelte";
-  import Checkmark from "carbon-icons-svelte/lib/Checkmark.svelte";
-  import Renew from "carbon-icons-svelte/lib/Renew.svelte";
-  import Terminal from "carbon-icons-svelte/lib/Terminal.svelte";
+  import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+  import arrowRightIcon from '@iconify-icons/solar/arrow-right-linear';
+  import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
+  import renewIcon from '@iconify-icons/solar/refresh-linear';
+  import terminalIcon from '@iconify-icons/solar/code-square-linear';
 
   const githubUrl = "https://github.com/opensophy-projects/mtls";
 
@@ -143,7 +144,7 @@
       </p>
       <div class="hero-actions">
         <Button href={githubUrl}>Открыть на GitHub</Button>
-        <a class="hero-link" href="#how">Как это работает<ArrowRight size={16} /></a>
+        <a class="hero-link" href="#how">Как это работает<SolarIcon icon={arrowRightIcon} width={16} /></a>
       </div>
       <div class="flex flex-wrap justify-center gap-2">
         <Badge>MIT License</Badge><Badge>Bash + OpenSSL + Python3</Badge><Badge
@@ -183,13 +184,13 @@
           <strong>Root CA</strong>
           <span class="trust-note">подписывает промежуточные CA</span>
         </div>
-        <ArrowRight class="trust-arrow" size={20} />
+        <SolarIcon icon={arrowRightIcon} class="trust-arrow" width={20} />
         <div class="trust-node trust-node--hot">
           <span class="trust-tag trust-tag--hot">лежит в bundle</span>
           <strong>CA клиента</strong>
           <span class="trust-note">свой на каждого клиента</span>
         </div>
-        <ArrowRight class="trust-arrow" size={20} />
+        <SolarIcon icon={arrowRightIcon} class="trust-arrow" width={20} />
         <div class="trust-node">
           <span class="trust-tag">клиент</span>
           <strong>client.crt</strong>
@@ -215,7 +216,7 @@
           <div class="bundle-row">int-ca.crt <span>alice</span></div>
           <div class="bundle-row">int-ca.crt <span>bob</span></div>
         </div>
-        <ArrowRight class="bundles-arrow" size={20} />
+        <SolarIcon icon={arrowRightIcon} class="bundles-arrow" width={20} />
         <div class="bundle">
           <div class="bundle-head">
             <code>clients-bundle.crt</code><span>после cert revoke для bob</span>
@@ -236,9 +237,9 @@
       </div>
 
       <div class="benefits">
-        <div class="benefit"><Checkmark />Отзыв одного клиента</div>
-        <div class="benefit"><Renew />Без перезапуска Traefik</div>
-        <div class="benefit"><Terminal />Один bash-скрипт</div>
+        <div class="benefit"><SolarIcon icon={checkmarkIcon} />Отзыв одного клиента</div>
+        <div class="benefit"><SolarIcon icon={renewIcon} />Без перезапуска Traefik</div>
+        <div class="benefit"><SolarIcon icon={terminalIcon} />Один bash-скрипт</div>
       </div>
     </div>
   </section>

@@ -37,7 +37,7 @@
         padding={Number(values.padding)}
         background={String(values.background || '') || undefined}
       >
-        <h3 class="font-semibold text-lg">NeumorphicCard</h3>
+        <h3 class="font-semibold text-lg">Рельефная карточка</h3>
         <p class="mt-2 text-sm">Мягкий свет, объём и настраиваемая поверхность.</p>
       </NeumorphicCard>
     </div>

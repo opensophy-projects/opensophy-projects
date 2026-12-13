@@ -1,4 +1,5 @@
 ---
+icon: text-cross-linear
 title: Раздвижение текста
 description: Эффект раздвигания текста при наведении с анимацией символов.
 keywords: 'Opensophy, Раздвижение текста, UI, UI components, библиотека компонентов, open-source'

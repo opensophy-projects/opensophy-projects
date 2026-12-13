@@ -1,4 +1,5 @@
 ---
+icon: key-linear
 title: Матрица прав
 description: Полная матрица RBAC NginxionS: ресурсы, действия, встроенные роли Administrator, Operator, Security Analyst, Viewer и области.
 keywords: 'NginxionS, матрица прав, RBAC, ресурсы, действия, роли, области, permissions'

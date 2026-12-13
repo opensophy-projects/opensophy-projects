@@ -11,9 +11,10 @@
 	import { siteConfig } from '$lib/config/site';
 	import { searchState } from '$lib/stores/search.svelte';
 	import Logo from '$lib/components/ui-registry/Logo.svelte';
-	import Close from 'carbon-icons-svelte/lib/Close.svelte';
-	import OpenPanelFilledLeft from 'carbon-icons-svelte/lib/OpenPanelFilledLeft.svelte';
-	import Search from 'carbon-icons-svelte/lib/Search.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import closeIcon from '@iconify-icons/solar/close-circle-linear';
+	import openPanelFilledLeftIcon from '@iconify-icons/solar/sidebar-minimalistic-linear';
+	import searchIcon from '@iconify-icons/solar/magnifer-linear';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 
 	const defaultSectionLinks = getContentSectionLinks();
@@ -220,11 +221,11 @@
 		aria-expanded={isOpen}
 		aria-controls={panelId}
 	>
-		<OpenPanelFilledLeft size={16} />
+		<SolarIcon icon={openPanelFilledLeftIcon} width={16} />
 	</button>
 	{#if showSearch}
 		<button type="button" onclick={openSearch} class={iconButtonClass} aria-label="Открыть поиск">
-			<Search size={16} />
+			<SolarIcon icon={searchIcon} width={16} />
 		</button>
 	{/if}
 	{#if headings.length > 0}
@@ -276,7 +277,7 @@
 	>
 		<div class="absolute top-0 right-0 z-10 flex justify-end p-4">
 			<button id={closeButtonId} onclick={closePanel} aria-label="Закрыть меню">
-				<Close class="size-6" />
+				<SolarIcon icon={closeIcon} class="size-6" />
 			</button>
 		</div>
 

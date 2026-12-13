@@ -3,7 +3,8 @@
 	import { contentUiDefaults, type SectionUiConfig } from '$lib/config/content-ui';
 	import type { SearchMode } from '$lib/utils/search';
 	import { cn } from '$lib/utils/cn';
-	import Search from 'carbon-icons-svelte/lib/Search.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import searchIcon from '@iconify-icons/solar/magnifer-linear';
 
 	let {
 		class: className,
@@ -23,7 +24,7 @@
 			searchState.open(searchMode);
 		}}
 	>
-		<Search size={16} class="text-foreground-muted/70" />
+		<SolarIcon icon={searchIcon} width={16} class="text-foreground-muted/70" />
 		<span class="flex-1 text-left">{searchConfig.triggerPlaceholder}</span>
 		{#if searchConfig.hotkey.enabled}
 			<kbd

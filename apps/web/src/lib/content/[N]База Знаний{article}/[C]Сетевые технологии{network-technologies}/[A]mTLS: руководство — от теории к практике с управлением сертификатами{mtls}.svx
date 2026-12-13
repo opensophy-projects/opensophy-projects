@@ -1,4 +1,6 @@
 ---
+icon: lock-keyhole-linear
+categoryIcon: shield-network-linear
 title: mTLS: руководство — от теории к практике с управлением сертификатами и защиты сервисов.
 description: Разбор mTLS — что это, как работает рукопожатие, от каких атак защищает и от каких нет, риски PKI и ошибки реализации. Плюс практика: управление сертификатами через mtls.sh от Opensophy под Traefik.
 keywords: 'Opensophy, mTLS: руководство — от теории к практике с управлением сертификатами и защиты сервисов., network-technologies, статьи, open-source'

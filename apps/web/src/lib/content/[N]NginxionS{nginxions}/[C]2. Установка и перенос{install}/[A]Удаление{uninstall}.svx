@@ -1,4 +1,5 @@
 ---
+icon: trash-bin-trash-linear
 title: Удаление
 description: Как полностью удалить NginxionS: скрипт uninstall.sh, ручное удаление контейнеров, томов, сетей и образов, очистка браузера и DNS.
 keywords: 'NginxionS, удаление, uninstall, docker compose down, тома, образы, очистка'

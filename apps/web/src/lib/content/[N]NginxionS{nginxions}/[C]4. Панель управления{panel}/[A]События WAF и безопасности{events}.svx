@@ -1,4 +1,5 @@
 ---
+icon: history-linear
 title: События WAF и безопасности
 description: Лента событий NginxionS: WAF open-appsec, CrowdSec, mTLS и запросы nginx, фильтры, карточка события, экспорт и срок хранения.
 keywords: 'NginxionS, события, WAF, open-appsec, CrowdSec, mTLS, Prevent, Detect, фильтры, экспорт'

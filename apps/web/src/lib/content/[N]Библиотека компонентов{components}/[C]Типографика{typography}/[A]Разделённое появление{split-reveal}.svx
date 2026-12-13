@@ -1,4 +1,5 @@
 ---
+icon: text-selection-linear
 title: Разделённое появление
 description: Анимация появления текста с разбивкой на строки, слова или символы.
 keywords: 'Opensophy, Разделённое появление, UI, UI components, библиотека компонентов, open-source'

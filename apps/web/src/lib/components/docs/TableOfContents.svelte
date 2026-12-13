@@ -3,7 +3,8 @@
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import { cn } from '$lib/utils/cn';
 	import { page } from '$app/state';
-	import TableOfContents from 'carbon-icons-svelte/lib/TableOfContents.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import tableOfContentsIcon from '@iconify-icons/solar/list-linear';
 	import type { ContentTocHeading } from '$lib/content/sections';
 
 	type TocItem = ContentTocHeading & {
@@ -750,7 +751,7 @@
 			<div
 				class="mb-2 flex items-center gap-2 text-xs font-medium tracking-wide text-foreground-muted/70 uppercase"
 			>
-				<TableOfContents size={16} />
+				<SolarIcon icon={tableOfContentsIcon} width={16} />
 				{title}
 			</div>
 

@@ -1,4 +1,6 @@
 ---
+icon: card-2-linear
+categoryIcon: card-linear
 title: Карточка со свечением
 description: Карточка с мягким светящимся градиентом, заголовком и дополнительными метаданными.
 keywords: 'Opensophy, Карточка со свечением, glowcard, UI, библиотека компонентов'

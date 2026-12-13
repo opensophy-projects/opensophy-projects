@@ -1,4 +1,5 @@
 ---
+icon: forbidden-linear
 title: Блокировки
 description: Раздел блокировок NginxionS: решения CrowdSec, срабатывания агентов, блок-листы, ручные баны, сроки и лимиты.
 keywords: 'NginxionS, блокировки, bans, decisions, CrowdSec, captcha, blocklists, ручной бан'

@@ -1,4 +1,5 @@
 ---
+icon: pie-chart-2-linear
 title: Круговая диаграмма
 description: PieChart — круговые и кольцевые диаграммы с градиентными секторами, скруглением, отступами, подписями, свечением и выбором сектора.
 keywords: 'Opensophy, PieChart, круговая диаграмма, donut, графики, Svelte, UI components, библиотека компонентов, open-source'

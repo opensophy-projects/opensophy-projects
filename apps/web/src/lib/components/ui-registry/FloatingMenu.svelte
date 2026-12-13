@@ -3,9 +3,10 @@
 	import type { Snippet } from "svelte";
 	import { onMount } from "svelte";
 	import { cn } from "../../utils/cn";
-	import ChevronRight from "carbon-icons-svelte/lib/ChevronRight.svelte";
-	import MenuIcon from "carbon-icons-svelte/lib/Menu.svelte";
-	import Close from "carbon-icons-svelte/lib/Close.svelte";
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-linear';
+	import menuIcon from '@iconify-icons/solar/hamburger-menu-linear';
+	import closeIcon from '@iconify-icons/solar/close-circle-linear';
 
 	type MenuButton = {
 		label: string;
@@ -245,8 +246,8 @@
 							aria-expanded={openId === trigger.id}
 						>
 							{trigger.label}
-							<ChevronRight
-								size={14}
+							<SolarIcon icon={chevronRightIcon}
+								width={14}
 								class={cn(
 									"chevron-icon rotate-90 text-foreground-muted/70 transition-transform duration-200",
 									openId === trigger.id && "-rotate-90 text-foreground",
@@ -324,13 +325,13 @@
 							<span class="sr-only">{isMobileOpen ? "Закрыть меню" : "Открыть меню"}</span>
 							<span class="menu-toggle-icon menu-toggle-open">
 								{#if toggleStyle === "flat"}
-									<MenuIcon size={16} />
+									<SolarIcon icon={menuIcon} width={16} />
 								{:else}
-									<ChevronRight size={16} class="rotate-90" />
+									<SolarIcon icon={chevronRightIcon} width={16} class="rotate-90" />
 								{/if}
 							</span>
 							<span class="menu-toggle-icon menu-toggle-close">
-								<Close size={16} />
+								<SolarIcon icon={closeIcon} width={16} />
 							</span>
 						</button>
 				</span>
@@ -358,8 +359,8 @@
 								aria-expanded={mobileOpenId === trigger.id}
 							>
 								{trigger.label}
-								<ChevronRight
-									size={20}
+								<SolarIcon icon={chevronRightIcon}
+									width={20}
 									class={cn(
 										"text-foreground-muted/70 transition-transform duration-200",
 										mobileOpenId === trigger.id && "rotate-90",

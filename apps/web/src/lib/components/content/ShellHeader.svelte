@@ -1,6 +1,7 @@
 <script lang="ts">
-	import RightPanelClose from 'carbon-icons-svelte/lib/RightPanelClose.svelte';
-	import RightPanelOpen from 'carbon-icons-svelte/lib/RightPanelOpen.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import rightPanelCloseIcon from '@iconify-icons/solar/sidebar-minimalistic-linear';
+	import rightPanelOpenIcon from '@iconify-icons/solar/sidebar-minimalistic-linear';
 	import ShellThemeToggle from '$lib/components/content/ShellThemeToggle.svelte';
 
 	const {
@@ -66,9 +67,9 @@
 					title={asideVisible ? 'Скрыть правую панель' : 'Показать правую панель'}
 				>
 					{#if asideVisible}
-						<RightPanelClose size={16} />
+						<SolarIcon icon={rightPanelCloseIcon} width={16} />
 					{:else}
-						<RightPanelOpen size={16} />
+						<SolarIcon icon={rightPanelOpenIcon} flip="horizontal" width={16} />
 					{/if}
 				</button>
 			{/if}

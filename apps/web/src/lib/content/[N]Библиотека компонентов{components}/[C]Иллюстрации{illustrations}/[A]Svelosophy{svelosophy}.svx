@@ -1,4 +1,6 @@
 ---
+icon: infinity-linear
+categoryIcon: gallery-linear
 title: Svelosophy
 description: Иллюстрация ленты-змейки с орбитами и узлами — фирменный знак библиотеки компонентов Svelosophy.
 keywords: 'Opensophy, Svelosophy, Svelte, SVG, illustration, UI components'

@@ -1,4 +1,5 @@
 ---
+icon: info-circle-linear
 title: Блоки уведомления
 description: Пять вариантов callout-блоков для выделения важной информации в документации.
 keywords: 'Opensophy, Блоки уведомления, UI, UI components, библиотека компонентов, open-source'

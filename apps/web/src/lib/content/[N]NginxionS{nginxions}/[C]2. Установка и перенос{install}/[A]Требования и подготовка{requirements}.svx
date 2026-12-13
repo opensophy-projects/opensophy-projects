@@ -1,4 +1,5 @@
 ---
+icon: clipboard-list-linear
 title: Требования и подготовка
 description: Что нужно до установки NginxionS: сервер, Docker, DNS, порты, время, сертификат панели и доступ по SSH.
 keywords: 'NginxionS, требования, подготовка, DNS, порты, Docker, NTP, установка'

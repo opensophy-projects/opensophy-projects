@@ -1,4 +1,5 @@
 ---
+icon: hashtag-linear
 title: Бейдж
 description: Компактный бейдж для меток и статусов с шестью вариантами оформления.
 keywords: 'Opensophy, Бейдж, UI, UI components, библиотека компонентов, open-source'

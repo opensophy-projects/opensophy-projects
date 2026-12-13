@@ -1,4 +1,5 @@
 ---
+icon: server-square-linear
 title: Узлы
 description: Несколько серверов NginxionS: подключение узла, одноразовый код, метки, хосты, пакеты конфигурации, выкатка, drain и общее обучение.
 keywords: 'NginxionS, узлы, nodes, менеджер, кластер, пакет, выкатка, canary, drain, обучение'

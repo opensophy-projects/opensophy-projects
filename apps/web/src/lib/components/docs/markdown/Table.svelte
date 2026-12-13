@@ -2,9 +2,11 @@
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils/cn';
 	import { portal } from '$lib/utils/use-portal';
-	import OverflowMenuVertical from 'carbon-icons-svelte/lib/OverflowMenuVertical.svelte';
-	import Copy from 'carbon-icons-svelte/lib/Copy.svelte';
-	import Checkmark from 'carbon-icons-svelte/lib/Checkmark.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import overflowMenuVerticalIcon from '@iconify-icons/solar/menu-dots-linear';
+	import sortIcon from '@iconify-icons/solar/sort-vertical-linear';
+	import copyIcon from '@iconify-icons/solar/copy-linear';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
 	import { onMount } from 'svelte';
 	import { copyToClipboard } from '$lib/utils/copy';
 
@@ -142,10 +144,8 @@
 		};
 	});
 
-	const ARROWS_VERTICAL_PATH =
-		'M24 22.6l-5-5-1.4 1.42 6.7 6.7 6.7-6.7-1.4-1.42-5 5V2h-2v20.6zM8 9.4l5 5 1.4-1.42-6.7-6.7-6.7 6.7 1.4 1.42 5-5V30h2V9.4z';
 	const ARROWS_VERTICAL_SVG = () =>
-		`<svg width="12" height="12" viewBox="0 0 32 32" fill="currentColor"><path d="${ARROWS_VERTICAL_PATH}"/></svg>`;
+		`<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">${sortIcon.body}</svg>`;
 
 	$effect(() => {
 		if (!tableElement) return;
@@ -188,7 +188,7 @@
 				onclick={toggleMenu}
 				aria-label="Меню таблицы"
 			>
-				<OverflowMenuVertical size={16} />
+				<SolarIcon icon={overflowMenuVerticalIcon} rotate={1} width={16} />
 			</button>
 		</div>
 
@@ -205,10 +205,10 @@
 				>
 					<span class="relative flex size-3.5 shrink-0 items-center justify-center">
 						<span class="absolute transition-[opacity,transform] duration-150 {copiedFormat === 'md' ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}">
-							<Copy size={14} />
+							<SolarIcon icon={copyIcon} width={14} />
 						</span>
 						<span class="absolute text-success transition-[opacity,transform] duration-150 {copiedFormat === 'md' ? 'scale-100 opacity-100' : 'scale-0 opacity-0'}">
-							<Checkmark size={14} />
+							<SolarIcon icon={checkmarkIcon} width={14} />
 						</span>
 					</span>
 					<span class={copiedFormat === 'md' ? 'text-success' : ''}>
@@ -221,10 +221,10 @@
 				>
 					<span class="relative flex size-3.5 shrink-0 items-center justify-center">
 						<span class="absolute transition-[opacity,transform] duration-150 {copiedFormat === 'tsv' ? 'scale-0 opacity-0' : 'scale-100 opacity-100'}">
-							<Copy size={14} />
+							<SolarIcon icon={copyIcon} width={14} />
 						</span>
 						<span class="absolute text-success transition-[opacity,transform] duration-150 {copiedFormat === 'tsv' ? 'scale-100 opacity-100' : 'scale-0 opacity-0'}">
-							<Checkmark size={14} />
+							<SolarIcon icon={checkmarkIcon} width={14} />
 						</span>
 					</span>
 					<span class={copiedFormat === 'tsv' ? 'text-success' : ''}>

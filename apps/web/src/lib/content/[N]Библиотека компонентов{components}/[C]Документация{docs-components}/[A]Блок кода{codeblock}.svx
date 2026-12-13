@@ -1,4 +1,5 @@
 ---
+icon: code-square-linear
 title: Блок кода
 description: Кодовые блоки с подсветкой синтаксиса Shiki, копированием и встроенным поиском.
 keywords: 'Opensophy, Блок кода, UI, UI components, библиотека компонентов, open-source'

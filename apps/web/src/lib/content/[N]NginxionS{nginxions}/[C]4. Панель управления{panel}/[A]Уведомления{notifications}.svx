@@ -1,4 +1,5 @@
 ---
+icon: bell-linear
 title: Уведомления
 description: Каналы и правила уведомлений NginxionS: SMTP, Telegram, webhook, всплеск атак, падение агента, сертификаты, сервисы и обучение.
 keywords: 'NginxionS, уведомления, SMTP, Telegram, webhook, правила, алерты, доставка'

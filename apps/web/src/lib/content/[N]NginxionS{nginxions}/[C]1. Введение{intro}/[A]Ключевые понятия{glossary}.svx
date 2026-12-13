@@ -1,4 +1,5 @@
 ---
+icon: book-linear
 title: Ключевые понятия
 description: Глоссарий NginxionS: хосты, upstream, сертификаты, PKI, mTLS, WAF, обучение, CrowdSec, события, роли, узлы и пакеты.
 keywords: 'NginxionS, глоссарий, хосты, upstream, WAF, mTLS, CrowdSec, RBAC, узлы'

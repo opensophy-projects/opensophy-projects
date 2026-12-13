@@ -1,5 +1,6 @@
 ---
-title: Аналитика NginxionS
+icon: chart-2-linear
+title: Аналитика
 description: Иллюстрация панели аналитики под лупой — трафик, запросы, производительность и безопасность в NginxionS.
 keywords: 'Opensophy, NginxionS, аналитика, SVG, illustration, UI components'
 ---
@@ -24,7 +25,7 @@ keywords: 'Opensophy, NginxionS, аналитика, SVG, illustration, UI compo
 	];
 </script>
 
-# Аналитика NginxionS
+# Аналитика
 
 `AnalyticsIllustr` — иллюстрация панели аналитики под лупой. Это визуальный символ NginxionS: весь трафик, запросы, производительность и безопасность видны в одном интерфейсе.
 

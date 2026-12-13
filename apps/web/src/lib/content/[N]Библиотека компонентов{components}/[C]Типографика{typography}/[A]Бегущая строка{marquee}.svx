@@ -1,4 +1,5 @@
 ---
+icon: align-horizontal-spacing-linear
 title: Бегущая строка
 description: Анимированная бегущая строка с поддержкой скорости прокрутки и направления.
 keywords: 'Opensophy, Бегущая строка, UI, UI components, библиотека компонентов, open-source'

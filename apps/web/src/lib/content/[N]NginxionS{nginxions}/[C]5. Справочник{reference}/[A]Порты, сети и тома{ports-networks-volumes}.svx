@@ -1,4 +1,5 @@
 ---
+icon: server-path-linear
 title: Порты, сети и тома
 description: Справочник портов, внутренних адресов, Docker-сетей и томов NginxionS: кто публикует порты, где хранятся данные и что копировать.
 keywords: 'NginxionS, порты, сети, тома, Docker, edge, internal, control-rpc, 7777, 7811'

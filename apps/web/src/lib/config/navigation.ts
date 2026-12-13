@@ -22,6 +22,7 @@ export type ContentSectionConfig = {
 };
 
 export type ContentItem = {
+	icon?: import('@iconify/types').IconifyIcon;
 	slug: string;
 	name: string;
 	category?: string;

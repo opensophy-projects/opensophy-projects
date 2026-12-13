@@ -1,4 +1,5 @@
 ---
+icon: book-linear
 title: Главная
 description: Открытые знания — DevSecOps, безопасность и культура команды. Понятные статьи, гайды и опыт.
 keywords: 'Opensophy, Главная, статьи, статьи, open-source'

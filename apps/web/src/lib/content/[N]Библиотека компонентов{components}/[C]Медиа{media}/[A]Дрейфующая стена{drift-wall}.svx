@@ -1,4 +1,5 @@
 ---
+icon: gallery-wide-linear
 title: Дрейфующая стена
 description: Бесконечная стена изображений с параллаксом, 3D-наклоном и потоком колонок.
 keywords: 'Opensophy, Дрейфующая стена, UI, UI components, библиотека компонентов, open-source'

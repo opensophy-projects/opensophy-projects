@@ -1,4 +1,6 @@
 ---
+icon: shield-user-linear
+categoryIcon: widget-2-linear
 title: CrowdSec
 description: Управление CrowdSec в NginxionS: LAPI, сценарии, профили, симуляция, AppSec, Hub, машины, баунсеры и обмен решениями.
 keywords: 'NginxionS, CrowdSec, LAPI, сценарии, профили, AppSec, Hub, баунсер, симуляция, allowlist'

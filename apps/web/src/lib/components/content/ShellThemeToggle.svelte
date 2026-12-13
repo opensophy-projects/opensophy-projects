@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import { themeStore } from '$lib/stores/theme.svelte';
-	import Sun from 'carbon-icons-svelte/lib/Sun.svelte';
-	import Moon from 'carbon-icons-svelte/lib/Moon.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import sunIcon from '@iconify-icons/solar/sun-linear';
+	import moonIcon from '@iconify-icons/solar/moon-linear';
 
 	const { class: className = '' }: { class?: string } = $props();
 </script>
@@ -17,8 +18,8 @@
 	aria-label={themeStore.isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
 	title="Сменить тему"
 >
-	<span class="theme-icon theme-icon-sun" aria-hidden="true"><Sun size={16} /></span>
-	<span class="theme-icon theme-icon-moon" aria-hidden="true"><Moon size={16} /></span>
+	<span class="theme-icon theme-icon-sun" aria-hidden="true"><SolarIcon icon={sunIcon} width={16} /></span>
+	<span class="theme-icon theme-icon-moon" aria-hidden="true"><SolarIcon icon={moonIcon} width={16} /></span>
 </button>
 
 <style>

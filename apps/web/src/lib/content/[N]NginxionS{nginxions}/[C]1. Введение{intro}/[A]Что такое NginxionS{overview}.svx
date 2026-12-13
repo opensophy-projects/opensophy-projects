@@ -1,4 +1,5 @@
 ---
+icon: server-linear
 title: Что такое NginxionS
 description: Назначение NginxionS, состав платформы, решаемые задачи, отличия от Nginx Proxy Manager и совместимых панелей, самостоятельное развёртывание без обязательных SaaS-интеграций.
 keywords: 'NginxionS, обратный прокси, WAF, open-appsec, CrowdSec, PKI, mTLS, RBAC, local-first'

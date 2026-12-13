@@ -1,4 +1,5 @@
 ---
+icon: slider-horizontal-linear
 title: Прогресс-бар
 description: Индикатор прогресса с настраиваемым значением и плавной анимацией.
 keywords: 'Opensophy, Прогресс-бар, UI, UI components, библиотека компонентов, open-source'

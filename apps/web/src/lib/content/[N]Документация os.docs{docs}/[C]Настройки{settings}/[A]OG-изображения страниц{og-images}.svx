@@ -1,4 +1,5 @@
 ---
+icon: gallery-linear
 title: OG-изображения страниц
 description: Как использовать автоматически генерируемые Open Graph-картинки в метатегах, карточках и интерфейсе сайта.
 keywords: 'OG, Open Graph, изображения, SvelteKit, SEO, карточки'

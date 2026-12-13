@@ -1,4 +1,6 @@
 ---
+icon: code-linear
+categoryIcon: layers-linear
 title: ASCII-свайп
 description: Переход между двумя панелями интерфейса с акцентным ASCII-следом Opensophy.
 keywords: 'Opensophy, AsciiSweep, ASCII, WebGL, GLSL, UI components, библиотека компонентов'

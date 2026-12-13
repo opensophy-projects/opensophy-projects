@@ -1,4 +1,5 @@
 ---
+icon: refresh-linear
 title: Индикатор загрузки
 description: Анимированный индикатор загрузки из ячеек решётки с состояниями выполнения и ошибки.
 keywords: 'Opensophy, Latticeloader, loader, UI, UI components, библиотека компонентов, open-source'

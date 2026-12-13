@@ -425,7 +425,7 @@
       <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
         Контакты
       </button>
-      <a class="services-action cases-service-policy" href="/service-policy">Посмотреть политику услуг</a>
+      <a class="services-action cases-service-policy" href="/service-policy">Политика услуг</a>
       <a class="services-action cases-articles" href="/article">Посмотреть статьи</a>
       <a class="services-action cases-data-policy" href="/data-policy">Политика конфиденциальности</a>
     </div>

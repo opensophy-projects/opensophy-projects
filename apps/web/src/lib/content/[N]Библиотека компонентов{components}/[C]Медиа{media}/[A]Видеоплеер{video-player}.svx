@@ -1,4 +1,5 @@
 ---
+icon: video-frame-linear
 title: Видеоплеер
 description: Кастомизированный видеоплеер с анимированными контролами и полноэкранным режимом.
 keywords: 'Opensophy, Видеоплеер, UI, UI components, библиотека компонентов, open-source'
