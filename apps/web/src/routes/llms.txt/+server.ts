@@ -48,7 +48,7 @@ const staticPages: StaticPage[] = [
 	{ title: 'Главная', path: '/', description: 'Шесть направлений работы Opensophy: DevSecOps, автоматизация, разработка, аудит безопасности, интерфейсы Svelosophy и управление инфраструктурой с NginxionS.' },
 	{ title: 'Услуги', path: '/solutions', description: 'Аудит безопасности, Code review, DevSecOps, консультации и устранение неполадок.' },
 	{ title: 'NginxionS', path: '/nginxions', description: 'Open-source обратный прокси на nginx с ML-WAF, CrowdSec, своим PKI и mTLS. В разработке.' },
-	{ title: 'Библиотека компонентов Svelosophy', path: '/components', description: 'Обзор библиотеки Svelte-компонентов Opensophy.' },
+	{ title: 'Библиотека UI-компонентов', path: '/components', description: 'Обзор библиотеки Svelte-компонентов Opensophy.' },
 	{ title: 'os.mtls', path: '/mtls', description: 'Инструмент для создания и управления mTLS-сертификатами для Traefik.' },
 	{ title: 'Новости', path: '/news', description: 'Новости и обновления проектов Opensophy.' },
 

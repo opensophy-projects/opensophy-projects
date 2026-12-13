@@ -1,5 +1,6 @@
 ---
-title: NeumorphicCard
+icon: card-bold-duotone
+title: Рельефная карточка
 description: Неоморфная карточка с пятью вариантами рельефа и настраиваемыми тенями.
 keywords: 'Opensophy, Svelosophy, NeumorphicCard, Neumorphism, UI'
 ---
@@ -8,7 +9,7 @@ keywords: 'Opensophy, Svelosophy, NeumorphicCard, Neumorphism, UI'
   import NeumorphicCardDemo from '$lib/components/ui-registry/NeumorphicCardDemo.svelte';
 </script>
 
-# NeumorphicCard
+# Рельефная карточка
 
 Неоморфная карточка с мягким светом и тенями. Поддерживает выпуклые, утопленные и плоские поверхности, светлую и тёмную темы.
 

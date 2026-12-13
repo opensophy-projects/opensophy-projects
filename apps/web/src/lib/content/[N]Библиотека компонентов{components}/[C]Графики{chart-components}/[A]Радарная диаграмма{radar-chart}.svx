@@ -1,4 +1,5 @@
 ---
+icon: radar-2-bold-duotone
 title: Радарная диаграмма
 description: RadarChart — радарные диаграммы с заливкой или контуром, полигональной или круговой сеткой, точками, свечением и выбором серии.
 keywords: 'Opensophy, RadarChart, радарная диаграмма, графики, Svelte, UI components, библиотека компонентов, open-source'

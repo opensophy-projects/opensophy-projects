@@ -1,19 +1,20 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
-	import Time from 'carbon-icons-svelte/lib/Time.svelte';
-	import Layers from 'carbon-icons-svelte/lib/Layers.svelte';
-	import Information from 'carbon-icons-svelte/lib/Information.svelte';
-	import Idea from 'carbon-icons-svelte/lib/Idea.svelte';
-	import Security from 'carbon-icons-svelte/lib/Security.svelte';
-	import IbmCloudContinuousDelivery from 'carbon-icons-svelte/lib/IbmCloudContinuousDelivery.svelte';
-	import Flow from 'carbon-icons-svelte/lib/Flow.svelte';
-	import ChartEvaluation from 'carbon-icons-svelte/lib/ChartEvaluation.svelte';
-	import Construction from 'carbon-icons-svelte/lib/Construction.svelte';
-	import Radar from 'carbon-icons-svelte/lib/Radar.svelte';
-	import Chat from 'carbon-icons-svelte/lib/Chat.svelte';
-	import SearchLocate from 'carbon-icons-svelte/lib/SearchLocate.svelte';
-	import Document from 'carbon-icons-svelte/lib/Document.svelte';
-	import Terminal from 'carbon-icons-svelte/lib/Terminal.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import timeIcon from '@iconify-icons/solar/clock-circle-bold-duotone';
+	import layersIcon from '@iconify-icons/solar/layers-bold-duotone';
+	import informationIcon from '@iconify-icons/solar/info-circle-bold-duotone';
+	import ideaIcon from '@iconify-icons/solar/lightbulb-bold-duotone';
+	import securityIcon from '@iconify-icons/solar/shield-bold-duotone';
+	import refreshIcon from '@iconify-icons/solar/refresh-circle-bold-duotone';
+	import flowIcon from '@iconify-icons/solar/git-branch-bold-duotone';
+	import chartEvaluationIcon from '@iconify-icons/solar/chart-2-bold-duotone';
+	import constructionIcon from '@iconify-icons/solar/sledgehammer-bold-duotone';
+	import radarIcon from '@iconify-icons/solar/radar-bold-duotone';
+	import chatIcon from '@iconify-icons/solar/chat-round-bold-duotone';
+	import searchLocateIcon from '@iconify-icons/solar/map-point-search-bold-duotone';
+	import documentIcon from '@iconify-icons/solar/document-bold-duotone';
+	import terminalIcon from '@iconify-icons/solar/code-square-bold-duotone';
 
 	type IconKey =
 		| 'contracts'
@@ -82,33 +83,33 @@
 							class="inset-shadow grid size-9 shrink-0 place-items-center rounded-sm bg-background-inset text-accent"
 						>
 							{#if card.icon === 'contracts'}
-								<Idea size={20} />
+								<SolarIcon icon={ideaIcon} width={20} />
 							{:else if card.icon === 'scheduling'}
-								<Time size={20} />
+								<SolarIcon icon={timeIcon} width={20} />
 							{:else if card.icon === 'processing'}
-								<Layers size={20} />
+								<SolarIcon icon={layersIcon} width={20} />
 							{:else if card.icon === 'security'}
-								<Security size={20} />
+								<SolarIcon icon={securityIcon} width={20} />
 							{:else if card.icon === 'cicd'}
-								<IbmCloudContinuousDelivery size={20} />
+								<SolarIcon icon={refreshIcon} width={20} />
 							{:else if card.icon === 'pipeline'}
-								<Flow size={20} />
+								<SolarIcon icon={flowIcon} width={20} />
 							{:else if card.icon === 'triage'}
-								<ChartEvaluation size={20} />
+								<SolarIcon icon={chartEvaluationIcon} width={20} />
 							{:else if card.icon === 'construction'}
-								<Construction size={20} />
+								<SolarIcon icon={constructionIcon} width={20} />
 							{:else if card.icon === 'radar'}
-								<Radar size={20} />
+								<SolarIcon icon={radarIcon} width={20} />
 							{:else if card.icon === 'chat'}
-								<Chat size={20} />
+								<SolarIcon icon={chatIcon} width={20} />
 							{:else if card.icon === 'search'}
-								<SearchLocate size={20} />
+								<SolarIcon icon={searchLocateIcon} width={20} />
 							{:else if card.icon === 'document'}
-								<Document size={20} />
+								<SolarIcon icon={documentIcon} width={20} />
 							{:else if card.icon === 'terminal'}
-								<Terminal size={20} />
+								<SolarIcon icon={terminalIcon} width={20} />
 							{:else}
-								<Information size={20} />
+								<SolarIcon icon={informationIcon} width={20} />
 							{/if}
 						</div>
 						<h3 class="text-xl font-medium tracking-tight text-foreground sm:text-2xl">{card.title}</h3>

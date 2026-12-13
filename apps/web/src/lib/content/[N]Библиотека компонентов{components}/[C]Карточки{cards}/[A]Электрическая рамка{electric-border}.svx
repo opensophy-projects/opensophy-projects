@@ -1,4 +1,5 @@
 ---
+icon: bolt-bold-duotone
 title: Электрическая рамка
 description: Анимированная электрическая рамка на WebGL с разрядами, свечением, интерактивностью и настройкой формы.
 keywords: 'Opensophy, ElectricBorder, WebGL, рамка, электричество, UI components'

@@ -4,8 +4,9 @@
 	import { siteConfig } from '$lib/config/site';
 	import { searchState } from '$lib/stores/search.svelte';
 	import SiteMenu from '$lib/components/ui-registry/SiteMenu.svelte';
-	import Search from 'carbon-icons-svelte/lib/Search.svelte';
-	import ArrowLeft from 'carbon-icons-svelte/lib/ArrowLeft.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
+	import arrowLeftIcon from '@iconify-icons/solar/arrow-left-bold-duotone';
 
 	const status = $derived(page.status);
 	const message = $derived(page.error?.message ?? 'Что-то пошло не так');
@@ -38,7 +39,7 @@
 
 		<div class="error-actions">
 			<a href={resolve('/')} class="home-btn">
-				<ArrowLeft size={18} />
+				<SolarIcon icon={arrowLeftIcon} width={18} />
 				<span>На главную</span>
 			</a>
 
@@ -49,7 +50,7 @@
 					searchState.open();
 				}}
 			>
-				<Search size={18} />
+				<SolarIcon icon={searchIcon} width={18} />
 				<span>Поиск</span>
 				<kbd class="search-kbd">⌘K</kbd>
 			</button>

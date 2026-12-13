@@ -42,7 +42,11 @@ function basePathFor(id: string): string {
 // В клиентский бандл попадают только лёгкие метаданные (frontmatter + заголовки,
 // см. vite-plugins/content-meta.ts), а сами страницы подгружаются по требованию.
 // Полные исходники доступны только на сервере: $lib/server/content-raw.ts.
-type ContentMeta = ContentFrontmatter & { headings: [number, string][] };
+type ContentMeta = ContentFrontmatter & {
+	headings: [number, string][];
+	iconData?: ContentItem['icon'];
+	categoryIconData?: ContentItem['icon'];
+};
 
 const allSvxMeta = import.meta.glob<ContentMeta>('/src/lib/content/**/*.svx', {
 	query: '?meta',
@@ -164,6 +168,7 @@ function generateNavigationFromSection(
 		// Получаем заголовок и приоритет из frontmatter, если есть
 		const metadata = allSvxMeta[path] as ContentMeta | undefined;
 		if (metadata) {
+			item.icon = metadata.iconData;
 			if (metadata.title) item.name = metadata.title;
 			else if (metadata.name) item.name = metadata.name;
 			if (metadata.priority !== undefined) {
@@ -175,13 +180,15 @@ function generateNavigationFromSection(
 			items.push(item);
 		} else {
 			buildCategoryHierarchy(items, categories, categoryHierarchy, item);
+			const group = categories.get(categoryHierarchy.map((part) => part.slug).join('/'))?.item;
+			if (group && metadata?.categoryIconData) group.icon = metadata.categoryIconData;
 		}
 	}
 
 	// Получаем название секции из имени [N]-директории
 	const sectionDirName = sectionDirPath.split('/').pop() ?? sectionId;
 	const sectionParsed = parseNamedContentPath(sectionDirName);
-	const sectionLabel = sectionId === 'components' ? 'Svelosophy' : (sectionParsed?.title ?? slugToDisplay(sectionId));
+	const sectionLabel = sectionId === 'components' ? 'Библиотека UI-компонентов' : (sectionParsed?.title ?? slugToDisplay(sectionId));
 
 	sortItemsByPriority(items);
 
@@ -223,9 +230,11 @@ function buildCategoryHierarchy(
 	const categoryPath = hierarchy.map(h => h.slug).join('/');
 
 	if (!categories.has(categoryPath)) {
+		const prefix = /^(\d+)\.\s+/.exec(currentLevel.title);
 		const categoryItem: ContentItem = {
 			slug: currentLevel.slug,
-			name: currentLevel.title,
+			name: currentLevel.title.slice(prefix?.[0].length ?? 0),
+			priority: prefix ? Number(prefix[1]) : undefined,
 			items: []
 		};
 		categories.set(categoryPath, { item: categoryItem, path: categoryPath });

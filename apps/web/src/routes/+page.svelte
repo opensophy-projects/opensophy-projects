@@ -425,7 +425,7 @@
       <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
         Контакты
       </button>
-      <a class="services-action cases-service-policy" href="/service-policy">Посмотреть политику услуг</a>
+      <a class="services-action cases-service-policy" href="/service-policy">Политика услуг</a>
       <a class="services-action cases-articles" href="/article">Посмотреть статьи</a>
       <a class="services-action cases-data-policy" href="/data-policy">Политика конфиденциальности</a>
     </div>
@@ -436,7 +436,7 @@
   {#if s.logo}
     <img src={s.logo} alt={s.name} class="sponsor-logo" loading="lazy" decoding="async" />
   {:else}
-    <span class="sponsor-text">{s.name}</span>
+    <span class="client-wordmark">{s.name}</span>
   {/if}
 {/snippet}
 
@@ -773,7 +773,7 @@
     filter: none;
   }
 
-  .sponsor-text {
+  .client-wordmark {
     font-size: 2.1rem;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -781,7 +781,7 @@
     color: #202024;
   }
 
-  :global(html.dark) .sponsor-text {
+  :global(html.dark) .client-wordmark {
     color: #f5f5f5;
   }
 
@@ -789,7 +789,7 @@
     .sponsor-logo {
       height: 6rem;
     }
-    .sponsor-text {
+    .client-wordmark {
       font-size: 1.9rem;
     }
   }

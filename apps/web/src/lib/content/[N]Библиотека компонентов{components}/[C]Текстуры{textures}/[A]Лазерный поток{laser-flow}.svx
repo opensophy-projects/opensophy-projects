@@ -1,4 +1,5 @@
 ---
+icon: lightbulb-bolt-bold-duotone
 title: Лазерный поток
 description: Интерактивный WebGL-фон с лазерным лучом, падающим на поверхность: свечение, туман, пыль и световые нити.
 keywords: 'Opensophy, LaserFlow, WebGL, shader, laser, UI components, библиотека компонентов'

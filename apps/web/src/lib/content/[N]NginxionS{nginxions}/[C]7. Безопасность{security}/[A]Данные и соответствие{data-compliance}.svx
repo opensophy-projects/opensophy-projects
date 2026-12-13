@@ -1,4 +1,6 @@
 ---
+icon: database-bold-duotone
+categoryIcon: shield-keyhole-bold-duotone
 title: Данные и соответствие
 description: Какие данные хранит NginxionS, где и сколько, как ограничить доступ, выгрузить и удалить данные, защитить копии и организовать соответствие требованиям.
 keywords: 'NginxionS, данные, персональные данные, хранение, retention, экспорт, удаление, соответствие, GDPR, аудит'

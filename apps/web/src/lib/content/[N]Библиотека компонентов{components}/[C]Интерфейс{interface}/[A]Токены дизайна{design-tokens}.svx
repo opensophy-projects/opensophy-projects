@@ -1,4 +1,5 @@
 ---
+icon: palette-bold-duotone
 title: Токены дизайна
 description: Система дизайн-токенов проекта: цвета, типографика, отступы, тени и скругления.
 keywords: 'Opensophy, Токены дизайна, UI, UI components, библиотека компонентов, open-source'

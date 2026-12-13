@@ -1,4 +1,5 @@
 ---
+icon: server-square-bold-duotone
 title: Сервер
 description: Изометрическая иллюстрация серверной стойки с настраиваемым количеством блоков и состоянием индикаторов.
 keywords: 'Opensophy, Server, ServerIllustration, SVG, illustration, UI components'

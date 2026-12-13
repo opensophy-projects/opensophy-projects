@@ -1,4 +1,5 @@
 ---
+icon: shield-warning-bold-duotone
 title: Страницы ответов
 description: Как изменить HTML страниц ошибок nginx, блокировок и капчи CrowdSec, отказа mTLS и страницы неизвестного домена.
 keywords: 'NginxionS, ошибки nginx, block page, 403, 502, CrowdSec, mTLS, HTML'

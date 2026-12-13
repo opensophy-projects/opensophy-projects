@@ -1,4 +1,5 @@
 ---
+icon: code-square-bold-duotone
 title: Терминал
 description: Изометрическая иллюстрация терминального окна с интерактивными строками и пружинной анимацией.
 keywords: 'Opensophy, Terminal, SVG, illustration, UI components'

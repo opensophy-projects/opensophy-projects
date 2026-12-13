@@ -1,4 +1,5 @@
 ---
+icon: shield-bold-duotone
 title: Щит бесконечности
 description: Анимированная изометрическая иллюстрация щита с символом бесконечности и эффектом пульсации.
 keywords: 'Opensophy, Shield Infinity, SVG, illustration, UI components'

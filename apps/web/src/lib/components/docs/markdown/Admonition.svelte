@@ -1,20 +1,21 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils/cn';
-	import Information from 'carbon-icons-svelte/lib/Information.svelte';
-	import Idea from 'carbon-icons-svelte/lib/Idea.svelte';
-	import WarningAlt from 'carbon-icons-svelte/lib/WarningAlt.svelte';
-	import Error from 'carbon-icons-svelte/lib/Error.svelte';
-	import CheckmarkFilled from 'carbon-icons-svelte/lib/CheckmarkFilled.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import informationIcon from '@iconify-icons/solar/info-circle-bold-duotone';
+	import ideaIcon from '@iconify-icons/solar/lightbulb-bold-duotone';
+	import warningAltIcon from '@iconify-icons/solar/danger-triangle-bold-duotone';
+	import errorIcon from '@iconify-icons/solar/danger-circle-bold-duotone';
+	import checkmarkFilledIcon from '@iconify-icons/solar/check-circle-bold-duotone';
 
 	type Variant = 'note' | 'tip' | 'important' | 'warning' | 'caution';
 	const config = {
-		note: { label: 'Примечание', icon: Information },
-		tip: { label: 'Совет', icon: Idea },
-		important: { label: 'Важно', icon: CheckmarkFilled },
-		warning: { label: 'Предупреждение', icon: WarningAlt },
-		caution: { label: 'Осторожно', icon: Error }
-	} satisfies Record<Variant, { label: string; icon: typeof Information }>;
+		note: { label: 'Примечание', icon: informationIcon },
+		tip: { label: 'Совет', icon: ideaIcon },
+		important: { label: 'Важно', icon: checkmarkFilledIcon },
+		warning: { label: 'Предупреждение', icon: warningAltIcon },
+		caution: { label: 'Осторожно', icon: errorIcon }
+	} satisfies Record<Variant, { label: string; icon: typeof informationIcon }>;
 	let {
 		children,
 		title,
@@ -29,7 +30,7 @@
 		<div class="flex items-center justify-center bg-accent text-background sm:min-h-full">
 			{#key item.icon}
 				{@const Icon = item.icon}
-				<Icon size={22} />
+				<SolarIcon icon={Icon} width={22} />
 			{/key}
 		</div>
 		<div class="px-5 py-4">

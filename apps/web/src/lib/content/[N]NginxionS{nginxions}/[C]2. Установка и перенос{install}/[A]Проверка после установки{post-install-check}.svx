@@ -1,4 +1,5 @@
 ---
+icon: checklist-bold-duotone
 title: Проверка после установки
 description: Чек-лист первого запуска NginxionS: контейнеры, порты, панель, сертификаты, WAF, CrowdSec, уведомления и резервное копирование.
 keywords: 'NginxionS, проверка, пост-установка, health, smoke, чек-лист, WAF, CrowdSec'

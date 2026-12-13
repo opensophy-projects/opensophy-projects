@@ -1,4 +1,6 @@
 ---
+icon: lock-keyhole-bold-duotone
+categoryIcon: user-circle-bold-duotone
 title: Безопасность аккаунта
 description: Профиль, смена пароля, двухфакторная аутентификация, резервные коды, сессии, OIDC и защита учётной записи администратора.
 keywords: 'NginxionS, аккаунт, пароль, 2FA, TOTP, резервные коды, OIDC, сессии, безопасность'

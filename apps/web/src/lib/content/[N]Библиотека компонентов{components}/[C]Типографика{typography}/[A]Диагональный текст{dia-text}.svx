@@ -1,4 +1,5 @@
 ---
+icon: text-field-focus-bold-duotone
 title: Диагональный текст
 description: Анимированный текст с проходящей градиентной полосой и поддержкой циклической смены строк.
 keywords: 'Opensophy, Диагональный текст, DiaText, UI, UI components, библиотека компонентов, open-source'

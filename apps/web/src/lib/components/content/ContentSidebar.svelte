@@ -10,8 +10,9 @@
 	import ThemeToggle from '$lib/components/ui-registry/ThemeToggle.svelte';
 	import SearchTrigger from '$lib/components/content/search/SearchTrigger.svelte';
 	import Logo from '$lib/components/ui-registry/Logo.svelte';
-	import ChevronRight from 'carbon-icons-svelte/lib/ChevronRight.svelte';
-	import LogoGithub from 'carbon-icons-svelte/lib/LogoGithub.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-bold-duotone';
+	import repositoryIcon from '@iconify-icons/solar/code-circle-bold-duotone';
 	import { getHref } from '$lib/content/manifest';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 	import { resolve } from '$app/paths';
@@ -460,7 +461,7 @@
 				rel="external"
 				aria-label={`${repositoryAriaLabel} (opens in a new tab)`}
 			>
-				<LogoGithub class="size-4 flex-none" />
+				<SolarIcon icon={repositoryIcon} class="size-4 flex-none" />
 			</a>
 		{/if}
 	</div>
@@ -480,9 +481,10 @@
 				)}
 			>
 				<span class="flex items-center gap-2">
+					{#if item.icon}<SolarIcon icon={item.icon} width={18} class="shrink-0" />{/if}
 					{item.name}
 				</span>
-				<ChevronRight
+				<SolarIcon icon={chevronRightIcon}
 					class={cn('size-4 transition-transform duration-150', groupIsActive && 'rotate-90')}
 				/>
 			</button>
@@ -518,6 +520,7 @@
 					: 'text-foreground-muted hover:text-foreground'
 			)}
 		>
+			{#if item.icon}<SolarIcon icon={item.icon} width={16} class="shrink-0" />{/if}
 			{item.name}
 		</a>
 	{/if}

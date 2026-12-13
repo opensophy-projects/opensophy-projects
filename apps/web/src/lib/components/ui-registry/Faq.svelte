@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import { slide } from 'svelte/transition';
-	import Add from 'carbon-icons-svelte/lib/Add.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import addIcon from '@iconify-icons/solar/add-circle-bold-duotone';
 
 	type FaqItem = {
 		question: string;
@@ -84,7 +85,7 @@
 								class:rotate-45={isOpen(item.question)}
 								class="transition-transform duration-150"
 							>
-								<Add size={24} />
+								<SolarIcon icon={addIcon} width={24} />
 							</div>
 						</span>
 					</button>

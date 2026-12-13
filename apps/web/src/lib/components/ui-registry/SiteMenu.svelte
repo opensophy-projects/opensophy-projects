@@ -6,17 +6,18 @@
   import ShellThemeToggle from "$lib/components/content/ShellThemeToggle.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
   import { searchState } from "$lib/stores/search.svelte";
-  import ChevronRight from "carbon-icons-svelte/lib/ChevronRight.svelte";
-  import Close from "carbon-icons-svelte/lib/Close.svelte";
-  import DocumentMultiple_01 from "carbon-icons-svelte/lib/DocumentMultiple_01.svelte";
-  import Email from "carbon-icons-svelte/lib/Email.svelte";
-  import Network_3 from "carbon-icons-svelte/lib/Network_3.svelte";
-  import Policy from "carbon-icons-svelte/lib/Policy.svelte";
-  import Search from "carbon-icons-svelte/lib/Search.svelte";
-  import QHintonPlot from "carbon-icons-svelte/lib/QHintonPlot.svelte";
-  import IbmCloudGateKeeper from "carbon-icons-svelte/lib/IbmCloudGateKeeper.svelte";
-  import Book from "carbon-icons-svelte/lib/Book.svelte";
-  import LocationCurrent from "carbon-icons-svelte/lib/LocationCurrent.svelte";
+  import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+  import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-bold-duotone';
+  import closeIcon from '@iconify-icons/solar/close-circle-bold-duotone';
+  import filesIcon from '@iconify-icons/solar/file-text-bold-duotone';
+  import emailIcon from '@iconify-icons/solar/letter-bold-duotone';
+  import networkIcon from '@iconify-icons/solar/shield-network-bold-duotone';
+  import policyIcon from '@iconify-icons/solar/document-text-bold-duotone';
+  import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
+  import widgetsIcon from '@iconify-icons/solar/widget-4-bold-duotone';
+  import shieldIcon from '@iconify-icons/solar/shield-check-bold-duotone';
+  import bookIcon from '@iconify-icons/solar/book-bold-duotone';
+  import telegramIcon from '@iconify-icons/solar/plane-2-bold-duotone';
 
   // ---- Продукты ----
   // flame: у флагманских продуктов вокруг иконки горит огонь
@@ -24,7 +25,7 @@
     label: string;
     description: string;
     href: string;
-    icon: typeof DocumentMultiple_01;
+    icon: typeof filesIcon;
     flame?: boolean;
   };
 
@@ -36,7 +37,7 @@
           label: "NginxionS",
           description: "Обратный прокси с ML-WAF, CrowdSec, своим PKI и mTLS.",
           href: "/nginxions",
-          icon: IbmCloudGateKeeper,
+          icon: shieldIcon,
           flame: true,
         },
       ],
@@ -45,11 +46,11 @@
       title: "Библиотеки",
       links: [
         {
-          label: "Svelosophy",
+          label: "Библиотека UI-компонентов",
           description:
             "Библиотека готовых UI-компонентов с живым превью и гибкими настройками.",
           href: "/components/overview",
-          icon: QHintonPlot,
+          icon: widgetsIcon,
           flame: true,
         },
       ],
@@ -61,14 +62,14 @@
           label: "os.docs",
           description: "Платформа для документации и публикации контента.",
           href: "/docs/opensophy-docs",
-          icon: DocumentMultiple_01,
+          icon: filesIcon,
         },
         {
           label: "os.mtls",
           description:
             "Инструмент для быстрого создания и управления mTLS-сертификатами для Traefik.",
           href: "/mtls",
-          icon: Network_3,
+          icon: networkIcon,
         },
       ],
     },
@@ -83,17 +84,17 @@
       label: "Услуги",
       description: "Аудит безопасности, DevSecOps, консультации и помощь с инфраструктурой.",
       href: "/solutions",
-      icon: IbmCloudGateKeeper,
+      icon: shieldIcon,
     },
     {
       label: "Политика оказания услуг",
       href: "/service-policy",
-      icon: Policy,
+      icon: policyIcon,
     },
     {
       label: "Политика обработки данных",
       href: "/data-policy",
-      icon: Policy,
+      icon: policyIcon,
     },
   ];
 
@@ -103,13 +104,13 @@
       label: "Новости",
       description: "Последние новости и изменения в проекте.",
       href: "/news",
-      icon: Email,
+      icon: emailIcon,
     },
     {
       label: "База знаний",
       description: "Понятные статьи и гайды по DevSecOps и не только.",
       href: "/article/general",
-      icon: Book,
+      icon: bookIcon,
     },
   ];
 
@@ -175,9 +176,9 @@
                   {link.description}
                 </span>
               </span>
-              <ChevronRight
+              <SolarIcon icon={chevronRightIcon}
                 class="shrink-0 text-foreground-muted/60 transition-colors duration-200 group-hover/link:text-accent"
-                size={16}
+                width={16}
               />
             </a>
           {/each}
@@ -192,18 +193,18 @@
         class="status-link inline-flex items-center gap-1 text-sm font-medium transition-colors duration-150"
       >
         Статус
-        <ChevronRight size={14} />
+        <SolarIcon icon={chevronRightIcon} width={14} />
       </a>
     </div>
   {/if}
 {/snippet}
 
-{#snippet productIcon(Icon: typeof DocumentMultiple_01)}
+{#snippet productIcon(Icon: typeof filesIcon)}
   <span class="inset-shadow inline-flex shrink-0 rounded-xl bg-background-inset p-1.5">
     <span
       class="card relative inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors duration-150 group-hover/link:border-accent/60 group-hover/link:text-accent group-active/link:scale-[0.95]"
     >
-      <Icon size={20} />
+      <SolarIcon icon={Icon} width={20} />
     </span>
   </span>
 {/snippet}
@@ -222,7 +223,7 @@
           <span
             class="card relative inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors duration-150 group-hover/link:border-accent/60 group-hover/link:text-accent group-active/link:scale-[0.95]"
           >
-            <Icon size={20} />
+            <SolarIcon icon={Icon} width={20} />
           </span>
         </span>
         <span class="min-w-0 flex-1 leading-tight">
@@ -257,7 +258,7 @@
           <span
             class="card relative inline-flex size-9 items-center justify-center rounded-lg border border-border bg-background text-foreground transition-colors duration-150 group-hover/link:border-accent/60 group-hover/link:text-accent group-active/link:scale-[0.95]"
           >
-            <Icon size={20} />
+            <SolarIcon icon={Icon} width={20} />
           </span>
         </span>
         <span class="min-w-0 flex-1 leading-tight">
@@ -281,7 +282,7 @@
         class="status-link inline-flex items-center gap-1 text-sm font-medium transition-colors duration-150"
       >
         Контакты
-        <ChevronRight size={14} />
+        <SolarIcon icon={chevronRightIcon} width={14} />
       </button>
     </div>
   {/if}
@@ -312,7 +313,7 @@
       }}
       aria-label="Открыть поиск"
     >
-      <Search size={16} />
+      <SolarIcon icon={searchIcon} width={16} />
     </button>
     <ShellThemeToggle class={headerButtonClass} />
   {/snippet}
@@ -366,7 +367,7 @@
         }}
         aria-label="Закрыть"
       >
-        <Close size={18} />
+        <SolarIcon icon={closeIcon} width={18} />
       </button>
       <h2 class="mb-1 text-lg font-medium tracking-tight text-foreground">
         Контакты
@@ -381,7 +382,7 @@
           rel="noreferrer"
           class="flex items-center gap-3 rounded-sm border border-border bg-background-inset px-4 py-3 text-sm font-medium text-foreground-muted transition-colors duration-150 ease-out hover:bg-background-muted hover:text-foreground"
         >
-          <LocationCurrent size={18} />
+          <SolarIcon icon={telegramIcon} width={18} />
           <span>Telegram: @opensophy</span>
         </a>
         <div class="rounded-sm border border-border bg-background-inset p-4">

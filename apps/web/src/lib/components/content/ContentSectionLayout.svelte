@@ -5,6 +5,7 @@
 	import { SvelteMap } from 'svelte/reactivity';
 	import ContentSidebar from '$lib/components/content/ContentSidebar.svelte';
 	import MobileSidebar from '$lib/components/content/MobileSidebar.svelte';
+	import { widths, type ContentWidth } from './content-width';
 	import ShellHeader from '$lib/components/content/ShellHeader.svelte';
 	import ScrollArea from '$lib/components/ui-registry/ScrollArea.svelte';
 	import { type SectionUiConfig } from '$lib/config/content-ui';
@@ -80,6 +81,18 @@
 		main: Snippet;
 		aside?: Snippet;
 	} = $props();
+
+	const WIDTH_KEY = 'content-width';
+	let width = $state<ContentWidth>('full');
+
+	function setWidth(next: ContentWidth) {
+		width = next;
+		try {
+			localStorage.setItem(WIDTH_KEY, next);
+		} catch {
+			// Keep the selection for this session when storage is disabled.
+		}
+	}
 
 	const ASIDE_HIDDEN_STORAGE_KEY = 'content-aside-hidden';
 	let asideHidden = $state(false);
@@ -202,6 +215,8 @@
 	onMount(() => {
 		try {
 			asideHidden = localStorage.getItem(ASIDE_HIDDEN_STORAGE_KEY) === '1';
+			const saved = localStorage.getItem(WIDTH_KEY);
+			if (saved === 'article' || saved === 'wide') width = saved;
 		} catch {
 			// Storage unavailable — keep the panel visible.
 		}
@@ -262,8 +277,10 @@
 		</div>
 
 		<div class={DEFAULT_CONTENT_SHELL_CLASS}>
-			<div class={resolvedContentWrapperClass}>
+			<div class={resolvedContentWrapperClass} style:--article-width={widths[width].limit}>
 				<ShellHeader
+					width={innerViewportStyle ? width : undefined}
+					onWidthChange={setWidth}
 					{showThemeToggle}
 					showAsideToggle={hasAside}
 					asideVisible={!asideHidden}

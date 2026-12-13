@@ -1,4 +1,5 @@
 ---
+icon: copyright-bold-duotone
 title: Смена брендинга
 description: Как заменить логотип, название, цвета и SEO-метаданные под свой проект.
 keywords: 'Opensophy, Смена брендинга, os.docs, документация, open-source'

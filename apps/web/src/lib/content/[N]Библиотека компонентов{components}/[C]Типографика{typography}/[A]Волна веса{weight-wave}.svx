@@ -1,4 +1,5 @@
 ---
+icon: soundwave-bold-duotone
 title: Волна веса
 description: Интерактивное изменение насыщенности шрифта при движении курсора.
 keywords: 'Opensophy, Волна веса, UI, UI components, библиотека компонентов, open-source'

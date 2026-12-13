@@ -1,4 +1,5 @@
 ---
+icon: shield-check-bold-duotone
 title: Безопасность по умолчанию
 description: Какие меры безопасности NginxionS включает сразу: секреты, сети, права контейнеров, панель на localhost, подпись образов и RBAC.
 keywords: 'NginxionS, безопасность, секреты, Docker, сети, seccomp, RBAC, подпись образов'

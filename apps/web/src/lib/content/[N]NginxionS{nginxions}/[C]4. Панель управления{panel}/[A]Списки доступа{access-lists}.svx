@@ -1,4 +1,5 @@
 ---
+icon: list-check-bold-duotone
 title: Списки доступа
 description: Создание списков доступа NginxionS: IP/CIDR и Basic auth, режимы satisfy any, pass auth, привязка к хостам и локациям.
 keywords: 'NginxionS, списки доступа, ACL, Basic auth, IP, CIDR, allow, deny, satisfy any'

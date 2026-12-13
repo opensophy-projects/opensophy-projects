@@ -1,4 +1,5 @@
 ---
+icon: cursor-bold-duotone
 title: Призрачный курсор
 description: Декоративный светящийся след, который следует за курсором и постепенно затухает.
 keywords: 'Opensophy, GhostCursor, cursor trail, UI components, animation, canvas'

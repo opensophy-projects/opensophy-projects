@@ -1,4 +1,5 @@
 ---
+icon: check-circle-bold-duotone
 title: Бейдж статуса
 description: Анимированный бейдж статуса с пульсирующей точкой и настраиваемым цветом.
 keywords: 'Opensophy, Бейдж статуса, UI, UI components, библиотека компонентов, open-source'

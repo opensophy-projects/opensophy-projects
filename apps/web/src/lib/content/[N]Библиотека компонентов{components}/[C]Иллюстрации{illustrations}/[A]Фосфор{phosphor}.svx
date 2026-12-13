@@ -1,4 +1,5 @@
 ---
+icon: grid-3x3-bold-duotone
 title: Фосфор
 description: Изометрическая матрица из светящихся точек с автоматической рябью и реакцией на указатель.
 keywords: 'Opensophy, Phosphor, SVG, illustration, UI components'

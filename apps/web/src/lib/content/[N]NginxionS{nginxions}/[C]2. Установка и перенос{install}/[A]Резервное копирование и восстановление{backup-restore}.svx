@@ -1,4 +1,5 @@
 ---
+icon: archive-up-bold-duotone
 title: Резервное копирование и восстановление
 description: Какие тома и данные NginxionS копировать, как сделать согласованный бэкап PostgreSQL, проверить архив и восстановить стек.
 keywords: 'NginxionS, резервная копия, backup, restore, postgres-data, secrets, тома, восстановление'

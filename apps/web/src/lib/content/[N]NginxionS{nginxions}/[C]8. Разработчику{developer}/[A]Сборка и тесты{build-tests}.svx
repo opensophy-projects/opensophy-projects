@@ -1,4 +1,5 @@
 ---
+icon: wrench-bold-duotone
 title: Сборка и тесты
 description: Как собрать NginxionS и прогнать проверки: быстрый check.sh, backend, frontend, Go, shell, compose, полный стек, airgap, cluster, контракт и модель.
 keywords: 'NginxionS, сборка, тесты, check.sh, backend, frontend, vitest, go test, airgap, smoke, cluster'

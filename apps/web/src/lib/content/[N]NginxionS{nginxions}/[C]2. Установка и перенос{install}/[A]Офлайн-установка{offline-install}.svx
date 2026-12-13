@@ -1,4 +1,5 @@
 ---
+icon: archive-bold-duotone
 title: Офлайн-установка
 description: Сборка офлайн-бандла, проверка контрольных сумм, загрузка образов и запуск NginxionS в закрытом контуре без интернета.
 keywords: 'NginxionS, офлайн, air-gap, offline-bundle, SHA256SUMS, docker image load, закрытый контур'

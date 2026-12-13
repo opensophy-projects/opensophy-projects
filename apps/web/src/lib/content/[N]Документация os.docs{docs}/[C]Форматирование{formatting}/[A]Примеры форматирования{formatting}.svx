@@ -1,4 +1,5 @@
 ---
+icon: text-field-bold-duotone
 title: Примеры форматирования Markdown
 keywords: 'Opensophy, Примеры форматирования Markdown, os.docs, документация, open-source'
 ---

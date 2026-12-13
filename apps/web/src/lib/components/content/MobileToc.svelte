@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { afterNavigate } from '$app/navigation';
 	import { onDestroy, onMount } from 'svelte';
-	import Close from 'carbon-icons-svelte/lib/Close.svelte';
-	import TableOfContentsIcon from 'carbon-icons-svelte/lib/TableOfContents.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import closeIcon from '@iconify-icons/solar/close-circle-bold-duotone';
+	import tableOfContentsIcon from '@iconify-icons/solar/list-bold-duotone';
 	import TableOfContents from '$lib/components/docs/TableOfContents.svelte';
 	import type { ContentTocHeading } from '$lib/content/sections';
 	import { cn } from '$lib/utils/cn';
@@ -156,12 +157,12 @@
 		<div class="flex items-center justify-between p-4">
 			<div class="flex items-center gap-2 text-foreground">
 				<span class="inline-flex shrink-0 items-center text-accent" aria-hidden="true">
-					<TableOfContentsIcon size={18} />
+					<SolarIcon icon={tableOfContentsIcon} width={18} />
 				</span>
 				<span class="text-sm font-medium tracking-tight">{title}</span>
 			</div>
 			<button bind:this={closeButton} type="button" onclick={() => close()} aria-label="Закрыть оглавление">
-				<Close class="size-6" />
+				<SolarIcon icon={closeIcon} class="size-6" />
 			</button>
 		</div>
 

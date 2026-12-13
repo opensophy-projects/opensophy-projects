@@ -2,8 +2,9 @@
 	import { cn } from '$lib/utils/cn';
 	import { portal } from '$lib/utils/use-portal';
 	import { siteConfig } from '$lib/config/site';
-	import Email from 'carbon-icons-svelte/lib/Email.svelte';
-	import LogoGithub from 'carbon-icons-svelte/lib/LogoGithub.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import emailIcon from '@iconify-icons/solar/letter-bold-duotone';
+	import repositoryIcon from '@iconify-icons/solar/code-circle-bold-duotone';
 
 	type Props = {
 		class?: string;
@@ -22,13 +23,13 @@
 			label: 'GitHub',
 			value: siteConfig.links.github,
 			href: siteConfig.links.github,
-			icon: LogoGithub
+			icon: repositoryIcon
 		},
 		{
 			label: siteConfig.links.email,
 			value: `mailto:${siteConfig.links.email}`,
 			href: `mailto:${siteConfig.links.email}`,
-			icon: Email
+			icon: emailIcon
 		}
 	];
 
@@ -96,7 +97,7 @@
 	aria-expanded={isOpen}
 	aria-label="Контакты"
 >
-	<Email size={16} />
+	<SolarIcon icon={emailIcon} width={16} />
 </button>
 
 {#if isOpen}
@@ -116,7 +117,7 @@
 				onclick={close}
 				class="flex items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium tracking-normal whitespace-nowrap text-foreground-muted transition-colors duration-150 ease-out hover:bg-background-muted hover:text-foreground"
 			>
-				<contact.icon size={16} />
+				<SolarIcon icon={contact.icon} width={16} />
 				<span class="truncate">{contact.label}</span>
 			</a>
 		{/each}

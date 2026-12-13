@@ -1,4 +1,5 @@
 ---
+icon: settings-bold-duotone
 title: Настройки
 description: Настройки NginxionS: сайт по умолчанию, часовой пояс, сеть, nginx, TLS, ACME, журналы, GeoIP, перенос и перезапуск.
 keywords: 'NginxionS, настройки, TZ, HTTP/3, PROXY protocol, TLS, ACME, журналы, GeoIP, перезапуск'

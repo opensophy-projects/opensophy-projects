@@ -3,6 +3,9 @@
 </script>
 
 <script lang="ts">
+  import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
+  import leftIcon from "@iconify-icons/solar/alt-arrow-left-bold-duotone";
+  import rightIcon from "@iconify-icons/solar/alt-arrow-right-bold-duotone";
   import { onMount, onDestroy, createEventDispatcher } from 'svelte';
   import gsap from 'gsap';
 
@@ -383,16 +386,7 @@
       aria-label="Previous slide"
       on:click={() => { navigateBy(-1); }}
     >
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path
-          d="M15 5l-7 7 7 7"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <SolarIcon icon={leftIcon} width={20} />
     </button>
     <button
       type="button"
@@ -400,16 +394,7 @@
       aria-label="Next slide"
       on:click={() => { navigateBy(1); }}
     >
-      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-        <path
-          d="M9 5l7 7-7 7"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <SolarIcon icon={rightIcon} width={20} />
     </button>
   {/if}
 

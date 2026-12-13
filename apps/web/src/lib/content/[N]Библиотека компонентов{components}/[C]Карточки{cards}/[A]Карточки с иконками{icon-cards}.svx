@@ -1,4 +1,5 @@
 ---
+icon: widget-3-bold-duotone
 title: Карточки с иконками
 description: Сетка карточек с иконкой, заголовком и описанием для демонстрации возможностей продукта или раздела.
 keywords: 'Opensophy, Карточки с иконками, UI, UI components, библиотека компонентов, open-source'

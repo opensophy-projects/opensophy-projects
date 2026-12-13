@@ -1,4 +1,5 @@
 ---
+icon: bell-bing-bold-duotone
 title: Правила уведомлений
 description: Полный справочник каналов и правил уведомлений NginxionS: поля SMTP, webhook и Telegram, типы правил, параметры, пороги, повторы, решение и журнал доставки.
 keywords: 'NginxionS, уведомления, правила, каналы, SMTP, webhook, Telegram, HMAC, пороги, повтор, resolved'

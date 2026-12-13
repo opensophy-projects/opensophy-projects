@@ -1,4 +1,5 @@
 ---
+icon: chart-square-bold-duotone
 title: Комбинированный график
 description: ComposedChart — столбцы и линии на одной оси: варианты заливки столбцов, стили линий, точки, свечение и подсветка колонки.
 keywords: 'Opensophy, ComposedChart, комбинированный график, графики, Svelte, UI components, библиотека компонентов, open-source'

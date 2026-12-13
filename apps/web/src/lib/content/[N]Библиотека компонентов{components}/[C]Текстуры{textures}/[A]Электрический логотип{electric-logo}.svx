@@ -1,4 +1,5 @@
 ---
+icon: bolt-circle-bold-duotone
 title: Электрический логотип
 description: Логотип Opensophy с электрическими дугами, свечением и интерактивной реакцией на указатель.
 keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI components'

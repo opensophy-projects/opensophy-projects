@@ -1,5 +1,6 @@
 <script lang="ts">
-	import ArrowRight from 'carbon-icons-svelte/lib/ArrowRight.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import arrowRightIcon from '@iconify-icons/solar/arrow-right-bold-duotone';
 	import Badge from '$lib/components/ui-registry/Badge.svelte';
 	import FirewallIllustration from './FirewallIllustration.svelte';
 	import { flagshipProducts, nginxionsLinks } from '$lib/config/products';
@@ -24,7 +25,7 @@
 				<span class="ngx-desc-strong">Всё настраивается в одном интерфейсе и работает без облака.</span>
 			</p>
 			<a class="ngx-more" href={nginxionsLinks.github} target="_blank" rel="noopener noreferrer">
-				Подробнее <ArrowRight size={16} />
+				Подробнее <SolarIcon icon={arrowRightIcon} width={16} />
 			</a>
 		</div>
 	</header>

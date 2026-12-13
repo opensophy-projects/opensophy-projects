@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
-	import ChevronSort from 'carbon-icons-svelte/lib/ChevronSort.svelte';
+	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
+	import chevronSortIcon from '@iconify-icons/solar/sort-vertical-bold-duotone';
 	import { resolve } from '$app/paths';
 	import { type Component } from 'svelte';
 
@@ -179,7 +180,7 @@
 			{/if}
 			{activeSection?.label}
 		</span>
-		<ChevronSort class="my-1 size-4" />
+		<SolarIcon icon={chevronSortIcon} class="my-1 size-4" />
 	</div>
 
 	{#if isOpen}

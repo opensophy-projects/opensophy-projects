@@ -1,4 +1,5 @@
 ---
+icon: lock-keyhole-bold-duotone
 title: Усиление безопасности
 description: Практическое усиление NginxionS: доступ к панели, TLS, RBAC, 2FA, WAF, CrowdSec, PKI, сеть, Docker, хранение, обновления и проверка.
 keywords: 'NginxionS, hardening, безопасность, усиление, панель, TLS, RBAC, 2FA, WAF, firewall, Docker'

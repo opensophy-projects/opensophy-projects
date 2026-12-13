@@ -1,4 +1,6 @@
 ---
+icon: text-bold-duotone
+categoryIcon: text-bold-duotone
 title: ASCII-текст
 description: Блочная ASCII-типографика с волной, сканированием, глитчем, печатью, пульсацией и статичным рендером.
 keywords: 'Opensophy, типографика, ASCII, AsciiText, Svelte, текстовые эффекты'

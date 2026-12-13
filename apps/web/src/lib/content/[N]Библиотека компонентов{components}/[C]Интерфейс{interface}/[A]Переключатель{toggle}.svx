@@ -1,4 +1,5 @@
 ---
+icon: toggle-right-bold-duotone
 title: Переключатель
 description: Кнопка-переключатель с двумя состояниями для управления логическими настройками.
 keywords: 'Opensophy, Переключатель, UI, UI components, библиотека компонентов, open-source'

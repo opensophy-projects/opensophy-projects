@@ -1,4 +1,5 @@
 ---
+icon: text-italic-bold-duotone
 title: Рандомизированный текст
 description: Плавное появление текста по словам или символам с детерминированной задержкой.
 keywords: 'Opensophy, типографика, randomized text, Svelte'

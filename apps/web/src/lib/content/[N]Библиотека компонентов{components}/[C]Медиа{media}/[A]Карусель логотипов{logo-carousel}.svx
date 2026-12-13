@@ -1,4 +1,5 @@
 ---
+icon: gallery-round-bold-duotone
 title: Карусель логотипов
 description: Групповая карусель с плавной сменой логотипов и настраиваемым количеством элементов.
 keywords: 'Opensophy, медиа, logo carousel, Svelte'

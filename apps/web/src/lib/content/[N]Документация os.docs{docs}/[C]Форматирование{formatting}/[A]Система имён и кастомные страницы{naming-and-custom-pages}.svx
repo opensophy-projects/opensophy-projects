@@ -1,4 +1,5 @@
 ---
+icon: folder-bold-duotone
 title: Система имён и кастомные страницы
 keywords: 'Opensophy, Система имён и кастомные страницы, os.docs, документация, open-source'
 ---

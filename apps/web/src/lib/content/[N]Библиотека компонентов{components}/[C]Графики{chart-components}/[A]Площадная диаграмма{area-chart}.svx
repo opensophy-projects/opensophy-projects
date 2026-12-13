@@ -1,4 +1,5 @@
 ---
+icon: graph-bold-duotone
 title: Площадная диаграмма
 description: AreaChart — площадные графики с градиентными, точечными и штрихованными заливками, стеками, точками, легендой, тултипом и брашем.
 keywords: 'Opensophy, AreaChart, площадная диаграмма, графики, Svelte, UI components, библиотека компонентов, open-source'

@@ -1,4 +1,5 @@
 ---
+icon: git-branch-bold-duotone
 title: Ветвление
 description: Интерактивная изометрическая SVG-иллюстрация веток разработки с анимированными узлами коммитов.
 keywords: 'Opensophy, BranchesIllustration, Git branches, SVG, illustration, UI components'

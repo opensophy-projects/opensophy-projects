@@ -1,4 +1,5 @@
 ---
+icon: crown-bold-duotone
 title: Логотип с эффектом проявления
 description: WebGL-компонент, который проявляет логотип по маске прогресса с бегущей световой волной.
 keywords: 'Opensophy, LogoReveal, logo reveal, WebGL, интро, заставка, UI components, библиотека компонентов, open-source'

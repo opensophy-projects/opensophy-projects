@@ -18,12 +18,12 @@
 	} = $props();
 </script>
 
-<div class={cn('inset-shadow bg-background-inset p-1.5', square ? 'rounded-none' : 'rounded-xl', className)}>
+<div class={cn('inset-shadow min-w-0 bg-background-inset p-1.5', square ? 'rounded-none' : 'rounded-xl', className)}>
 	<svelte:element
 		this={href ? 'a' : 'div'}
 		{href}
 		class={cn(
-			cn('group block border border-border bg-background p-5 card transition-colors duration-150 hover:border-accent/60', square ? 'rounded-none' : 'rounded-lg')
+			cn('group block h-full [overflow-wrap:anywhere] border border-border bg-background p-5 card transition-colors duration-150 hover:border-accent/60', square ? 'rounded-none' : 'rounded-lg')
 		)}
 	>
 		{#if eyebrow}<div class="mb-3 text-xs font-semibold tracking-widest text-accent uppercase">

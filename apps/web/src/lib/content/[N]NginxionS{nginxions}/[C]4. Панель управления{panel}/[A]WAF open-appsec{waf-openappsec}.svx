@@ -1,4 +1,5 @@
 ---
+icon: shield-check-bold-duotone
 title: WAF open-appsec
 description: Управление WAF NginxionS: политики хостов, режимы Detect и Prevent, шаблоны, обучение, разметка, снимки, профили, пробный режим и модель.
 keywords: 'NginxionS, WAF, open-appsec, политика, Detect, Prevent, обучение, разметка, снимки, модель'
