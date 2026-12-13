@@ -1,5 +1,5 @@
 ---
-icon: radar-linear
+icon: radar-bold-duotone
 title: Радар
 description: Изометрическая иллюстрация параболической антенны, которая следует за курсором и управляется с клавиатуры.
 keywords: 'Opensophy, Radar, SVG, illustration, UI components'

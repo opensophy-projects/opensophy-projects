@@ -8,8 +8,8 @@
 	} from '$lib/config/content-ui';
 	import { copyToClipboard } from '$lib/utils/copy';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
-	import launchIcon from '@iconify-icons/solar/square-top-down-linear';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-bold-duotone';
+	import launchIcon from '@iconify-icons/solar/square-top-down-bold-duotone';
 
 	type Props = {
 		rawPath?: string | null;

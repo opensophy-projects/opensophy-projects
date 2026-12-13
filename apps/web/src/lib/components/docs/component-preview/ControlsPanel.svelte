@@ -6,7 +6,7 @@
 	} from './types';
 	import ControlField from './ControlField.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import resetIcon from '@iconify-icons/solar/restart-linear';
+	import resetIcon from '@iconify-icons/solar/restart-bold-duotone';
 
 	type Props = {
 		controls: ComponentPreviewControl[];

@@ -1,5 +1,5 @@
 ---
-icon: card-linear
+icon: card-bold-duotone
 title: Карточка
 description: Универсальная карточка контента с заголовком, eyebrow и поддержкой ссылок.
 keywords: 'Opensophy, Карточка, UI, UI components, библиотека компонентов, open-source'

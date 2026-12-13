@@ -1,5 +1,5 @@
 ---
-icon: share-linear
+icon: share-bold-duotone
 title: Релизы и CI
 description: Как выходят версии NginxionS: ветки и теги, глубины CI, сборка и подпись образов, security gate, офлайн-бандл, автообновление и откат.
 keywords: 'NginxionS, релизы, CI, GitHub Actions, теги, образы, cosign, SBOM, автообновление, офлайн-бандл'

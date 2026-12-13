@@ -7,17 +7,17 @@
   import { contactsState } from "$lib/stores/contacts.svelte";
   import { searchState } from "$lib/stores/search.svelte";
   import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-  import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-linear';
-  import closeIcon from '@iconify-icons/solar/close-circle-linear';
-  import filesIcon from '@iconify-icons/solar/file-text-linear';
-  import emailIcon from '@iconify-icons/solar/letter-linear';
-  import networkIcon from '@iconify-icons/solar/shield-network-linear';
-  import policyIcon from '@iconify-icons/solar/document-text-linear';
-  import searchIcon from '@iconify-icons/solar/magnifer-linear';
-  import widgetsIcon from '@iconify-icons/solar/widget-4-linear';
-  import shieldIcon from '@iconify-icons/solar/shield-check-linear';
-  import bookIcon from '@iconify-icons/solar/book-linear';
-  import locationCurrentIcon from '@iconify-icons/solar/target-linear';
+  import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-bold-duotone';
+  import closeIcon from '@iconify-icons/solar/close-circle-bold-duotone';
+  import filesIcon from '@iconify-icons/solar/file-text-bold-duotone';
+  import emailIcon from '@iconify-icons/solar/letter-bold-duotone';
+  import networkIcon from '@iconify-icons/solar/shield-network-bold-duotone';
+  import policyIcon from '@iconify-icons/solar/document-text-bold-duotone';
+  import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
+  import widgetsIcon from '@iconify-icons/solar/widget-4-bold-duotone';
+  import shieldIcon from '@iconify-icons/solar/shield-check-bold-duotone';
+  import bookIcon from '@iconify-icons/solar/book-bold-duotone';
+  import locationCurrentIcon from '@iconify-icons/solar/target-bold-duotone';
 
   // ---- Продукты ----
   // flame: у флагманских продуктов вокруг иконки горит огонь

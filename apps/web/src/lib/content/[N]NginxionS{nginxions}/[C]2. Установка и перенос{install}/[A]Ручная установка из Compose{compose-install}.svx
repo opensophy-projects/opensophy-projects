@@ -1,5 +1,5 @@
 ---
-icon: document-add-linear
+icon: document-add-bold-duotone
 title: Ручная установка из Compose
 description: Клонирование репозитория, настройка deploy/.env, запуск docker compose, проверка подписи образов и отличия от установки скриптом.
 keywords: 'NginxionS, Docker Compose, ручная установка, deploy/.env, cosign, образы'

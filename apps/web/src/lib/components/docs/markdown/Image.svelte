@@ -2,7 +2,7 @@
 	import { cn } from '$lib/utils/cn';
 	import Overlay from '$lib/components/ui-registry/Overlay.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import closeIcon from '@iconify-icons/solar/close-circle-linear';
+	import closeIcon from '@iconify-icons/solar/close-circle-bold-duotone';
 
 	let {
 		class: className = '',

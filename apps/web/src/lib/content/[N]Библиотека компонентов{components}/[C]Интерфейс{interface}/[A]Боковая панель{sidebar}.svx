@@ -1,5 +1,5 @@
 ---
-icon: sidebar-minimalistic-linear
+icon: sidebar-minimalistic-bold-duotone
 title: Боковая панель
 description: Навигационная панель с древовидной структурой, hover-индикаторами и активной позицией.
 keywords: 'Opensophy, Боковая панель, UI, UI components, библиотека компонентов, open-source'
@@ -132,4 +132,4 @@ interface ContentItem {
 - `ContactsToggle` — кнопка контактов
 - `SearchTrigger` — триггер поиска
 - `Logo` — логотип бренда
-- `@iconify/svelte` — иконки (alt-arrow-right-linear, code-circle-linear)
+- `@iconify/svelte` — иконки (alt-arrow-right-bold-duotone, code-circle-bold-duotone)

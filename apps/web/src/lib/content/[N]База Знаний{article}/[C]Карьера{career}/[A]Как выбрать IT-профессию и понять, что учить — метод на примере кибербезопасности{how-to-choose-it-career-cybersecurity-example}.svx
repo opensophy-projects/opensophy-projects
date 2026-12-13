@@ -1,6 +1,6 @@
 ---
-icon: case-round-linear
-categoryIcon: case-round-linear
+icon: case-round-bold-duotone
+categoryIcon: case-round-bold-duotone
 title: Как выбрать IT-профессию и понять, что учить — метод на примере кибербезопасности
 description: Универсальный метод выбора IT-профессии и учебного плана на примере кибербезопасности.
 priority: 0

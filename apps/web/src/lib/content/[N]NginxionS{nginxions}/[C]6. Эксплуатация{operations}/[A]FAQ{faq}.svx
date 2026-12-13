@@ -1,6 +1,6 @@
 ---
-icon: question-circle-linear
-categoryIcon: settings-linear
+icon: question-circle-bold-duotone
+categoryIcon: settings-bold-duotone
 title: FAQ
 description: Частые вопросы о NginxionS: установка, доступ, WAF, сертификаты, PKI, CrowdSec, узлы, API, обновления, резервные копии и закрытый контур.
 keywords: 'NginxionS, FAQ, вопросы, установка, WAF, сертификаты, CrowdSec, узлы, API, обновления'

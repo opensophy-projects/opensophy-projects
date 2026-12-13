@@ -1,6 +1,6 @@
 ---
-icon: document-text-linear
-categoryIcon: code-square-linear
+icon: document-text-bold-duotone
+categoryIcon: code-square-bold-duotone
 title: ADR
 description: Архитектурные решения NginxionS: сеть, RBAC, политика WAF, PKI и mTLS, CrowdSec, обучение и узлы — контекст, решение и последствия.
 keywords: 'NginxionS, ADR, архитектура, сеть, RBAC, WAF, PKI, mTLS, CrowdSec, обучение, узлы'

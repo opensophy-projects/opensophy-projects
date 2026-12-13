@@ -1,6 +1,6 @@
 ---
-icon: structure-linear
-categoryIcon: book-linear
+icon: structure-bold-duotone
+categoryIcon: book-bold-duotone
 title: Архитектура и поток запроса
 description: Сервисы NginxionS, владение сетью и IPC, путь запроса через nginx, CrowdSec и open-appsec, хранение данных и независимость от обязательных SaaS-интеграций.
 keywords: 'NginxionS, архитектура, поток запроса, nginx, open-appsec, CrowdSec, control, postgres, тома'

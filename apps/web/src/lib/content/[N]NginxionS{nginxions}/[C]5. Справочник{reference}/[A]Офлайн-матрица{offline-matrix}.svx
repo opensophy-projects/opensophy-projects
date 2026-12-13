@@ -1,5 +1,5 @@
 ---
-icon: plug-linear
+icon: plug-bold-duotone
 title: Офлайн-матрица
 description: Сетевые требования функций NginxionS и подготовка изолированного контура: ACME, CrowdSec Hub, ClamAV, GeoIP, модель, уведомления и обновления.
 keywords: 'NginxionS, офлайн, air-gap, закрытый контур, матрица, ACME, CrowdSec Hub, ClamAV, GeoIP, local-first'

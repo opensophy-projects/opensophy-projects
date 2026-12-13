@@ -4,8 +4,8 @@
 
 <script lang="ts">
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
-  import leftIcon from "@iconify-icons/solar/alt-arrow-left-linear";
-  import rightIcon from "@iconify-icons/solar/alt-arrow-right-linear";
+  import leftIcon from "@iconify-icons/solar/alt-arrow-left-bold-duotone";
+  import rightIcon from "@iconify-icons/solar/alt-arrow-right-bold-duotone";
   import { onMount, onDestroy, createEventDispatcher } from 'svelte';
   import gsap from 'gsap';
 

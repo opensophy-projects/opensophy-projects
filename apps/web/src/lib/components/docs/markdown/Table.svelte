@@ -3,10 +3,10 @@
 	import { cn } from '$lib/utils/cn';
 	import { portal } from '$lib/utils/use-portal';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import overflowMenuVerticalIcon from '@iconify-icons/solar/menu-dots-linear';
-	import sortIcon from '@iconify-icons/solar/sort-vertical-linear';
-	import copyIcon from '@iconify-icons/solar/copy-linear';
-	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
+	import overflowMenuVerticalIcon from '@iconify-icons/solar/menu-dots-bold-duotone';
+	import sortIcon from '@iconify-icons/solar/sort-vertical-bold-duotone';
+	import copyIcon from '@iconify-icons/solar/copy-bold-duotone';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-bold-duotone';
 	import { onMount } from 'svelte';
 	import { copyToClipboard } from '$lib/utils/copy';
 

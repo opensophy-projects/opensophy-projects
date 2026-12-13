@@ -1,5 +1,5 @@
 ---
-icon: magnifer-linear
+icon: magnifer-bold-duotone
 title: Палитра поиска
 description: Модальное окно командной палитры с поиском по контенту и навигацией клавиатурой.
 keywords: 'Opensophy, Палитра поиска, UI, UI components, библиотека компонентов, open-source'
@@ -164,6 +164,6 @@ function highlight(text: string, search: string) {
 
 - `Overlay` — модальный фон
 - `ScrollArea` — скролл контейнер
-- `@iconify/svelte` — magnifer-linear, arrow-left-down-linear
+- `@iconify/svelte` — magnifer-bold-duotone, arrow-left-down-bold-duotone
 - `$lib/utils/search` — `searchContent()`
 - `$lib/stores/search.svelte` — `searchState`

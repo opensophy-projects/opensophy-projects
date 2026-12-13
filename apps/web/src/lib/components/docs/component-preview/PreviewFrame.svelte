@@ -6,9 +6,9 @@
 	import { cn } from '$lib/utils/cn';
 	import ScrollArea from '$lib/components/ui-registry/ScrollArea.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import maximizeIcon from '@iconify-icons/solar/full-screen-linear';
-	import minimizeIcon from '@iconify-icons/solar/quit-full-screen-linear';
-	import resetIcon from '@iconify-icons/solar/restart-linear';
+	import maximizeIcon from '@iconify-icons/solar/full-screen-bold-duotone';
+	import minimizeIcon from '@iconify-icons/solar/quit-full-screen-bold-duotone';
+	import resetIcon from '@iconify-icons/solar/restart-bold-duotone';
 
 	type Props = {
 		children?: ComponentPreviewChildren;

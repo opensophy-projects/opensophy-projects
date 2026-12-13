@@ -1,20 +1,20 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import timeIcon from '@iconify-icons/solar/clock-circle-linear';
-	import layersIcon from '@iconify-icons/solar/layers-linear';
-	import informationIcon from '@iconify-icons/solar/info-circle-linear';
-	import ideaIcon from '@iconify-icons/solar/lightbulb-linear';
-	import securityIcon from '@iconify-icons/solar/shield-linear';
-	import refreshIcon from '@iconify-icons/solar/refresh-circle-linear';
-	import flowIcon from '@iconify-icons/solar/git-branch-linear';
-	import chartEvaluationIcon from '@iconify-icons/solar/chart-2-linear';
-	import constructionIcon from '@iconify-icons/solar/sledgehammer-linear';
-	import radarIcon from '@iconify-icons/solar/radar-linear';
-	import chatIcon from '@iconify-icons/solar/chat-round-linear';
-	import searchLocateIcon from '@iconify-icons/solar/map-point-search-linear';
-	import documentIcon from '@iconify-icons/solar/document-linear';
-	import terminalIcon from '@iconify-icons/solar/code-square-linear';
+	import timeIcon from '@iconify-icons/solar/clock-circle-bold-duotone';
+	import layersIcon from '@iconify-icons/solar/layers-bold-duotone';
+	import informationIcon from '@iconify-icons/solar/info-circle-bold-duotone';
+	import ideaIcon from '@iconify-icons/solar/lightbulb-bold-duotone';
+	import securityIcon from '@iconify-icons/solar/shield-bold-duotone';
+	import refreshIcon from '@iconify-icons/solar/refresh-circle-bold-duotone';
+	import flowIcon from '@iconify-icons/solar/git-branch-bold-duotone';
+	import chartEvaluationIcon from '@iconify-icons/solar/chart-2-bold-duotone';
+	import constructionIcon from '@iconify-icons/solar/sledgehammer-bold-duotone';
+	import radarIcon from '@iconify-icons/solar/radar-bold-duotone';
+	import chatIcon from '@iconify-icons/solar/chat-round-bold-duotone';
+	import searchLocateIcon from '@iconify-icons/solar/map-point-search-bold-duotone';
+	import documentIcon from '@iconify-icons/solar/document-bold-duotone';
+	import terminalIcon from '@iconify-icons/solar/code-square-bold-duotone';
 
 	type IconKey =
 		| 'contracts'

@@ -1,5 +1,5 @@
 ---
-icon: tuning-2-linear
+icon: tuning-2-bold-duotone
 title: Переменные окружения
 description: Bootstrap-переменные deploy/.env и настройки NginxionS из GUI: приоритет, runtime.env, порты, лимиты, версии и перезапуск.
 keywords: 'NginxionS, переменные окружения, env, deploy/.env, runtime.env, GUI, порты, лимиты'

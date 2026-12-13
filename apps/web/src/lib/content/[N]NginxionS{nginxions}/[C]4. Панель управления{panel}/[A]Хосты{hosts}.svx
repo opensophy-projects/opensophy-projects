@@ -1,5 +1,5 @@
 ---
-icon: global-linear
+icon: global-bold-duotone
 title: Хосты
 description: Единая таблица прокси-хостов, редиректов, потоков и 404-хостов NginxionS: создание, поля, TLS, WAF, mTLS, доступ, импорт и экспорт.
 keywords: 'NginxionS, хосты, прокси-хост, редирект, поток, 404, upstream, TLS, WAF, mTLS'

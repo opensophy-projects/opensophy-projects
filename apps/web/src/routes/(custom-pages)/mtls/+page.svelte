@@ -6,10 +6,10 @@
   import MtlsRevocation from "$lib/components/ui-registry/MtlsRevocation.svelte";
   import Button from "$lib/components/ui-registry/Button.svelte";
   import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-  import arrowRightIcon from '@iconify-icons/solar/arrow-right-linear';
-  import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
-  import renewIcon from '@iconify-icons/solar/refresh-linear';
-  import terminalIcon from '@iconify-icons/solar/code-square-linear';
+  import arrowRightIcon from '@iconify-icons/solar/arrow-right-bold-duotone';
+  import checkmarkIcon from '@iconify-icons/solar/check-circle-bold-duotone';
+  import renewIcon from '@iconify-icons/solar/refresh-bold-duotone';
+  import terminalIcon from '@iconify-icons/solar/code-square-bold-duotone';
 
   const githubUrl = "https://github.com/opensophy-projects/mtls";
 

@@ -2,7 +2,7 @@
 	import { cn } from '$lib/utils/cn';
 	import { slide } from 'svelte/transition';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import addIcon from '@iconify-icons/solar/add-circle-linear';
+	import addIcon from '@iconify-icons/solar/add-circle-bold-duotone';
 
 	type FaqItem = {
 		question: string;

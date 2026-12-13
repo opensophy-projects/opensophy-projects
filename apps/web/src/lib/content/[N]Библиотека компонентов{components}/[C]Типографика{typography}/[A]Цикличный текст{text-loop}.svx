@@ -1,5 +1,5 @@
 ---
-icon: refresh-linear
+icon: refresh-bold-duotone
 title: Цикличный текст
 description: Анимированный компонент для цикличного переключения текста с использованием GSAP.
 keywords: 'Opensophy, Цикличный текст, UI, UI components, библиотека компонентов, open-source'

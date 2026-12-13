@@ -1,5 +1,5 @@
 ---
-icon: folder-linear
+icon: folder-bold-duotone
 title: Раздел Examples и кастомные .svelte страницы
 description: Как работает автодискавери контента и пример кастомной .svelte страницы.
 keywords: 'Opensophy, Раздел Examples и кастомные .svelte страницы, os.docs, документация, open-source'

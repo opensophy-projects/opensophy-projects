@@ -1,5 +1,5 @@
 ---
-icon: users-group-rounded-linear
+icon: users-group-rounded-bold-duotone
 title: Linux: Пользователи и группы
 description: "Вторая часть серии о Linux для DevOps и DevSecOps — разбираем, как устроены пользователи и группы, UID/GID, /etc/passwd и shadow, sudo, безопасность и реальные сценарии администрирования."
 priority: 2

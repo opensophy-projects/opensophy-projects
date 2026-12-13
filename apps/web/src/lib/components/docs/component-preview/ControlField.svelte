@@ -5,7 +5,7 @@
 	import { getDefaultControlValue } from './types';
 	import ColorPicker from './ColorPicker.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import chevronSortIcon from '@iconify-icons/solar/sort-vertical-linear';
+	import chevronSortIcon from '@iconify-icons/solar/sort-vertical-bold-duotone';
 
 	type Props = {
 		control: ComponentPreviewControl;

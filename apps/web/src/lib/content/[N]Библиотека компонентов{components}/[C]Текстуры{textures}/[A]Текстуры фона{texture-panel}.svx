@@ -1,5 +1,5 @@
 ---
-icon: layers-linear
+icon: layers-bold-duotone
 title: Текстуры фона
 description: Декоративные панели с CSS-текстурами — штриховка, сетка, точки и линии на основе токена border.
 keywords: 'Opensophy, Текстуры фона, UI, UI components, библиотека компонентов, open-source'

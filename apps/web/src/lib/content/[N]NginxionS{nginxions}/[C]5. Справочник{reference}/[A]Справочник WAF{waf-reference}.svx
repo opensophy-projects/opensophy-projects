@@ -1,5 +1,5 @@
 ---
-icon: shield-check-linear
+icon: shield-check-bold-duotone
 title: Справочник WAF
 description: Объекты политики open-appsec в NginxionS: практики, ограничения частоты, ответы, журналирование, исключения, шаблоны, режимы, YAML и API.
 keywords: 'NginxionS, WAF, open-appsec, политика, объекты, практики, rate limit, исключения, v1beta2, YAML'

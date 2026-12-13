@@ -11,8 +11,8 @@
 	import SearchTrigger from '$lib/components/content/search/SearchTrigger.svelte';
 	import Logo from '$lib/components/ui-registry/Logo.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-linear';
-	import repositoryIcon from '@iconify-icons/solar/code-circle-linear';
+	import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-bold-duotone';
+	import repositoryIcon from '@iconify-icons/solar/code-circle-bold-duotone';
 	import { getHref } from '$lib/content/manifest';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
 	import { resolve } from '$app/paths';

@@ -1,5 +1,5 @@
 ---
-icon: book-2-linear
+icon: book-2-bold-duotone
 title: Runbook
 description: Операционные процедуры NginxionS: перезапуск сервисов, доступ к панели, смена сертификата, откат WAF, разбан CrowdSec, переподключение узла, восстановление базы и обновление.
 keywords: 'NginxionS, runbook, процедуры, перезапуск, откат, WAF, CrowdSec, PKI, узлы, восстановление, обновление'

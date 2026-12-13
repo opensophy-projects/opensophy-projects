@@ -1,5 +1,5 @@
 ---
-icon: sun-fog-linear
+icon: sun-fog-bold-duotone
 title: Свечение
 description: Мягкое розовое свечение — радиальный градиент как в hero-секции главной страницы. Выбор стороны: сверху, снизу, слева, справа.
 keywords: 'Opensophy, Свечение, UI, UI components, библиотека компонентов, open-source'

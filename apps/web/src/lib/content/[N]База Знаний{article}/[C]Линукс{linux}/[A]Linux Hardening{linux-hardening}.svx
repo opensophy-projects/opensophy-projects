@@ -1,6 +1,6 @@
 ---
-icon: shield-keyhole-linear
-categoryIcon: command-linear
+icon: shield-keyhole-bold-duotone
+categoryIcon: command-bold-duotone
 title: 'Linux: Hardening — обзор инструментов для быстрой проверки на соответствие compliance-требованиям'
 description: 'Обзор инструментов для аудита безопасности Linux-систем и быстрой проверки соответствия compliance-требованиям.'
 keywords: 'Opensophy, Linux, Hardening, Compliance, CIS Benchmarks, Lynis, OpenSCAP, systemd-analyze, DevSecOps, аудит безопасности'

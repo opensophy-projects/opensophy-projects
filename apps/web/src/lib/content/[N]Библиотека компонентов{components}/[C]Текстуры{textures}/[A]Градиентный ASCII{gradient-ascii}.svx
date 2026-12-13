@@ -1,5 +1,5 @@
 ---
-icon: colour-tuning-linear
+icon: colour-tuning-bold-duotone
 title: Градиентный ASCII
 description: Анимированная ASCII-текстура на WebGL с четырьмя формами градиента, настраиваемой палитрой, интерактивностью курсора и эффектами свечения.
 keywords: 'Opensophy, GradientASCII, ASCII, WebGL, текстуры, градиент, UI components'

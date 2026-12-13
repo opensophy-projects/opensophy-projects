@@ -1,5 +1,5 @@
 ---
-icon: ruler-linear
+icon: ruler-bold-duotone
 title: Ограничения и лимиты
 description: Числовые пределы NginxionS: хранение событий и запросов, размеры загрузок, партии узлов, пакеты, снимки, журналы, PKI, rate limit API и таймауты.
 keywords: 'NginxionS, лимиты, ограничения, retention, размер загрузки, партии, узлы, снимки, PKI, rate limit'

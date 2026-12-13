@@ -1,5 +1,5 @@
 ---
-icon: graph-new-linear
+icon: graph-new-bold-duotone
 title: Линейный график
 description: LineChart — линейные графики со свечением, пунктиром, «буферным» последним отрезком, точками, легендой, тултипом и брашем.
 keywords: 'Opensophy, LineChart, линейный график, графики, Svelte, UI components, библиотека компонентов, open-source'

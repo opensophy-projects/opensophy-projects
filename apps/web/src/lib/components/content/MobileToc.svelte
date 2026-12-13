@@ -2,8 +2,8 @@
 	import { afterNavigate } from '$app/navigation';
 	import { onDestroy, onMount } from 'svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import closeIcon from '@iconify-icons/solar/close-circle-linear';
-	import tableOfContentsIcon from '@iconify-icons/solar/list-linear';
+	import closeIcon from '@iconify-icons/solar/close-circle-bold-duotone';
+	import tableOfContentsIcon from '@iconify-icons/solar/list-bold-duotone';
 	import TableOfContents from '$lib/components/docs/TableOfContents.svelte';
 	import type { ContentTocHeading } from '$lib/content/sections';
 	import { cn } from '$lib/utils/cn';

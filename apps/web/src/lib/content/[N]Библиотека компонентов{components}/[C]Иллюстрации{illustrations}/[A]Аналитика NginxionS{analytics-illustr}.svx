@@ -1,5 +1,5 @@
 ---
-icon: chart-2-linear
+icon: chart-2-bold-duotone
 title: Аналитика
 description: Иллюстрация панели аналитики под лупой — трафик, запросы, производительность и безопасность в NginxionS.
 keywords: 'Opensophy, NginxionS, аналитика, SVG, illustration, UI components'

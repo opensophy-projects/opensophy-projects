@@ -5,8 +5,8 @@
 	import { searchState } from '$lib/stores/search.svelte';
 	import SiteMenu from '$lib/components/ui-registry/SiteMenu.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import searchIcon from '@iconify-icons/solar/magnifer-linear';
-	import arrowLeftIcon from '@iconify-icons/solar/arrow-left-linear';
+	import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
+	import arrowLeftIcon from '@iconify-icons/solar/arrow-left-bold-duotone';
 
 	const status = $derived(page.status);
 	const message = $derived(page.error?.message ?? 'Что-то пошло не так');

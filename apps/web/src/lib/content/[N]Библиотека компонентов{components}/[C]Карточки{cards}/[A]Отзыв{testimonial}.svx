@@ -1,5 +1,5 @@
 ---
-icon: chat-square-quote-linear
+icon: chat-square-quote-bold-duotone
 title: Отзыв
 description: Карточка отзыва с аватаром, именем, ролью и текстом. Автоматически генерирует инициалы при отсутствии аватара.
 keywords: 'Opensophy, Отзыв, UI, UI components, библиотека компонентов, open-source'

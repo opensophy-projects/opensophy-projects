@@ -1,11 +1,11 @@
 <script lang="ts">
 	import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
-	import playIcon from "@iconify-icons/solar/play-linear";
-	import pauseIcon from "@iconify-icons/solar/pause-linear";
-	import muteIcon from "@iconify-icons/solar/volume-cross-linear";
-	import volumeIcon from "@iconify-icons/solar/volume-loud-linear";
-	import exitIcon from "@iconify-icons/solar/quit-full-screen-linear";
-	import expandIcon from "@iconify-icons/solar/full-screen-linear";
+	import playIcon from "@iconify-icons/solar/play-bold-duotone";
+	import pauseIcon from "@iconify-icons/solar/pause-bold-duotone";
+	import muteIcon from "@iconify-icons/solar/volume-cross-bold-duotone";
+	import volumeIcon from "@iconify-icons/solar/volume-loud-bold-duotone";
+	import exitIcon from "@iconify-icons/solar/quit-full-screen-bold-duotone";
+	import expandIcon from "@iconify-icons/solar/full-screen-bold-duotone";
 	import { scale } from "svelte/transition";
 	import { onMount, onDestroy, tick } from "svelte";
 	import { gsap } from "gsap";

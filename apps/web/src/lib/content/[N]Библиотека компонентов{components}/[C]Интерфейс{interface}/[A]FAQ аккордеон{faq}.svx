@@ -1,6 +1,6 @@
 ---
-icon: question-circle-linear
-categoryIcon: sidebar-minimalistic-linear
+icon: question-circle-bold-duotone
+categoryIcon: sidebar-minimalistic-bold-duotone
 title: FAQ аккордеон
 description: Аккордеон часто задаваемых вопросов с плавным раскрытием и поддержкой кастомных вопросов.
 keywords: 'Opensophy, FAQ аккордеон, UI, UI components, библиотека компонентов, open-source'

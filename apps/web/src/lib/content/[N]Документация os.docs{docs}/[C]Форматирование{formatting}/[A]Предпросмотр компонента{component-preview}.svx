@@ -1,6 +1,6 @@
 ---
-icon: code-square-linear
-categoryIcon: text-field-linear
+icon: code-square-bold-duotone
+categoryIcon: text-field-bold-duotone
 title: Предпросмотр компонента
 description: Как использовать ComponentPreview для живого предпросмотра компонентов прямо в документации — с кодом и интерактивным демо.
 keywords: 'Opensophy, Предпросмотр компонента, os.docs, документация, open-source'

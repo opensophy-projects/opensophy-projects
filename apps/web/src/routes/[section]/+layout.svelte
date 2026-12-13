@@ -191,7 +191,7 @@
 	{tocSelector}
 >
 	{#snippet main()}
-		<section class="flex min-w-0 flex-1 flex-col space-y-8">
+		<section class="flex min-w-0 flex-1 flex-col space-y-8" class:article-column={innerViewportStyle}>
 			{#if metadata?.sourceType === 'svx'}
 				<div class="space-y-4">
 					{#if currentDoc?.category}
@@ -278,3 +278,13 @@
 		{/if}
 	{/snippet}
 </ContentSectionLayout>
+
+<style>
+	@media (min-width: 64rem) {
+		.article-column {
+			width: 100%;
+			max-width: var(--article-width, 100%);
+			margin-inline: auto;
+		}
+	}
+</style>

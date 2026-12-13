@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { cn } from '$lib/utils/cn';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import chevronSortIcon from '@iconify-icons/solar/sort-vertical-linear';
+	import chevronSortIcon from '@iconify-icons/solar/sort-vertical-bold-duotone';
 	import { resolve } from '$app/paths';
 	import { type Component } from 'svelte';
 

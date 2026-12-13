@@ -4,8 +4,8 @@
 	import { copyToClipboard } from '$lib/utils/copy';
 
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import copyIcon from '@iconify-icons/solar/copy-linear';
-	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
+	import copyIcon from '@iconify-icons/solar/copy-bold-duotone';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-bold-duotone';
 
 	type ComponentProps = {
 		id?: string;

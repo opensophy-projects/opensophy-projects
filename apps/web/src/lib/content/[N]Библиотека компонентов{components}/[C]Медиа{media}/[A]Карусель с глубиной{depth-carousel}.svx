@@ -1,5 +1,5 @@
 ---
-icon: gallery-minimalistic-linear
+icon: gallery-minimalistic-bold-duotone
 title: Карусель с глубиной
 description: 3D-карусель с эффектом глубины, инерцией и автопрокруткой.
 keywords: 'Opensophy, Карусель с глубиной, UI, UI components, библиотека компонентов, open-source'

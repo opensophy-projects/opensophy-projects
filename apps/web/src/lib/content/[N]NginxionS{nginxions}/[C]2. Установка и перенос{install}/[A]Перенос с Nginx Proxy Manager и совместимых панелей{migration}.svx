@@ -1,5 +1,5 @@
 ---
-icon: transfer-horizontal-linear
+icon: transfer-horizontal-bold-duotone
 title: Перенос с Nginx Proxy Manager и совместимых панелей
 description: Пошаговый импорт хостов, сертификатов, списков доступа, пользователей и WAF-настроек из Nginx Proxy Manager и совместимых панелей.
 keywords: 'NginxionS, перенос, миграция, Nginx Proxy Manager, хосты, сертификаты, списки доступа'

@@ -2,11 +2,11 @@
 	import type { Snippet } from 'svelte';
 	import { cn } from '$lib/utils/cn';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import informationIcon from '@iconify-icons/solar/info-circle-linear';
-	import ideaIcon from '@iconify-icons/solar/lightbulb-linear';
-	import warningAltIcon from '@iconify-icons/solar/danger-triangle-linear';
-	import errorIcon from '@iconify-icons/solar/danger-circle-linear';
-	import checkmarkFilledIcon from '@iconify-icons/solar/check-circle-linear';
+	import informationIcon from '@iconify-icons/solar/info-circle-bold-duotone';
+	import ideaIcon from '@iconify-icons/solar/lightbulb-bold-duotone';
+	import warningAltIcon from '@iconify-icons/solar/danger-triangle-bold-duotone';
+	import errorIcon from '@iconify-icons/solar/danger-circle-bold-duotone';
+	import checkmarkFilledIcon from '@iconify-icons/solar/check-circle-bold-duotone';
 
 	type Variant = 'note' | 'tip' | 'important' | 'warning' | 'caution';
 	const config = {

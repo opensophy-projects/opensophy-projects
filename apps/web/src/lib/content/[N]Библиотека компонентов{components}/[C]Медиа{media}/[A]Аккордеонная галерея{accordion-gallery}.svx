@@ -1,6 +1,6 @@
 ---
-icon: gallery-wide-linear
-categoryIcon: video-frame-linear
+icon: gallery-wide-bold-duotone
+categoryIcon: video-frame-bold-duotone
 title: Аккордеонная галерея
 description: Интерактивная галерея с раскрывающимися панелями, параллаксом и подписями.
 keywords: 'Opensophy, Аккордеонная галерея, UI, UI components, библиотека компонентов, open-source'

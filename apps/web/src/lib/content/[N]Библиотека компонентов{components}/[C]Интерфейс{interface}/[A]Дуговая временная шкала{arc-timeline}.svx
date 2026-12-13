@@ -1,5 +1,5 @@
 ---
-icon: clock-circle-linear
+icon: clock-circle-bold-duotone
 title: Дуговая временная шкала
 description: Интерактивная временная шкала по дуге с активными шагами, описаниями и настраиваемой геометрией.
 keywords: 'Opensophy, Arc Timeline, UI, UI components, библиотека компонентов'

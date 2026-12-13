@@ -1,5 +1,5 @@
 ---
-icon: chart-square-linear
+icon: chart-square-bold-duotone
 title: Столбчатая диаграмма
 description: BarChart — столбцы с штриховкой, двухтонной и градиентной заливкой, стеками, горизонтальной раскладкой, подсветкой при наведении и «буферным» столбцом.
 keywords: 'Opensophy, BarChart, столбчатая диаграмма, графики, Svelte, UI components, библиотека компонентов, open-source'

@@ -1,5 +1,5 @@
 ---
-icon: refresh-circle-linear
+icon: refresh-circle-bold-duotone
 title: Обновление и откат
 description: Проверка и установка обновлений NginxionS, ручное обновление Compose, автообновление, откат образов и ограничения миграций базы.
 keywords: 'NginxionS, обновление, update.sh, автообновление, откат, rollback, миграции, теги'

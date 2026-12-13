@@ -1,5 +1,5 @@
 ---
-icon: widget-4-linear
+icon: widget-4-bold-duotone
 title: Библиотека UI-компонентов
 description: Готовые Svelte-компоненты для документации, лендингов и интерфейсов — с живым превью и исходным кодом.
 keywords: 'Svelosophy, Opensophy, Библиотека компонентов, UI, UI components, библиотека компонентов, open-source'
@@ -17,7 +17,7 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 <Card eyebrow="UI" title="SvelteKit + Svelte 5">Рунный синтаксис `$state`, `$derived`, `$props`. Все компоненты совместимы с SSR и статической генерацией.</Card>
 <Card eyebrow="Стили" title="Tailwind CSS v4">Утилитарные классы + CSS custom properties для темизации. Поддержка тёмной и светлой тем через класс `.dark`.</Card>
 <Card eyebrow="Код" title="TypeScript">Типизированные пропсы, интерфейсы, строгий режим. Все компоненты экспортируют корректные типы.</Card>
-<Card eyebrow="Иконки" title="Solar Icons">[Solar](https://www.figma.com/community/file/1166831539721848736) от 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Иконки подключены локально через Iconify для Svelte.</Card>
+<Card eyebrow="Иконки" title="Solar Icons · Bold Duotone">[Solar](https://www.figma.com/community/file/1166831539721848736) от 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Иконки подключены локально через Iconify для Svelte.</Card>
 <Card eyebrow="Анимации" title="GSAP">Продвинутые анимации через GSAP в `TextLoop`. CSS transitions — везде где достаточно.</Card>
 <Card eyebrow="Подсветка" title="Shiki">Подсветка синтаксиса кода через Shiki — github-light / github-dark темы.</Card>
 </Cards>

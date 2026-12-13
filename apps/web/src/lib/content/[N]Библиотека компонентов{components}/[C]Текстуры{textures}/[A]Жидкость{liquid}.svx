@@ -1,5 +1,5 @@
 ---
-icon: water-linear
+icon: water-bold-duotone
 title: Жидкость
 description: Интерактивная WebGL-текстура с акцентным жидкостным следом от движения курсора.
 keywords: 'Opensophy, Liquid, WebGL, fluid, texture, UI components'

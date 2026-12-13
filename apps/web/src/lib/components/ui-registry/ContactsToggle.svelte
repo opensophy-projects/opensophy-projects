@@ -3,8 +3,8 @@
 	import { portal } from '$lib/utils/use-portal';
 	import { siteConfig } from '$lib/config/site';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import emailIcon from '@iconify-icons/solar/letter-linear';
-	import repositoryIcon from '@iconify-icons/solar/code-circle-linear';
+	import emailIcon from '@iconify-icons/solar/letter-bold-duotone';
+	import repositoryIcon from '@iconify-icons/solar/code-circle-bold-duotone';
 
 	type Props = {
 		class?: string;

@@ -4,7 +4,7 @@
 	import { cn } from '$lib/utils/cn';
 	import { page } from '$app/state';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import tableOfContentsIcon from '@iconify-icons/solar/list-linear';
+	import tableOfContentsIcon from '@iconify-icons/solar/list-bold-duotone';
 	import type { ContentTocHeading } from '$lib/content/sections';
 
 	type TocItem = ContentTocHeading & {

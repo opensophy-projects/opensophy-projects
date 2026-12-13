@@ -4,7 +4,7 @@
 	import type { SearchMode } from '$lib/utils/search';
 	import { cn } from '$lib/utils/cn';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import searchIcon from '@iconify-icons/solar/magnifer-linear';
+	import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
 
 	let {
 		class: className,

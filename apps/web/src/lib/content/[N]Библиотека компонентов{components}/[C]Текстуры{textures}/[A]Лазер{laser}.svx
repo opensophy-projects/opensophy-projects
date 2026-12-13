@@ -1,5 +1,5 @@
 ---
-icon: bolt-linear
+icon: bolt-bold-duotone
 title: Лазер
 description: WebGL-текстура с лазерным лучом, тепловым свечением и реакцией на прокрутку.
 keywords: 'Opensophy, Laser, WebGL, shader, texture, UI components'

@@ -2,8 +2,8 @@
 	import { cn } from '$lib/utils/cn';
 	import { themeStore } from '$lib/stores/theme.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import sunIcon from '@iconify-icons/solar/sun-linear';
-	import moonIcon from '@iconify-icons/solar/moon-linear';
+	import sunIcon from '@iconify-icons/solar/sun-bold-duotone';
+	import moonIcon from '@iconify-icons/solar/moon-bold-duotone';
 
 	type Props = {
 		class?: string;

@@ -14,8 +14,8 @@
   import Overlay from "$lib/components/ui-registry/Overlay.svelte";
   import { onMount } from "svelte";
   import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-  import searchIcon from '@iconify-icons/solar/magnifer-linear';
-  import returnIcon from '@iconify-icons/solar/arrow-left-down-linear';
+  import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
+  import returnIcon from '@iconify-icons/solar/arrow-left-down-bold-duotone';
 
   const {
     searchConfig = contentUiDefaults.search,

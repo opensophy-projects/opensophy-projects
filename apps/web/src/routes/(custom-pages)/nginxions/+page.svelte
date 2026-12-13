@@ -1,6 +1,6 @@
 <script lang="ts">
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import repositoryIcon from '@iconify-icons/solar/code-circle-linear';
+	import repositoryIcon from '@iconify-icons/solar/code-circle-bold-duotone';
 	import PageSeo from '$lib/components/seo/PageSeo.svelte';
 	import SiteMenu from '$lib/components/ui-registry/SiteMenu.svelte';
 	import Badge from '$lib/components/ui-registry/Badge.svelte';

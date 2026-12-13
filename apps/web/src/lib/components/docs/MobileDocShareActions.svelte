@@ -9,8 +9,8 @@
 	import { portal } from '$lib/utils/use-portal';
 	import { copyToClipboard } from '$lib/utils/copy';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
-	import overflowMenuHorizontalIcon from '@iconify-icons/solar/menu-dots-linear';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-bold-duotone';
+	import overflowMenuHorizontalIcon from '@iconify-icons/solar/menu-dots-bold-duotone';
 	import { onMount, tick } from 'svelte';
 
 	type Props = {

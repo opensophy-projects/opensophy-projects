@@ -2,9 +2,9 @@
 	import { cn } from '$lib/utils/cn';
 	import type { Snippet } from 'svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import checkmarkIcon from '@iconify-icons/solar/check-circle-linear';
-	import timeIcon from '@iconify-icons/solar/clock-circle-linear';
-	import warningIcon from '@iconify-icons/solar/danger-triangle-linear';
+	import checkmarkIcon from '@iconify-icons/solar/check-circle-bold-duotone';
+	import timeIcon from '@iconify-icons/solar/clock-circle-bold-duotone';
+	import warningIcon from '@iconify-icons/solar/danger-triangle-bold-duotone';
 
 	type Status = 'todo' | 'active' | 'done' | 'warning';
 	let {

@@ -1,15 +1,21 @@
 <script lang="ts">
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import rightPanelCloseIcon from '@iconify-icons/solar/sidebar-minimalistic-linear';
-	import rightPanelOpenIcon from '@iconify-icons/solar/sidebar-minimalistic-linear';
+	import rightPanelCloseIcon from '@iconify-icons/solar/sidebar-minimalistic-bold-duotone';
+	import rightPanelOpenIcon from '@iconify-icons/solar/sidebar-minimalistic-bold-duotone';
+	import WidthPicker from './ContentWidth.svelte';
+	import type { ContentWidth } from './content-width';
 	import ShellThemeToggle from '$lib/components/content/ShellThemeToggle.svelte';
 
 	const {
+		width,
+		onWidthChange,
 		showThemeToggle = true,
 		showAsideToggle = false,
 		asideVisible = true,
 		onToggleAside
 	}: {
+		width?: ContentWidth;
+		onWidthChange: (value: ContentWidth) => void;
 		showThemeToggle?: boolean;
 		showAsideToggle?: boolean;
 		asideVisible?: boolean;
@@ -27,7 +33,7 @@
 	const edgeY = NOTCH_HEIGHT - 0.5;
 </script>
 
-{#if showThemeToggle || showAsideToggle}
+{#if width || showThemeToggle || showAsideToggle}
 	<!-- Cut-out in the card's top-right corner, painted with the page background. -->
 	<div
 		class="notch absolute -top-px -right-px z-20 hidden lg:flex"
@@ -55,6 +61,10 @@
 
 			{#if showThemeToggle}
 				<ShellThemeToggle class={buttonClass} />
+			{/if}
+
+			{#if width}
+				<WidthPicker value={width} onSelect={onWidthChange} {buttonClass} />
 			{/if}
 
 			{#if showAsideToggle}

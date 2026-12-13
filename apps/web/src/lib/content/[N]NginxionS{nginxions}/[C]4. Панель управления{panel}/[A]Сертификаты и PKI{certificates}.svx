@@ -1,5 +1,5 @@
 ---
-icon: diploma-linear
+icon: diploma-bold-duotone
 title: Сертификаты и PKI
 description: Сертификаты NginxionS: ACME и свои TLS, собственные CA, клиентские сертификаты, mTLS хостов, CRL, OCSP и ACME-серверы.
 keywords: 'NginxionS, сертификаты, PKI, ACME, Let''s Encrypt, mTLS, CA, CRL, OCSP, клиентский сертификат'

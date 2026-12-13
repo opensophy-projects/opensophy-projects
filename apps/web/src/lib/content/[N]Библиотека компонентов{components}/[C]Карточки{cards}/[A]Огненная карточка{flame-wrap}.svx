@@ -1,5 +1,5 @@
 ---
-icon: fire-linear
+icon: fire-bold-duotone
 title: Огненная карточка
 description: WebGL-карточка с акцентной огненной рамкой, искрами и тепловым искажением.
 keywords: 'Opensophy, FlameWrap, WebGL, card, flame, UI components'

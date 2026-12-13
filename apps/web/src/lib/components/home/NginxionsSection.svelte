@@ -1,6 +1,6 @@
 <script lang="ts">
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import arrowRightIcon from '@iconify-icons/solar/arrow-right-linear';
+	import arrowRightIcon from '@iconify-icons/solar/arrow-right-bold-duotone';
 	import Badge from '$lib/components/ui-registry/Badge.svelte';
 	import FirewallIllustration from './FirewallIllustration.svelte';
 	import { flagshipProducts, nginxionsLinks } from '$lib/config/products';

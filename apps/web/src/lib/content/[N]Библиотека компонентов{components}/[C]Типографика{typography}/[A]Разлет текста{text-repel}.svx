@@ -1,5 +1,5 @@
 ---
-icon: text-underline-linear
+icon: text-underline-bold-duotone
 title: Разлёт текста
 description: Эффект "разбегания" текста от курсора мыши.
 keywords: 'Opensophy, Разлёт текста, UI, UI components, библиотека компонентов, open-source'

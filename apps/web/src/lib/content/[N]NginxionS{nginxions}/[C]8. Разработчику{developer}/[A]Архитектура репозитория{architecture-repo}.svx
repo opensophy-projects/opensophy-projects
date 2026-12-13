@@ -1,5 +1,5 @@
 ---
-icon: structure-linear
+icon: structure-bold-duotone
 title: Архитектура репозитория
 description: Структура монорепозитория NginxionS: backend, frontend, агент, deploy, скрипты, документация, правила работы с upstream и карта модулей.
 keywords: 'NginxionS, репозиторий, структура, backend, frontend, openappsec, deploy, модули, архитектура'

@@ -1,6 +1,6 @@
 ---
-icon: document-text-linear
-categoryIcon: settings-linear
+icon: document-text-bold-duotone
+categoryIcon: settings-bold-duotone
 title: Frontmatter
 description: Настройка метаданных страниц через frontmatter в файлах .svx и .md.
 keywords: 'Opensophy, Frontmatter, os.docs, документация, open-source'
@@ -15,7 +15,7 @@ Frontmatter — это блок метаданных в начале файла,
 ```
 ---
 title: Заголовок страницы
-icon: document-text-linear
+icon: document-text-bold-duotone
 name: Альтернативное имя
 description: Краткое описание страницы
 ---
@@ -30,7 +30,7 @@ description: Краткое описание страницы
 | `title` | `string` | Заголовок страницы. Отображается в заголовке документа и навигации. Переопределяет заголовок из имени файла. |
 | `name` | `string` | Альтернативное имя компонента или страницы. Используется если `title` не указан. |
 | `description` | `string` | Краткое описание. Используется для SEO-мета-тегов и превью в поиске. |
-| `icon` | `string` | Имя иконки [Solar](https://icon-sets.iconify.design/solar/) без префикса, например `book-linear`. Иконка встраивается при сборке. |
+| `icon` | `string` | Имя иконки [Solar](https://icon-sets.iconify.design/solar/) без префикса, например `book-bold-duotone`. Иконка встраивается при сборке. |
 | `categoryIcon` | `string` | Иконка группы в боковом меню. Укажите её в одной из статей группы. |
 | `priority` | `number` | Управляет порядком отображения в навигации. Меньшее значение — выше в списке. Не влияет на SEO. Если не указан, страница сортируется по алфавиту после всех страниц с приоритетом. |
 

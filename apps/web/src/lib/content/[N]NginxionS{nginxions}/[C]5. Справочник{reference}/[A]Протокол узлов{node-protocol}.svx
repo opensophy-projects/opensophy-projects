@@ -1,5 +1,5 @@
 ---
-icon: transfer-horizontal-linear
+icon: transfer-horizontal-bold-duotone
 title: Протокол узлов
 description: Как узел NginxionS регистрируется у менеджера, подтверждает доверие, шлёт heartbeat, события и баны, получает подписанный пакет конфигурации и команды.
 keywords: 'NginxionS, узлы, протокол, регистрация, heartbeat, mTLS, пакет, подпись, Ed25519, события, баны'

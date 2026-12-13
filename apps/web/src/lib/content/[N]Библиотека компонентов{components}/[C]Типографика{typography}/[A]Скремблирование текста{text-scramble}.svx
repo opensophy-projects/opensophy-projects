@@ -1,5 +1,5 @@
 ---
-icon: text-linear
+icon: text-bold-duotone
 title: Скремблирование текста
 description: Эффект "перебора" символов при наведении курсора.
 keywords: 'Opensophy, Скремблирование текста, UI, UI components, библиотека компонентов, open-source'

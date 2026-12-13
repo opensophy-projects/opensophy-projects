@@ -1,5 +1,5 @@
 ---
-icon: book-2-linear
+icon: book-2-bold-duotone
 title: Opensophy Docs v2
 description: Документация по шаблону Opensophy Docs — SvelteKit-based платформе для создания технической документации.
 keywords: 'Opensophy, Opensophy Docs v2, os.docs, документация, open-source'

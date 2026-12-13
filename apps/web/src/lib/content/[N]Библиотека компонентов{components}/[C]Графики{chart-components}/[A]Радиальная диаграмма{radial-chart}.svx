@@ -1,5 +1,5 @@
 ---
-icon: chart-2-linear
+icon: chart-2-bold-duotone
 title: Радиальная диаграмма
 description: RadialChart — концентрические радиальные столбцы в полном круге или полукруге, с дорожками, градиентами и выбором столбца.
 keywords: 'Opensophy, RadialChart, радиальная диаграмма, графики, Svelte, UI components, библиотека компонентов, open-source'

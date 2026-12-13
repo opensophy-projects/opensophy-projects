@@ -4,9 +4,9 @@
 	import { onMount } from "svelte";
 	import { cn } from "../../utils/cn";
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
-	import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-linear';
-	import menuIcon from '@iconify-icons/solar/hamburger-menu-linear';
-	import closeIcon from '@iconify-icons/solar/close-circle-linear';
+	import chevronRightIcon from '@iconify-icons/solar/alt-arrow-right-bold-duotone';
+	import menuIcon from '@iconify-icons/solar/hamburger-menu-bold-duotone';
+	import closeIcon from '@iconify-icons/solar/close-circle-bold-duotone';
 
 	type MenuButton = {
 		label: string;

@@ -1,5 +1,5 @@
 ---
-icon: card-linear
+icon: card-bold-duotone
 title: Рельефная карточка
 description: Неоморфная карточка с пятью вариантами рельефа и настраиваемыми тенями.
 keywords: 'Opensophy, Svelosophy, NeumorphicCard, Neumorphism, UI'

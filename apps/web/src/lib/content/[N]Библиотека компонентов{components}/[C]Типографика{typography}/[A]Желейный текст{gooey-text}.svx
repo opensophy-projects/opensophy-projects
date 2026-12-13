@@ -1,5 +1,5 @@
 ---
-icon: text-bold-linear
+icon: text-bold-bold-duotone
 title: Желейный текст
 description: SVG-фильтр порога по альфа-каналу и блюр создают «желейный» морфинг между словами.
 keywords: 'Opensophy, Желейный текст, Gooey Text, UI, UI components, библиотека компонентов, open-source'

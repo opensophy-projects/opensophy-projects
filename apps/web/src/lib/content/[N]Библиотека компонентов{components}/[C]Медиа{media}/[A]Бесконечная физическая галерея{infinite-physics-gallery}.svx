@@ -1,5 +1,5 @@
 ---
-icon: gallery-linear
+icon: gallery-bold-duotone
 title: Бесконечная физическая галерея
 description: Галерея с физикой инерции и бесконечной прокруткой.
 keywords: 'Opensophy, Бесконечная физическая галерея, UI, UI components, библиотека компонентов, open-source'

@@ -1,5 +1,5 @@
 ---
-icon: pulse-linear
+icon: pulse-bold-duotone
 title: Мониторинг
 description: Что и как отслеживать в NginxionS: состояние сервисов, WAF, CrowdSec, узлов, сертификатов, событий, диска и задержек, плюс уведомления и диагностика.
 keywords: 'NginxionS, мониторинг, метрики, сервисы, WAF, CrowdSec, узлы, сертификаты, диск, уведомления'
