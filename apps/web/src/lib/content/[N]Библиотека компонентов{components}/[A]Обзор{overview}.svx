@@ -14,11 +14,11 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 ## Стек
 
 <Cards>
-<Card eyebrow="UI" title="SvelteKit + Svelte 5">Рунный синтаксис `$state`, `$derived`, `$props`. Все компоненты совместимы с SSR и статической генерацией.</Card>
-<Card eyebrow="Стили" title="Tailwind CSS v4">Утилитарные классы + CSS custom properties для темизации. Поддержка тёмной и светлой тем через класс `.dark`.</Card>
+<Card eyebrow="UI" title="SvelteKit + Svelte 5">Рунный синтаксис <code>$state</code>, <code>$derived</code>, <code>$props</code>. Все компоненты совместимы с SSR и статической генерацией.</Card>
+<Card eyebrow="Стили" title="Tailwind CSS v4">Утилитарные классы + CSS custom properties для темизации. Поддержка тёмной и светлой тем через класс <code>.dark</code>.</Card>
 <Card eyebrow="Код" title="TypeScript">Типизированные пропсы, интерфейсы, строгий режим. Все компоненты экспортируют корректные типы.</Card>
-<Card eyebrow="Иконки" title="Solar Icons · Bold Duotone">[Solar](https://www.figma.com/community/file/1166831539721848736) от 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Иконки подключены локально через Iconify для Svelte.</Card>
-<Card eyebrow="Анимации" title="GSAP">Продвинутые анимации через GSAP в `TextLoop`. CSS transitions — везде где достаточно.</Card>
+<Card eyebrow="Иконки" title="Solar Icons · Bold Duotone"><a class="text-accent underline underline-offset-2" href="https://www.figma.com/community/file/1166831539721848736">Solar</a> от 480 Design, <a class="text-accent underline underline-offset-2" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Иконки подключены локально через Iconify для Svelte.</Card>
+<Card eyebrow="Анимации" title="GSAP">Продвинутые анимации через GSAP в <code>TextLoop</code>. CSS transitions — везде где достаточно.</Card>
 <Card eyebrow="Подсветка" title="Shiki">Подсветка синтаксиса кода через Shiki — github-light / github-dark темы.</Card>
 </Cards>
 
@@ -131,7 +131,7 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 Восемь типов графиков на чистом SVG с легендой, тултипом, точками и брашем, плюс markdown-блок `:::chart`:
 
 <Cards>
-<Card eyebrow="Руководство" title="Основы и markdown" href="/components/charts">ChartConfig и цвета для светлой и тёмной темы, общие части и синтаксис блока `:::chart`.</Card>
+<Card eyebrow="Руководство" title="Основы и markdown" href="/components/charts">ChartConfig и цвета для светлой и тёмной темы, общие части и синтаксис блока <code>:::chart</code>.</Card>
 <Card eyebrow="60" title="Площадная диаграмма" href="/components/area-chart">Градиентные, точечные и штрихованные заливки, стеки и стек 100%.</Card>
 <Card eyebrow="61" title="Линейный график" href="/components/line-chart">Свечение, пунктир, буферный последний отрезок и фоновые паттерны.</Card>
 <Card eyebrow="62" title="Столбчатая диаграмма" href="/components/bar-chart">Шесть заливок, стеки, горизонтальная раскладка и подсветка наведения.</Card>
