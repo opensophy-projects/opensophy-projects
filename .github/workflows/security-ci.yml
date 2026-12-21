@@ -154,31 +154,11 @@ jobs:
       SONAR: ${{ needs.sonarcloud.result }}
       QUALITY: ${{ needs.quality.result }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Generate report
-        run: |
-          day=$(date -u +%F)
-          mark="✅"
-          for result in "$AUDIT" "$SEMGREP" "$SONAR" "$QUALITY"; do
-            if [ "$result" != success ]; then mark="⚠️"; fi
-          done
-          {
-            echo "# $mark Еженедельный отчёт безопасности — $day"
-            echo
-            echo "Коммит: $GITHUB_SHA"
-            echo "Ветка: $GITHUB_REF_NAME"
-            echo "Прогон и артефакты: $RUN_URL"
-            echo
-            echo '| Проверка | Результат | Подробности |'
-            echo '|---|---|---|'
-            echo "| npm audit | $AUDIT | ${AUDIT_DETAILS:-Отчёт недоступен} |"
-            echo "| Semgrep | $SEMGREP | Найдено: ${SEMGREP_DETAILS:-нет данных} |"
-            echo "| SonarCloud | $SONAR | Quality Gate; подробности в SonarCloud и логах |"
-            echo "| Type check и тесты | $QUALITY | Логи прогона |"
-            echo
-            echo 'Неуспешная проверка означает находки или ошибку выполнения. Проверьте логи и артефакты. Отсутствие находок не гарантирует безопасность.'
-          } > security-report.md
-          cat security-report.md >> "$GITHUB_STEP_SUMMARY"
-          echo "REPORT_TITLE=$mark Отчёт безопасности $day" >> "$GITHUB_ENV"
+        run: bash .github/scripts/security-report.sh
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: security-report
