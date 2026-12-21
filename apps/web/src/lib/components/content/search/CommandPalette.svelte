@@ -8,7 +8,7 @@
   import { scale } from "svelte/transition";
   import { cubicOut } from "svelte/easing";
   import { goto, onNavigate } from "$app/navigation";
-  import { base, resolve } from "$app/paths";
+  import { resolve } from "$app/paths";
   import { cn } from "$lib/utils/cn";
   import ScrollArea from "$lib/components/ui-registry/ScrollArea.svelte";
   import Overlay from "$lib/components/ui-registry/Overlay.svelte";
@@ -71,7 +71,7 @@
 
   $effect(() => {
     if (!searchState.isOpen || indexReady) return;
-    void loadSearchIndex(`${base}${SEARCH_INDEX_PATH}`).then((ready) => {
+    void loadSearchIndex(resolve(SEARCH_INDEX_PATH.slice(1))).then((ready) => {
       indexReady = ready;
     });
   });
@@ -212,7 +212,6 @@
 
   function selectResult(result: ReturnType<typeof searchContent>[number]) {
     const href = `${result.slug}${result.anchor ?? ""}`;
-    // @ts-expect-error arg cannot be cast as `resolve`'s expected type
     void goto(resolve(href));
     close();
   }

@@ -33,9 +33,9 @@
 </script>
 
 {#if width || showThemeToggle || showAsideToggle}
-	<!-- Cut-out in the card's top-right corner, painted with the page background. -->
+	<!-- Cut-out in the card's top-left corner, painted with the page background. -->
 	<div
-		class="notch absolute -top-px -right-px z-20 hidden lg:flex"
+		class="notch absolute -top-px -left-px z-20 hidden lg:flex"
 		style={`height: ${NOTCH_HEIGHT}px`}
 	>
 		<!-- One silhouette keeps the shadow continuous across the slope and the rounded corner. -->
@@ -77,7 +77,7 @@
 				/>
 			</svg>
 		</div>
-		<div class="relative flex items-center gap-1.5 pr-2 pl-1" style={`margin-left: ${SLANT_WIDTH}px`}>
+		<div class="relative flex items-center gap-1.5 pr-1 pl-2" style={`margin-right: ${SLANT_WIDTH}px`}>
 			{#if showThemeToggle}
 				<ShellThemeToggle class={buttonClass} />
 			{/if}
@@ -104,6 +104,8 @@
 
 <style>
 	.notch-edge {
+		/* Mirror only the silhouette; icons, hover states and hit targets stay upright. */
+		transform: scaleX(-1);
 		clip-path: polygon(0 0, calc(100% + 2px) 0, calc(100% + 2px) 100%, 100% 100%,
 			100% calc(100% + 12px), 0 calc(100% + 12px));
 		filter: drop-shadow(0 1px 0.5px rgb(0 0 0 / 6%))

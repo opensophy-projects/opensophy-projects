@@ -1,4 +1,9 @@
-import { toChartKey, toNumber, type ChartConfig, type ChartRow } from './chart-utils';
+import {
+	toChartKey,
+	toNumber,
+	type ChartConfig,
+	type ChartRow
+} from './chart-utils';
 import type { SankeyData } from './sankey';
 
 /**
@@ -72,8 +77,8 @@ export type ParsedMarkdownChart = {
 	sankey: SankeyData | null;
 };
 
-const OPTION_LINE = /^\s*\[([^\]]+)]\s*(.*?)\s*$/;
-const SEPARATOR_ROW = /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/;
+const OPTION_LINE = /^\[([^\]]+)](.*)$/;
+const SEPARATOR_CELL = /^:?-{3,}:?$/;
 
 export const CATEGORY_KEY = 'category';
 
@@ -89,7 +94,9 @@ function splitRow(line: string) {
 /**
  * Parses one color entry: `#a` · `#a>#b` (gradient) · `#light|#dark` · `#a>#b|#c>#d`.
  */
-export function parseColorEntry(entry: string): { light: string[]; dark: string[] } | null {
+export function parseColorEntry(
+	entry: string
+): { light: string[]; dark: string[] } | null {
 	const value = entry.trim();
 	if (!value) return null;
 	const [lightPart, darkPart] = value.split('|').map((part) => part.trim());
@@ -106,7 +113,9 @@ export function parseColorEntry(entry: string): { light: string[]; dark: string[
 
 export function isTruthyOption(value: string | undefined) {
 	if (value === undefined) return false;
-	return !['false', '0', 'no', 'off', 'none', 'нет'].includes(value.trim().toLowerCase());
+	return !['false', '0', 'no', 'off', 'none', 'нет'].includes(
+		value.trim().toLowerCase()
+	);
 }
 
 export function parseMarkdownChart(source: string): ParsedMarkdownChart {
@@ -114,16 +123,24 @@ export function parseMarkdownChart(source: string): ParsedMarkdownChart {
 	const tableLines: string[] = [];
 
 	for (const line of source.trim().split(/\r?\n/)) {
-		const option = OPTION_LINE.exec(line);
-		if (option && !line.trim().startsWith('|')) {
+		const trimmed = line.trim();
+		const option = OPTION_LINE.exec(trimmed);
+		if (option) {
 			options[option[1].trim().toLowerCase()] = option[2].trim();
 			continue;
 		}
-		if (line.trim().startsWith('|') && !SEPARATOR_ROW.test(line.trim())) tableLines.push(line);
+		if (
+			trimmed.startsWith('|') &&
+			!splitRow(trimmed).every((cell) => SEPARATOR_CELL.test(cell))
+		) {
+			tableLines.push(line);
+		}
 	}
 
 	const rawType = (options.type ?? 'line').trim().toLowerCase();
-	const type: MarkdownChartType = (MARKDOWN_CHART_TYPES as readonly string[]).includes(rawType)
+	const type: MarkdownChartType = (
+		MARKDOWN_CHART_TYPES as readonly string[]
+	).includes(rawType)
 		? (rawType as MarkdownChartType)
 		: (TYPE_ALIASES[rawType] ?? 'line');
 
@@ -135,11 +152,15 @@ export function parseMarkdownChart(source: string): ParsedMarkdownChart {
 	const colorEntries = (options.colors ?? '')
 		.split(',')
 		.map(parseColorEntry)
-		.filter((entry): entry is { light: string[]; dark: string[] } => entry !== null);
+		.filter(
+			(entry): entry is { light: string[]; dark: string[] } => entry !== null
+		);
 
 	const colorAt = (index: number) =>
 		colorEntries[index] ?? {
-			light: [DEFAULT_CHART_PALETTE[index % DEFAULT_CHART_PALETTE.length].light],
+			light: [
+				DEFAULT_CHART_PALETTE[index % DEFAULT_CHART_PALETTE.length].light
+			],
 			dark: [DEFAULT_CHART_PALETTE[index % DEFAULT_CHART_PALETTE.length].dark]
 		};
 
@@ -191,7 +212,10 @@ export function parseMarkdownChart(source: string): ParsedMarkdownChart {
 			value: toNumber(cells[1]) ?? 0
 		}));
 		const config: ChartConfig = Object.fromEntries(
-			keys.map((key, i) => [key, { label: body[i][0] ?? key, colors: colorAt(i) }])
+			keys.map((key, i) => [
+				key,
+				{ label: body[i][0] ?? key, colors: colorAt(i) }
+			])
 		);
 		return { ...base, rows, keys, config, sankey: null };
 	}

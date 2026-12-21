@@ -88,7 +88,8 @@ export function stackSeries(
 				for (const k of keys) total += Math.max(0, toNumber(row[k]) ?? 0);
 			}
 			let base = 0;
-			for (let i = 0; i < keyIndex; i++) base += Math.max(0, toNumber(row[keys[i]]) ?? 0);
+			for (let i = 0; i < keyIndex; i++)
+				base += Math.max(0, toNumber(row[keys[i]]) ?? 0);
 			const top = base + Math.max(0, value);
 			if (isExpanded) return total > 0 ? [base / total, top / total] : [0, 0];
 			return [base, top];
@@ -104,7 +105,8 @@ export function computeValueTicks(
 	if (axis?.domain) {
 		return getNiceTicks(axis.domain[0], axis.domain[1], axis.tickCount ?? 5);
 	}
-	if (stackType === 'expanded' || stackType === 'percent') return [0, 0.25, 0.5, 0.75, 1];
+	if (stackType === 'expanded' || stackType === 'percent')
+		return [0, 0.25, 0.5, 0.75, 1];
 	let min = 0;
 	let max = 0;
 	for (const series of stacks) {
@@ -115,6 +117,31 @@ export function computeValueTicks(
 		}
 	}
 	return getNiceTicks(min, max, axis?.tickCount ?? 5);
+}
+
+function computeAxisWidth(axis: AxisOptions | null, labels: string[]) {
+	if (!axis) return 0;
+	if (typeof axis.width === 'number') return axis.width;
+	const longest = Math.max(
+		0,
+		...labels.map((label) => estimateTextWidth(label))
+	);
+	return Math.ceil(longest + (axis.tickMargin ?? 8) + 4);
+}
+
+function computeCategoryPositions(
+	rows: ChartRow[],
+	start: number,
+	length: number,
+	band: boolean
+) {
+	const count = rows.length;
+	const bandSize = length / Math.max(1, count - (band ? 0 : 1));
+	const categoryPositions = rows.map((_, i) => {
+		if (band) return start + bandSize * (i + 0.5);
+		return count > 1 ? start + (i / (count - 1)) * length : start + length / 2;
+	});
+	return { bandSize, categoryPositions };
 }
 
 export function computeCartesianLayout({
@@ -147,29 +174,19 @@ export function computeCartesianLayout({
 	const key = catOpts.dataKey ?? categoryKey;
 	const categoryLabels = rows.map((row, i) => {
 		const raw = key ? row[key] : i;
-		return catOpts.tickFormatter ? catOpts.tickFormatter(raw, i) : toLabel(raw, String(i));
+		return catOpts.tickFormatter
+			? catOpts.tickFormatter(raw, i)
+			: toLabel(raw, String(i));
 	});
-	const valueTickLabels = valueTicks.map((tick, i) =>
-		valOpts.tickFormatter
-			? valOpts.tickFormatter(tick, i)
-			: valueFormatter
-				? valueFormatter(tick, i)
-				: String(tick)
-	);
+	const formatValue = valOpts.tickFormatter ?? valueFormatter ?? String;
+	const valueTickLabels = valueTicks.map((tick, i) => formatValue(tick, i));
 
 	const verticalAxisLabels = horizontal ? categoryLabels : valueTickLabels;
 	const verticalAxis = horizontal ? categoryAxis : valueAxis;
 	const horizontalAxis = horizontal ? valueAxis : categoryAxis;
 
 	const xAxisHeight = horizontalAxis ? (horizontalAxis.height ?? 30) : 0;
-	let yAxisWidth = 0;
-	if (verticalAxis) {
-		if (typeof verticalAxis.width === 'number') yAxisWidth = verticalAxis.width;
-		else {
-			const longest = Math.max(0, ...verticalAxisLabels.map((label) => estimateTextWidth(label)));
-			yAxisWidth = Math.ceil(longest + (verticalAxis.tickMargin ?? 8) + 4);
-		}
-	}
+	const yAxisWidth = computeAxisWidth(verticalAxis, verticalAxisLabels);
 
 	const plot: PlotRect = {
 		left: margin.left + yAxisWidth,
@@ -182,23 +199,15 @@ export function computeCartesianLayout({
 	plot.width = plot.right - plot.left;
 	plot.height = plot.bottom - plot.top;
 
-	const count = rows.length;
-	const catStart = horizontal ? plot.top : plot.left;
-	const catLength = horizontal ? plot.height : plot.width;
-	let bandSize: number;
-	let categoryPositions: number[];
-	if (band) {
-		bandSize = count > 0 ? catLength / count : catLength;
-		categoryPositions = rows.map((_, i) => catStart + bandSize * (i + 0.5));
-	} else {
-		bandSize = count > 1 ? catLength / (count - 1) : catLength;
-		categoryPositions = rows.map((_, i) =>
-			count > 1 ? catStart + (i / (count - 1)) * catLength : catStart + catLength / 2
-		);
-	}
+	const { bandSize, categoryPositions } = computeCategoryPositions(
+		rows,
+		horizontal ? plot.top : plot.left,
+		horizontal ? plot.height : plot.width,
+		band
+	);
 
 	const d0 = valueTicks[0] ?? 0;
-	const d1 = valueTicks[valueTicks.length - 1] ?? 1;
+	const d1 = valueTicks.at(-1) ?? 1;
 	const span = d1 - d0 || 1;
 	const valueToPx = horizontal
 		? (value: number) => plot.left + ((value - d0) / span) * plot.width

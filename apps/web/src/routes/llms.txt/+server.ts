@@ -108,12 +108,11 @@ export const GET: RequestHandler = () => {
 			}))
 		);
 
+		const sectionDescription = section.description ?? `${section.label} section index.`;
 		return buildSection(
 			section.label,
 			[
-				`- [${section.label}](${new URL(`/${section.id}`, canonicalOrigin).href}): ${
-					section.description ?? `${section.label} section index.`
-				}`,
+				`- [${section.label}](${new URL(`/${section.id}`, canonicalOrigin).href}): ${sectionDescription}`,
 				...entries.map((entry) => buildContentEntry(canonicalOrigin, entry))
 			]
 		);

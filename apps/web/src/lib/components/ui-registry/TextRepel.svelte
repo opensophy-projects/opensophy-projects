@@ -112,7 +112,7 @@
 			splitInstance = null;
 
 			ctx = gsap.context(() => {
-				const split = SplitText.create(node, {
+				const split = new SplitText(node, {
 					type: "words, chars",
 					reduceWhiteSpace: false,
 					wordsClass: "text-repel-item",

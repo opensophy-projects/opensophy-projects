@@ -39,7 +39,7 @@ const staticPages: SitemapEntry[] = [
 ];
 
 const escapeXml = (value: string) =>
-	value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+	value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 export const GET: RequestHandler = () => {
 	const origin = new URL(siteConfig.url).origin;

@@ -153,7 +153,7 @@
 				);
 
 				splits = linkElements.map((el) =>
-					SplitText.create(el, { type: "lines", mask: "lines" }),
+					new SplitText(el, { type: "lines", mask: "lines" }),
 				);
 				const allLines = splits.flatMap((s) => s.lines);
 

@@ -6,7 +6,7 @@ import { createHighlighter } from 'shiki';
 import rehypeSlug from 'rehype-slug';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
-import { type Config } from '@sveltejs/kit';
+import { type Config } from '@sveltejs/kit/vite';
 import type { Root, Element, Text, ElementContent } from 'hast';
 import type { Node } from 'unist';
 
@@ -334,37 +334,19 @@ const config: Config = {
 		vitePreprocess()
 	],
 
-	kit: {
-		adapter: adapter({
-			pages: 'build',
-			assets: 'build',
-			fallback: '404.html',
-			precompress: false,
-			strict: true
-		}),
-		// Мелкие стили встраиваются в HTML: меньше запросов на медленной сети
-		inlineStyleThreshold: 2048,
-		prerender: {
-			entries: ['*', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt', '/search-index.json'],
-			handleMissingId: 'ignore'
-		},
-		typescript: {
-			config: (tsConfig: Record<string, string[]>) => {
-				const include = tsConfig.include;
-
-				if (include.length) {
-					const extraIncludes = ['../eslint.config.ts', '../svelte.config.ts', '../vitest.config.ts'];
-
-					for (const extraInclude of extraIncludes) {
-						if (!include.includes(extraInclude)) {
-							include.push(extraInclude);
-						}
-					}
-				}
-
-				return tsConfig;
-			}
-		}
+	alias: { '$lib': './src/lib' },
+	adapter: adapter({
+		pages: 'build',
+		assets: 'build',
+		fallback: '404.html',
+		precompress: false,
+		strict: true
+	}),
+	// Мелкие стили встраиваются в HTML: меньше запросов на медленной сети
+	inlineStyleThreshold: 2048,
+	prerender: {
+		entries: ['*', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt', '/search-index.json'],
+		handleMissingId: 'ignore'
 	}
 };
 

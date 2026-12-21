@@ -93,7 +93,7 @@
 		let targets: Element[] = [];
 
 		const ctx = gsap.context(() => {
-			split = SplitText.create(node, {
+			split = new SplitText(node, {
 				type: "lines, words, chars",
 				tag: as,
 				mask: "lines",

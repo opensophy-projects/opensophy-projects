@@ -49,7 +49,7 @@
 	<div
 		{id}
 		hidden={!expanded}
-		class="absolute -right-10 top-full mt-2 w-80 rounded-xl border border-border bg-background p-3 text-foreground shadow-xl"
+		class="absolute -left-10 top-full mt-2 w-80 rounded-xl border border-border bg-background p-3 text-foreground shadow-xl"
 	>
 		<p class="mb-2 text-sm font-medium">Ширина контента</p>
 		<div class="grid grid-cols-3 gap-1">

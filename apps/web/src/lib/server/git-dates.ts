@@ -10,8 +10,19 @@ let headDate = new Date().toISOString();
 let repoPrefix = '';
 
 function git(args: string[]) {
-	return execFileSync('git', ['-c', 'core.quotepath=false', ...args], {
+	const executable =
+		process.platform === 'win32'
+			? 'C:\\Program Files\\Git\\cmd\\git.exe'
+			: '/usr/bin/git';
+	return execFileSync(executable, ['-c', 'core.quotepath=false', ...args], {
 		encoding: 'utf8',
+		env: {
+			...process.env,
+			PATH:
+				process.platform === 'win32'
+					? 'C:\\Windows\\System32;C:\\Program Files\\Git\\cmd'
+					: '/usr/bin:/bin'
+		},
 		maxBuffer: 64 * 1024 * 1024,
 		stdio: ['ignore', 'pipe', 'ignore']
 	});
@@ -23,7 +34,13 @@ try {
 	headDate = git(['log', '-1', '--format=%cI']).trim() || headDate;
 
 	let currentDate = '';
-	for (const line of git(['log', '--name-only', '--format=@%cI', '--', '.']).split('\n')) {
+	for (const line of git([
+		'log',
+		'--name-only',
+		'--format=@%cI',
+		'--',
+		'.'
+	]).split('\n')) {
 		if (line.startsWith('@')) {
 			currentDate = line.slice(1);
 		} else if (line && currentDate && !fileDates.has(line)) {

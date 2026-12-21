@@ -6,7 +6,7 @@ import path from 'node:path';
 import prettier from 'eslint-config-prettier';
 import { includeIgnoreFile } from 'eslint/config';
 import { defineConfig } from 'eslint/config';
-import svelteConfig from './svelte.config';
+import svelteConfig from './kit.config.ts';
 
 const gitignorePath = path.resolve(import.meta.dirname, '.gitignore');
 
@@ -39,7 +39,7 @@ export default defineConfig(
 				projectService: true,
 				extraFileExtensions: ['.svelte'],
 				parser: ts.parser,
-				svelteConfig
+				svelteConfig: { ...svelteConfig, kit: svelteConfig }
 			}
 		}
 	},

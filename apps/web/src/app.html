@@ -2,6 +2,7 @@
 <html lang="ru">
 	<head>
 		<meta charset="utf-8" />
+		<title>Opensophy</title>
 		<script>
 			// Адреса со слешем на конце (/article/linux-hardening/) GitHub Pages
 			// отдаёт как 404: канонические адреса сайта — без слеша. Сразу
@@ -9,7 +10,11 @@
 			(() => {
 				const path = location.pathname;
 				if (path.length > 1 && path.endsWith('/')) {
-					location.replace(path.replace(/\/+$/, '') + location.search + location.hash);
+					let end = path.length;
+					while (end > 1 && path[end - 1] === '/') end--;
+					const canonical = new URL(location.href);
+					canonical.pathname = path.slice(0, end);
+					location.replace(canonical.href);
 				}
 			})();
 		</script>

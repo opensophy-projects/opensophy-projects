@@ -508,7 +508,6 @@
 		{@const href = contentHref(item.slug)}
 		{@const isActive = currentPath === href}
 		<a
-			// @ts-expect-error arg cannot be cast as `resolve`s expected type
 			href={resolve(href)}
 			onmouseenter={(e) => { showHoverIndicator(e.currentTarget); }}
 			onfocus={(e) => { showHoverIndicator(e.currentTarget); }}
