@@ -216,7 +216,10 @@
     tag: string;
     constructor(tag: string) { this.tag = tag; }
     setAttribute(k: string, v: string) { this.attrs.set(k, v); }
-    appendChild(c: SNode) { this.kids.push(c as VNode); }
+    appendChild(c: SNode) {
+      if (!(c instanceof VNode)) throw new TypeError('Expected an SSR SVG node');
+      this.kids.push(c);
+    }
     classList = {
       add: (c: string) => { const cl = (this.attrs.get('class') ?? '').split(' ').filter(Boolean); if (!cl.includes(c)) cl.push(c); this.attrs.set('class', cl.join(' ')); },
       remove: (c: string) => { this.attrs.set('class', (this.attrs.get('class') ?? '').split(' ').filter((x) => x && x !== c).join(' ')); }

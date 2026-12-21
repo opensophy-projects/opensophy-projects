@@ -3,14 +3,42 @@ import {
 	buildChartStyle,
 	distributeColors,
 	getNiceTicks,
+	getColorStops,
+	getIndicatorBackground,
+	getVisibleTickIndices,
+	validateChartConfigColors,
+	formatValue,
+	toLabel,
+	toNumber,
+	resolvePosition,
+	resolveRadius,
+	generateEasedGradientStops,
+	getLoadingData,
+	axisValueToPercentFormatter,
 	roundedRectPath,
 	sectorPath,
 	toChartKey
 } from '$lib/components/charts/chart-utils';
-import { stackSeries, computeBarSlots } from '$lib/components/charts/cartesian';
+import {
+	stackSeries,
+	computeBarSlots,
+	computeCartesianLayout,
+	computeValueTicks,
+	nearestIndex,
+	resolveOptions
+} from '$lib/components/charts/cartesian';
 import { areaPath, curvePath, linePath } from '$lib/components/charts/curves';
-import { computeSankeyLayout } from '$lib/components/charts/sankey';
-import { CATEGORY_KEY, parseColorEntry, parseMarkdownChart } from '$lib/components/charts/markdown';
+import {
+	computeSankeyLayout,
+	getNodeValue,
+	isNodeConnected
+} from '$lib/components/charts/sankey';
+import {
+	CATEGORY_KEY,
+	parseColorEntry,
+	parseMarkdownChart,
+	isTruthyOption
+} from '$lib/components/charts/markdown';
 
 describe('chart utils', () => {
 	it('distributes colors evenly across slots', () => {
@@ -107,7 +135,14 @@ describe('curves', () => {
 	];
 
 	it('supports every curve type', () => {
-		for (const type of ['linear', 'monotone', 'natural', 'step', 'bump', 'basis'] as const) {
+		for (const type of [
+			'linear',
+			'monotone',
+			'natural',
+			'step',
+			'bump',
+			'basis'
+		] as const) {
 			const d = curvePath(points, type);
 			expect(d.startsWith('M0,0')).toBe(true);
 			expect(d.includes('20,0')).toBe(true);
@@ -188,8 +223,12 @@ describe('markdown chart block', () => {
 	});
 
 	it('maps legacy types', () => {
-		expect(parseMarkdownChart('[type]ring\n| a | b |\n| x | 1 |').type).toBe('donut');
-		expect(parseMarkdownChart('[type]scatter\n| a | b |\n| x | 1 |').type).toBe('line');
+		expect(parseMarkdownChart('[type]ring\n| a | b |\n| x | 1 |').type).toBe(
+			'donut'
+		);
+		expect(parseMarkdownChart('[type]scatter\n| a | b |\n| x | 1 |').type).toBe(
+			'line'
+		);
 	});
 
 	it('builds one sector per row for pie charts', () => {
@@ -221,5 +260,196 @@ describe('markdown chart block', () => {
 			light: ['#1', '#2'],
 			dark: ['#3']
 		});
+	});
+});
+
+describe('chart regression cases', () => {
+	it('calculates positions, formatting and dimensions for both axis orientations', () => {
+		const rows = [
+			{ name: 'A', value: 2 },
+			{ name: 'B', value: 4 }
+		];
+		const defaults = {
+			width: 400,
+			height: 240,
+			rows,
+			categoryKey: 'name',
+			valueTicks: [0, 4],
+			categoryAxis: {},
+			valueAxis: {}
+		};
+		const normal = computeCartesianLayout(defaults);
+		expect(normal.categoryPositions).toEqual([
+			normal.plot.left,
+			normal.plot.right
+		]);
+		expect(normal.valueToPx(0)).toBe(normal.plot.bottom);
+		expect(normal.valueToPx(4)).toBe(normal.plot.top);
+		expect(normal.valueTickLabels).toEqual(['0', '4']);
+		const horizontal = computeCartesianLayout({
+			...defaults,
+			horizontal: true,
+			band: true,
+			categoryAxis: {
+				width: 50,
+				tickFormatter: (v) => String(v).toLowerCase()
+			},
+			valueFormatter: (v) => `$${String(v)}`
+		});
+		expect(horizontal.categoryLabels).toEqual(['a', 'b']);
+		expect(horizontal.categoryPositions[0]).toBe(
+			horizontal.plot.top + horizontal.bandSize / 2
+		);
+		expect(horizontal.valueTickLabels).toEqual(['$0', '$4']);
+		expect(horizontal.valueToPx(4)).toBe(horizontal.plot.right);
+		const empty = computeCartesianLayout({
+			...defaults,
+			categoryAxis: null,
+			valueAxis: null,
+			rows: [],
+			valueTicks: []
+		});
+		expect(empty.categoryPositions).toEqual([]);
+		expect(empty.showValueAxis).toBe(false);
+		const single = computeCartesianLayout({
+			...defaults,
+			rows: rows.slice(0, 1),
+			valueAxis: { tickFormatter: (v) => String(v) + '!' }
+		});
+		expect(single.categoryPositions).toEqual([
+			single.plot.left + single.plot.width / 2
+		]);
+		expect(single.valueTickLabels).toEqual(['0!', '4!']);
+	});
+
+	it('handles tick domains, empty data, and nulls', () => {
+		expect(computeValueTicks([[null, [0, 2]]], 'default', {})).toEqual(
+			getNiceTicks(0, 2)
+		);
+		expect(computeValueTicks([], 'expanded', null)).toEqual([
+			0, 0.25, 0.5, 0.75, 1
+		]);
+		expect(
+			computeValueTicks([], 'default', { domain: [0, 20], tickCount: 3 })
+		).toEqual(getNiceTicks(0, 20, 3));
+		expect(nearestIndex([0, 5, 10], 8)).toBe(2);
+		expect(nearestIndex([], 1)).toBe(-1);
+		expect(resolveOptions(undefined, false)).toBeNull();
+		expect(resolveOptions(true, false)).toEqual({});
+		expect(resolveOptions(false, true)).toBeNull();
+		expect(resolveOptions({ width: 5 }, false)).toEqual({ width: 5 });
+	});
+
+	it('handles chart colors, ticks and labels', () => {
+		expect(() => validateChartConfigColors({ a: { colors: {} } })).toThrow();
+		expect(() =>
+			validateChartConfigColors({ a: { colors: { light: ['red'] } }, b: {} })
+		).not.toThrow();
+		expect(getColorStops('a', undefined)).toHaveLength(2);
+		expect(
+			getColorStops('a', { colors: { light: ['red', 'blue', 'green'] } }).map(
+				(s) => s.offset
+			)
+		).toEqual(['0%', '50%', '100%']);
+		expect(getIndicatorBackground('a', undefined)).toBe('var(--color-a-0)');
+		expect(
+			getIndicatorBackground('a', { colors: { dark: ['red', 'blue'] } })
+		).toContain('linear-gradient');
+		expect(
+			getVisibleTickIndices(['A', 'Long label', 'B'], [0, 20, 40])
+		).toContain(2);
+		expect(formatValue(12)).toBe('12');
+		expect(toLabel(null, 'none')).toBe('none');
+		expect(toLabel(true)).toBe('true');
+		expect(toLabel({ x: 1 })).toBe('{"x":1}');
+		expect(toNumber('1 234,5')).toBe(1234.5);
+		expect(toNumber(Infinity)).toBeNull();
+		expect(toNumber('')).toBeNull();
+		expect(axisValueToPercentFormatter(0.34)).toBe('34%');
+		expect(getLoadingData(3, 5, 5)).toEqual([
+			{ loading: 5 },
+			{ loading: 5 },
+			{ loading: 5 }
+		]);
+		expect(generateEasedGradientStops(3).map((stop) => stop.opacity)).toEqual([
+			0.05, 0.9, 0.05
+		]);
+		expect(resolveRadius('50%', 100)).toBe(50);
+		expect(resolveRadius(20, 100)).toBe(20);
+		expect(resolvePosition('10%', 80)).toBe(8);
+		expect(resolvePosition('12', 80)).toBe(12);
+		expect(toChartKey('-'.repeat(10000) + 'A---', 1)).toBe('a-1');
+	});
+
+	it('renders plain, rounded, full and reversed sectors without invalid coordinates', () => {
+		const base = {
+			cx: 50,
+			cy: 50,
+			startAngle: 0,
+			endAngle: 90,
+			outerRadius: 40,
+			innerRadius: 0
+		};
+		for (const params of [
+			base,
+			{ ...base, innerRadius: 10 },
+			{ ...base, cornerRadius: 4 },
+			{ ...base, endAngle: -90, cornerRadius: 4, innerRadius: 10 },
+			{ ...base, endAngle: 360, cornerRadius: 4, innerRadius: 10 },
+			{ ...base, endAngle: 1, cornerRadius: 4, innerRadius: 10 }
+		]) {
+			expect(sectorPath(params)).toMatch(/^M.*Z$/);
+			expect(sectorPath(params)).not.toMatch(/NaN|Infinity/);
+		}
+		expect(sectorPath({ ...base, endAngle: 0 })).toBe('');
+		expect(sectorPath({ ...base, outerRadius: 0 })).toBe('');
+	});
+
+	it('keeps branching Sankey nodes separated and offsets consistent', () => {
+		const data = {
+			nodes: ['a', 'b', 'c', 'd'].map((name) => ({ name })),
+			links: [
+				{ source: 0, target: 1, value: 7 },
+				{ source: 0, target: 2, value: 3 },
+				{ source: 1, target: 3, value: 7 },
+				{ source: 2, target: 3, value: 3 }
+			]
+		};
+		for (const verticalAlign of ['top', 'justify'] as const) {
+			const { nodes, links } = computeSankeyLayout(data, {
+				width: 300,
+				height: 100,
+				nodeWidth: 10,
+				nodePadding: 8,
+				iterations: 3,
+				sort: verticalAlign === 'justify',
+				align: 'left',
+				verticalAlign
+			});
+			expect(nodes[1].depth).toBe(nodes[2].depth);
+			expect(nodes[0].dy).toBeCloseTo(links[0].dy + links[1].dy);
+			expect(Math.abs(nodes[1].y - nodes[2].y)).toBeGreaterThan(0);
+			expect(nodes.every((node) => Number.isFinite(node.y))).toBe(true);
+		}
+		expect(getNodeValue(data, 'd')).toBe(10);
+		expect(getNodeValue(data, 'a')).toBe(10);
+		expect(getNodeValue(data, 'z')).toBe(0);
+		expect(isNodeConnected(data, 'a', 'b')).toBe(true);
+		expect(isNodeConnected(data, 'a', 'd')).toBe(false);
+		expect(isNodeConnected(data, null, 'd')).toBe(true);
+	});
+
+	it('parses trimmed option lines, long whitespace and aligned separators', () => {
+		const chart = parseMarkdownChart(
+			'  [title]  whitespace   \n| x | y |\n| :--- | ---: |\n| a | 1 |'
+		);
+		expect(chart.title).toBe('whitespace');
+		expect(chart.rows).toHaveLength(1);
+		expect(
+			parseMarkdownChart('[title]' + ' '.repeat(50000) + 'example').title
+		).toBe('example');
+		expect(isTruthyOption(undefined)).toBe(false);
+		expect(isTruthyOption('off')).toBe(false);
+		expect(isTruthyOption('yes')).toBe(true);
 	});
 });

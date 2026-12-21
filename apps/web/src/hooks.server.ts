@@ -1,4 +1,4 @@
-import type { Handle } from '@sveltejs/kit';
+import type { Handle } from '@sveltejs/kit/hooks';
 
 // Постер ASCII-логотипа — главный визуальный элемент первого экрана.
 // Его предзагрузка ставится в самое начало <head>, до скриптов и стилей,
@@ -9,10 +9,17 @@ const HOME_PRELOAD = [
 ].join('');
 
 export const handle: Handle = async ({ event, resolve }) => {
-	if (event.url.pathname !== '/') return resolve(event);
-
 	return resolve(event, {
-		transformPageChunk: ({ html }) =>
-			html.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />${HOME_PRELOAD}`)
+		transformPageChunk: ({ html }) => {
+			// Keep the app-shell fallback only when no route supplied a title.
+			const fallback = '<title>Opensophy</title>';
+			const withoutFallback = html.replace(fallback, '');
+			const headEnd = withoutFallback.indexOf('</head>');
+			const head = headEnd === -1 ? withoutFallback : withoutFallback.slice(0, headEnd);
+			const page = head.includes('<title>') ? withoutFallback : html;
+			return event.url.pathname === '/'
+				? page.replace('<meta charset="utf-8" />', `<meta charset="utf-8" />${HOME_PRELOAD}`)
+				: page;
+		}
 	});
 };

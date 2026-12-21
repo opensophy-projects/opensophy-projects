@@ -36,15 +36,104 @@ export type SankeyLayoutOptions = {
 	verticalAlign: 'justify' | 'top';
 };
 
-const sum = (values: number[]) => values.reduce((total, value) => total + value, 0);
+const sum = (values: number[]) =>
+	values.reduce((total, value) => total + value, 0);
+
+function assignDepths(
+	nodes: SankeyNode[],
+	links: SankeyLink[],
+	align: SankeyLayoutOptions['align']
+) {
+	// Depth = longest path from any source node
+	const visit = (node: SankeyNode, depth: number, seen: Set<number>) => {
+		node.depth = Math.max(node.depth, depth);
+		for (const linkIndex of node.sourceLinks) {
+			const target = nodes[links[linkIndex].target];
+			if (target && !seen.has(target.index)) {
+				seen.add(target.index);
+				visit(target, depth + 1, seen);
+				seen.delete(target.index);
+			}
+		}
+	};
+	for (const node of nodes) {
+		if (node.targetLinks.length === 0) visit(node, 0, new Set([node.index]));
+	}
+	const maxDepth = Math.max(0, ...nodes.map((node) => node.depth));
+	if (align === 'justify') {
+		for (const node of nodes)
+			if (node.sourceLinks.length === 0) node.depth = maxDepth;
+	}
+	return maxDepth;
+}
+
+function resolveColumnCollisions(
+	column: SankeyNode[],
+	nodePadding: number,
+	height: number,
+	sort: boolean
+) {
+	if (sort) column.sort((a, b) => a.y - b.y);
+	let y0 = 0;
+	for (const node of column) {
+		const dy = y0 - node.y;
+		if (dy > 0) node.y += dy;
+		y0 = node.y + node.dy + nodePadding;
+	}
+	const overflow = y0 - nodePadding - height;
+	const last = column.at(-1);
+	if (overflow <= 0 || !last) return;
+	last.y -= overflow;
+	y0 = last.y;
+	for (let i = column.length - 2; i >= 0; i--) {
+		const node = column[i];
+		const dy = node.y + node.dy + nodePadding - y0;
+		if (dy > 0) node.y -= dy;
+		y0 = node.y;
+	}
+}
+
+function assignLinkOffsets(nodes: SankeyNode[], links: SankeyLink[]) {
+	// Link offsets inside their nodes, ordered by the opposite node's position
+	for (const node of nodes) {
+		const outgoing = node.sourceLinks
+			.map((i) => links[i])
+			.sort((a, b) => nodes[a.target].y - nodes[b.target].y);
+		const incoming = node.targetLinks
+			.map((i) => links[i])
+			.sort((a, b) => nodes[a.source].y - nodes[b.source].y);
+		let sy = 0;
+		for (const link of outgoing) {
+			link.sy = sy;
+			sy += link.dy;
+		}
+		let ty = 0;
+		for (const link of incoming) {
+			link.ty = ty;
+			ty += link.dy;
+		}
+	}
+}
 
 /**
  * Sankey layout: depth by longest path,
  * value-proportional heights, iterative relaxation and collision resolution.
  * Node `targetLinks` are incoming links, `sourceLinks` outgoing.
  */
-export function computeSankeyLayout(data: SankeyData, options: SankeyLayoutOptions) {
-	const { width, height, nodeWidth, nodePadding, iterations, sort, align, verticalAlign } = options;
+export function computeSankeyLayout(
+	data: SankeyData,
+	options: SankeyLayoutOptions
+) {
+	const {
+		width,
+		height,
+		nodeWidth,
+		nodePadding,
+		iterations,
+		sort,
+		align,
+		verticalAlign
+	} = options;
 
 	const links: SankeyLink[] = data.links.map((link, index) => ({
 		index,
@@ -76,29 +165,14 @@ export function computeSankeyLayout(data: SankeyData, options: SankeyLayoutOptio
 		};
 	});
 
-	// Depth = longest path from any source node
-	const visit = (node: SankeyNode, depth: number, seen: Set<number>) => {
-		node.depth = Math.max(node.depth, depth);
-		for (const linkIndex of node.sourceLinks) {
-			const target = nodes[links[linkIndex].target];
-			if (target && !seen.has(target.index)) {
-				seen.add(target.index);
-				visit(target, depth + 1, seen);
-				seen.delete(target.index);
-			}
-		}
-	};
-	for (const node of nodes) {
-		if (node.targetLinks.length === 0) visit(node, 0, new Set([node.index]));
-	}
-	const maxDepth = Math.max(0, ...nodes.map((node) => node.depth));
-	if (align === 'justify') {
-		for (const node of nodes) if (node.sourceLinks.length === 0) node.depth = maxDepth;
-	}
+	const maxDepth = assignDepths(nodes, links, align);
 	const childWidth = maxDepth > 0 ? (width - nodeWidth) / maxDepth : 0;
 	for (const node of nodes) node.x = node.depth * childWidth;
 
-	const columns: SankeyNode[][] = Array.from({ length: maxDepth + 1 }, () => []);
+	const columns: SankeyNode[][] = Array.from(
+		{ length: maxDepth + 1 },
+		() => []
+	);
 	for (const node of nodes) columns[node.depth].push(node);
 
 	const ky = Math.min(
@@ -128,27 +202,8 @@ export function computeSankeyLayout(data: SankeyData, options: SankeyLayoutOptio
 	const center = (node: SankeyNode) => node.y + node.dy / 2;
 
 	const resolveCollisions = () => {
-		for (const column of columns) {
-			if (sort) column.sort((a, b) => a.y - b.y);
-			let y0 = 0;
-			for (const node of column) {
-				const dy = y0 - node.y;
-				if (dy > 0) node.y += dy;
-				y0 = node.y + node.dy + nodePadding;
-			}
-			const overflow = y0 - nodePadding - height;
-			if (overflow > 0 && column.length) {
-				const last = column[column.length - 1];
-				last.y -= overflow;
-				y0 = last.y;
-				for (let i = column.length - 2; i >= 0; i--) {
-					const node = column[i];
-					const dy = node.y + node.dy + nodePadding - y0;
-					if (dy > 0) node.y -= dy;
-					y0 = node.y;
-				}
-			}
-		}
+		for (const column of columns)
+			resolveColumnCollisions(column, nodePadding, height, sort);
 	};
 
 	const relaxLeftToRight = (alpha: number) => {
@@ -158,7 +213,9 @@ export function computeSankeyLayout(data: SankeyData, options: SankeyLayoutOptio
 				const incoming = node.targetLinks.map((i) => links[i]);
 				const weight = sum(incoming.map((link) => link.value));
 				if (!weight) continue;
-				const y = sum(incoming.map((link) => center(nodes[link.source]) * link.value)) / weight;
+				const y =
+					sum(incoming.map((link) => center(nodes[link.source]) * link.value)) /
+					weight;
 				node.y += (y - center(node)) * alpha;
 			}
 		}
@@ -171,7 +228,9 @@ export function computeSankeyLayout(data: SankeyData, options: SankeyLayoutOptio
 				const outgoing = node.sourceLinks.map((i) => links[i]);
 				const weight = sum(outgoing.map((link) => link.value));
 				if (!weight) continue;
-				const y = sum(outgoing.map((link) => center(nodes[link.target]) * link.value)) / weight;
+				const y =
+					sum(outgoing.map((link) => center(nodes[link.target]) * link.value)) /
+					weight;
 				node.y += (y - center(node)) * alpha;
 			}
 		}
@@ -187,25 +246,7 @@ export function computeSankeyLayout(data: SankeyData, options: SankeyLayoutOptio
 		resolveCollisions();
 	}
 
-	// Link offsets inside their nodes, ordered by the opposite node's position
-	for (const node of nodes) {
-		const outgoing = node.sourceLinks
-			.map((i) => links[i])
-			.sort((a, b) => nodes[a.target].y - nodes[b.target].y);
-		const incoming = node.targetLinks
-			.map((i) => links[i])
-			.sort((a, b) => nodes[a.source].y - nodes[b.source].y);
-		let sy = 0;
-		for (const link of outgoing) {
-			link.sy = sy;
-			sy += link.dy;
-		}
-		let ty = 0;
-		for (const link of incoming) {
-			link.ty = ty;
-			ty += link.dy;
-		}
-	}
+	assignLinkOffsets(nodes, links);
 
 	return { nodes, links };
 }
@@ -214,13 +255,21 @@ export function computeSankeyLayout(data: SankeyData, options: SankeyLayoutOptio
 export function getNodeValue(data: SankeyData, nodeName: string) {
 	const index = data.nodes.findIndex((node) => node.name === nodeName);
 	if (index === -1) return 0;
-	const outgoing = sum(data.links.filter((l) => l.source === index).map((l) => l.value));
-	const incoming = sum(data.links.filter((l) => l.target === index).map((l) => l.value));
+	const outgoing = sum(
+		data.links.filter((l) => l.source === index).map((l) => l.value)
+	);
+	const incoming = sum(
+		data.links.filter((l) => l.target === index).map((l) => l.value)
+	);
 	return outgoing > 0 ? outgoing : incoming;
 }
 
 /** Whether `nodeName` is the selected node or directly linked to it. */
-export function isNodeConnected(data: SankeyData, selected: string | null, nodeName: string) {
+export function isNodeConnected(
+	data: SankeyData,
+	selected: string | null,
+	nodeName: string
+) {
 	if (selected === null || selected === nodeName) return true;
 	const selectedIdx = data.nodes.findIndex((node) => node.name === selected);
 	const nodeIdx = data.nodes.findIndex((node) => node.name === nodeName);

@@ -67,14 +67,14 @@
 		let timeline: gsap.core.Timeline | null = null;
 
 		const ctx = gsap.context(() => {
-			originalSplit = SplitText.create(currentOriginalSpan, {
+			originalSplit = new SplitText(currentOriginalSpan, {
 				type: "chars",
 				charsClass: "inline-block",
 				onSplit: (self) => {
 					const cloneNode = cloneSpan;
 					if (!cloneNode) return;
 					if (cloneSplit) cloneSplit.revert();
-					cloneSplit = SplitText.create(cloneNode, {
+					cloneSplit = new SplitText(cloneNode, {
 						type: "chars",
 						charsClass: "inline-block",
 					});

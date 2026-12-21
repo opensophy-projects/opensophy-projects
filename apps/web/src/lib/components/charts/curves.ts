@@ -21,7 +21,8 @@ type CurveFn = (points: Point[]) => string;
 const n = (v: number) => String(Math.round(v * 1000) / 1000);
 const pt = (p: Point) => `${n(p.x)},${n(p.y)}`;
 
-const linear: CurveFn = (points) => points.map((p, i) => `${i === 0 ? 'M' : 'L'}${pt(p)}`).join('');
+const linear: CurveFn = (points) =>
+	points.map((p, i) => `${i === 0 ? 'M' : 'L'}${pt(p)}`).join('');
 
 const step =
 	(t: number): CurveFn =>
@@ -65,13 +66,23 @@ function sign(x: number) {
 	return x < 0 ? -1 : 1;
 }
 
-function slope3(x0: number, y0: number, x1: number, y1: number, x2: number, y2: number) {
+function slope3(
+	x0: number,
+	y0: number,
+	x1: number,
+	y1: number,
+	x2: number,
+	y2: number
+) {
 	const h0 = x1 - x0;
 	const h1 = x2 - x1;
 	const s0 = (y1 - y0) / (h0 || (h1 < 0 ? -0 : 0));
 	const s1 = (y2 - y1) / (h1 || (h0 < 0 ? -0 : 0));
 	const p = (s0 * h1 + s1 * h0) / (h0 + h1);
-	return (sign(s0) + sign(s1)) * Math.min(Math.abs(s0), Math.abs(s1), 0.5 * Math.abs(p)) || 0;
+	return (
+		(sign(s0) + sign(s1)) *
+			Math.min(Math.abs(s0), Math.abs(s1), 0.5 * Math.abs(p)) || 0
+	);
 }
 
 function slope2(x0: number, y0: number, x1: number, y1: number, t: number) {
@@ -103,7 +114,8 @@ const monotoneX: CurveFn = (points) => {
 		points[last].y,
 		t[last - 1]
 	);
-	for (let i = 0; i < last; i++) segment(points[i], points[i + 1], t[i], t[i + 1]);
+	for (let i = 0; i < last; i++)
+		segment(points[i], points[i + 1], t[i], t[i + 1]);
 	return d;
 };
 
@@ -159,9 +171,10 @@ const basis: CurveFn = (points) => {
 	const bezier = (a: Point, b: Point, c: Point) => {
 		d += `C${n((2 * a.x + b.x) / 3)},${n((2 * a.y + b.y) / 3)} ${n((a.x + 2 * b.x) / 3)},${n((a.y + 2 * b.y) / 3)} ${n((a.x + 4 * b.x + c.x) / 6)},${n((a.y + 4 * b.y + c.y) / 6)}`;
 	};
-	for (let i = 2; i < points.length; i++) bezier(points[i - 2], points[i - 1], points[i]);
-	const last = points[points.length - 1];
-	bezier(points[points.length - 2], last, last);
+	for (let i = 2; i < points.length; i++)
+		bezier(points[i - 2], points[i - 1], points[i]);
+	const last = points.at(-1) ?? p1;
+	bezier(points.at(-2) ?? p0, last, last);
 	d += `L${pt(last)}`;
 	return d;
 };
@@ -190,7 +203,10 @@ export function curvePath(points: Point[], type: CurveType = 'linear') {
  * Splits `(Point | null)[]` into continuous runs. With `connectNulls` the gaps
  * are skipped so the line joins across them.
  */
-export function splitSegments<T extends Point>(points: (T | null)[], connectNulls = false): T[][] {
+export function splitSegments<T extends Point>(
+	points: (T | null)[],
+	connectNulls = false
+): T[][] {
 	if (connectNulls) {
 		const filtered = points.filter((p): p is T => p !== null);
 		return filtered.length ? [filtered] : [];
@@ -210,7 +226,11 @@ export function splitSegments<T extends Point>(points: (T | null)[], connectNull
 }
 
 /** Line path across nullable points. */
-export function linePath(points: (Point | null)[], type: CurveType, connectNulls = false) {
+export function linePath(
+	points: (Point | null)[],
+	type: CurveType,
+	connectNulls = false
+) {
 	return splitSegments(points, connectNulls)
 		.map((segment) => curvePath(segment, type))
 		.join('');

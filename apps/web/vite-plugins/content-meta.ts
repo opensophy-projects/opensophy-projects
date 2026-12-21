@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import type { Plugin } from 'vite';
-import { parseContentSource } from '../src/lib/content/frontmatter';
+import { parseContentSource } from '../src/lib/content/frontmatter.ts';
 
 /**
  * Лёгкие метаданные страницы контента, которые попадают в клиентский бандл

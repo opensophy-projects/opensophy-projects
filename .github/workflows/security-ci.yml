@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: "17 3 * * 1"
   workflow_dispatch:
+  pull_request:
+    branches: [main, prod]
 permissions:
   contents: read
 concurrency:
@@ -18,10 +20,10 @@ jobs:
     outputs:
       findings: ${{ steps.scan.outputs.findings }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
       - name: Audit dependencies
@@ -40,7 +42,7 @@ jobs:
             fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, "Dependency audit: "+s+"\n");
           '
           exit "$rc"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: security-npm-audit
@@ -56,10 +58,10 @@ jobs:
     outputs:
       findings: ${{ steps.scan.outputs.findings }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
       - run: python -m pip install semgrep
@@ -74,38 +76,42 @@ jobs:
           jq -e '.results | type == "array"' reports/semgrep.json > /dev/null
           echo "findings=$(jq '.results | length' reports/semgrep.json)" >> "$GITHUB_OUTPUT"
           exit "$rc"
-      - uses: github/codeql-action/upload-sarif@v4
-        if: always() && hashFiles('reports/semgrep.sarif') != ''
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4
+        if: always() && hashFiles('reports/semgrep.sarif') != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
         with:
           sarif_file: reports/semgrep.sarif
           category: weekly-semgrep
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: security-semgrep
           path: reports/
           retention-days: 30
   sonarcloud:
+    # Fork PRs do not receive SONAR_TOKEN.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     name: SonarCloud
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
       - run: npm ci --no-audit --no-fund
+      - name: Generate coverage
+        run: npm run test:coverage --workspace=apps/web
       - name: SonarCloud scan and quality gate
-        uses: SonarSource/sonarqube-scan-action@v6
+        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602 # v6
         with:
           args: -Dsonar.qualitygate.wait=true -Dsonar.qualitygate.timeout=300
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: security-sonarcloud
@@ -118,10 +124,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
           cache: npm
@@ -131,7 +137,7 @@ jobs:
         if: success() || failure()
   report:
     name: Publish security report
-    if: always()
+    if: always() && github.event_name != 'pull_request'
     needs: [audit, semgrep, sonarcloud, quality]
     runs-on: ubuntu-latest
     permissions:
@@ -148,32 +154,12 @@ jobs:
       SONAR: ${{ needs.sonarcloud.result }}
       QUALITY: ${{ needs.quality.result }}
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Generate report
-        run: |
-          day=$(date -u +%F)
-          mark="✅"
-          for result in "$AUDIT" "$SEMGREP" "$SONAR" "$QUALITY"; do
-            if [ "$result" != success ]; then mark="⚠️"; fi
-          done
-          {
-            echo "# $mark Еженедельный отчёт безопасности — $day"
-            echo
-            echo "Коммит: $GITHUB_SHA"
-            echo "Ветка: $GITHUB_REF_NAME"
-            echo "Прогон и артефакты: $RUN_URL"
-            echo
-            echo '| Проверка | Результат | Подробности |'
-            echo '|---|---|---|'
-            echo "| npm audit | $AUDIT | ${AUDIT_DETAILS:-Отчёт недоступен} |"
-            echo "| Semgrep | $SEMGREP | Найдено: ${SEMGREP_DETAILS:-нет данных} |"
-            echo "| SonarCloud | $SONAR | Quality Gate; подробности в SonarCloud и логах |"
-            echo "| Type check и тесты | $QUALITY | Логи прогона |"
-            echo
-            echo 'Неуспешная проверка означает находки или ошибку выполнения. Проверьте логи и артефакты. Отсутствие находок не гарантирует безопасность.'
-          } > security-report.md
-          cat security-report.md >> "$GITHUB_STEP_SUMMARY"
-          echo "REPORT_TITLE=$mark Отчёт безопасности $day" >> "$GITHUB_ENV"
-      - uses: actions/upload-artifact@v4
+        run: bash .github/scripts/security-report.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: security-report
           path: security-report.md

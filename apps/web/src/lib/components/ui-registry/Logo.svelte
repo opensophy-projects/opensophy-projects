@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { brandingConfig } from '$lib/config/branding';
 	import { themeStore } from '$lib/stores/theme.svelte';
 

@@ -34,7 +34,9 @@ const VALID_THEME_KEYS = Object.keys(CHART_THEMES) as ChartThemeKey[];
 export function validateChartConfigColors(config: ChartConfig): void {
 	for (const [key, value] of Object.entries(config)) {
 		if (!value.colors) continue;
-		const hasValidThemeKey = VALID_THEME_KEYS.some((themeKey) => value.colors?.[themeKey]);
+		const hasValidThemeKey = VALID_THEME_KEYS.some(
+			(themeKey) => value.colors?.[themeKey]
+		);
 		if (!hasValidThemeKey) {
 			throw new Error(
 				`[Charts] Invalid chart config for "${key}": colors must have at least one theme key (${VALID_THEME_KEYS.join(', ')}).`
@@ -46,7 +48,9 @@ export function validateChartConfigColors(config: ChartConfig): void {
 /** Max color count across all themes for a config entry. */
 export function getColorsCount(item: ChartConfigItem | undefined): number {
 	if (!item?.colors) return 1;
-	const counts = VALID_THEME_KEYS.map((theme) => item.colors?.[theme]?.length ?? 0);
+	const counts = VALID_THEME_KEYS.map(
+		(theme) => item.colors?.[theme]?.length ?? 0
+	);
 	return Math.max(...counts, 1);
 }
 
@@ -110,12 +114,16 @@ export function getColorStops(key: string, item: ChartConfigItem | undefined) {
 }
 
 /** CSS background for legend/tooltip indicators (flat color or gradient). */
-export function getIndicatorBackground(key: string, item: ChartConfigItem | undefined): string {
+export function getIndicatorBackground(
+	key: string,
+	item: ChartConfigItem | undefined
+): string {
 	const count = getColorsCount(item);
 	if (count <= 1) return `var(--color-${key}-0)`;
 	const stops = Array.from(
 		{ length: count },
-		(_, i) => `var(--color-${key}-${String(i)}) ${String((i / (count - 1)) * 100)}%`
+		(_, i) =>
+			`var(--color-${key}-${String(i)}) ${String((i / (count - 1)) * 100)}%`
 	).join(', ');
 	return `linear-gradient(to right, ${stops})`;
 }
@@ -137,7 +145,11 @@ export function toNumber(value: unknown): number | null {
 export function toLabel(value: unknown, fallback = ''): string {
 	if (value == null) return fallback;
 	if (typeof value === 'string') return value;
-	if (typeof value === 'number' || typeof value === 'boolean' || typeof value === 'bigint') {
+	if (
+		typeof value === 'number' ||
+		typeof value === 'boolean' ||
+		typeof value === 'bigint'
+	) {
 		return String(value);
 	}
 	if (value instanceof Date) return value.toLocaleDateString();
@@ -163,13 +175,19 @@ export function getLoadingData(points = 10, min = 0, max = 70) {
 }
 
 /** Bell-curve eased gradient stops for the loading shimmer. */
-export function generateEasedGradientStops(steps = 17, minOpacity = 0.05, maxOpacity = 0.9) {
+export function generateEasedGradientStops(
+	steps = 17,
+	minOpacity = 0.05,
+	maxOpacity = 0.9
+) {
 	return Array.from({ length: steps }, (_, i) => {
 		const t = i / (steps - 1);
 		const eased = Math.sin(t * Math.PI) ** 2;
 		return {
 			offset: `${(t * 100).toFixed(0)}%`,
-			opacity: Number((minOpacity + eased * (maxOpacity - minOpacity)).toFixed(3))
+			opacity: Number(
+				(minOpacity + eased * (maxOpacity - minOpacity)).toFixed(3)
+			)
 		};
 	});
 }
@@ -179,7 +197,8 @@ export function toChartKey(value: string, index: number) {
 	const ascii = value
 		.toLowerCase()
 		.replace(/[^a-z0-9]+/g, '-')
-		.replace(/^-+|-+$/g, '');
+		.replace(/^-/, '')
+		.replace(/-$/, '');
 	return ascii ? `${ascii}-${String(index)}` : `series-${String(index)}`;
 }
 
@@ -206,7 +225,8 @@ function getFormatStep(roughStep: number, correction: number) {
 export function getNiceTicks(min: number, max: number, count = 5): number[] {
 	if (!Number.isFinite(min) || !Number.isFinite(max)) return [0, 1];
 	if (min === max) {
-		if (min === 0) return Array.from({ length: count }, (_, i) => i / (count - 1));
+		if (min === 0)
+			return Array.from({ length: count }, (_, i) => i / (count - 1));
 		const lo = Math.min(0, min);
 		const hi = Math.max(0, max);
 		return getNiceTicks(lo, hi, count);
@@ -219,7 +239,7 @@ export function getNiceTicks(min: number, max: number, count = 5): number[] {
 		const ticks = Array.from({ length: count }, (_, i) =>
 			Number((start + i * step).toPrecision(12))
 		);
-		if (ticks[ticks.length - 1] >= hi) return ticks;
+		if ((ticks.at(-1) ?? -Infinity) >= hi) return ticks;
 	}
 	return [lo, hi];
 }
@@ -284,19 +304,27 @@ export function roundedRectPath(
 ) {
 	if (width <= 0 || height <= 0) return '';
 	const max = Math.min(width / 2, height / 2);
-	const [tl, tr, br, bl] = (Array.isArray(radius) ? radius : [radius, radius, radius, radius]).map(
-		(r) => Math.max(0, Math.min(r, max))
-	);
+	const [tl, tr, br, bl] = (
+		Array.isArray(radius) ? radius : [radius, radius, radius, radius]
+	).map((r) => Math.max(0, Math.min(r, max)));
 	return [
 		`M${String(x + tl)},${String(y)}`,
 		`H${String(x + width - tr)}`,
-		tr ? `A${String(tr)},${String(tr)} 0 0 1 ${String(x + width)},${String(y + tr)}` : '',
+		tr
+			? `A${String(tr)},${String(tr)} 0 0 1 ${String(x + width)},${String(y + tr)}`
+			: '',
 		`V${String(y + height - br)}`,
-		br ? `A${String(br)},${String(br)} 0 0 1 ${String(x + width - br)},${String(y + height)}` : '',
+		br
+			? `A${String(br)},${String(br)} 0 0 1 ${String(x + width - br)},${String(y + height)}`
+			: '',
 		`H${String(x + bl)}`,
-		bl ? `A${String(bl)},${String(bl)} 0 0 1 ${String(x)},${String(y + height - bl)}` : '',
+		bl
+			? `A${String(bl)},${String(bl)} 0 0 1 ${String(x)},${String(y + height - bl)}`
+			: '',
 		`V${String(y + tl)}`,
-		tl ? `A${String(tl)},${String(tl)} 0 0 1 ${String(x + tl)},${String(y)}` : '',
+		tl
+			? `A${String(tl)},${String(tl)} 0 0 1 ${String(x + tl)},${String(y)}`
+			: '',
 		'Z'
 	].join('');
 }
@@ -304,11 +332,62 @@ export function roundedRectPath(
 const RADIAN = Math.PI / 180;
 
 /** Polar → cartesian using chart angles (0° = 3 o'clock, counter-clockwise). */
-export function polarToCartesian(cx: number, cy: number, radius: number, angle: number): Point {
+export function polarToCartesian(
+	cx: number,
+	cy: number,
+	radius: number,
+	angle: number
+): Point {
 	return {
 		x: cx + Math.cos(-RADIAN * angle) * radius,
 		y: cy + Math.sin(-RADIAN * angle) * radius
 	};
+}
+
+function roundedInnerArc({
+	ri,
+	cr,
+	end,
+	sign,
+	innerDeltaDeg,
+	startAngle,
+	sweep,
+	p,
+	fmt,
+	large,
+	arcSweep,
+	reverseSweep,
+	cx,
+	cy
+}: {
+	ri: number;
+	cr: number;
+	end: number;
+	sign: number;
+	innerDeltaDeg: number;
+	startAngle: number;
+	sweep: number;
+	p: (r: number, a: number) => Point;
+	fmt: (pt: Point) => string;
+	large: (a: number) => number;
+	arcSweep: number;
+	reverseSweep: number;
+	cx: number;
+	cy: number;
+}) {
+	if (ri <= 0) return `L${String(cx)},${String(cy)}Z`;
+	const innerLine = Math.sqrt((ri + cr) ** 2 - cr ** 2);
+	const innerEndLine = p(innerLine, end);
+	const innerEndArc = p(ri, end - sign * innerDeltaDeg);
+	const innerStartArc = p(ri, startAngle + sign * innerDeltaDeg);
+	const innerStartLine = p(innerLine, startAngle);
+	const innerArc = sweep - 2 * innerDeltaDeg;
+	let d = `L${fmt(innerEndLine)}A${String(cr)},${String(cr)} 0 0 ${String(arcSweep)} ${fmt(innerEndArc)}`;
+	d += `A${String(ri)},${String(ri)} 0 ${String(large(innerArc))} ${String(reverseSweep)} ${fmt(innerStartArc)}`;
+	return (
+		d +
+		`A${String(cr)},${String(cr)} 0 0 ${String(arcSweep)} ${fmt(innerStartLine)}Z`
+	);
 }
 
 /**
@@ -360,19 +439,22 @@ export function sectorPath({
 			let d = `M${fmt(outerStartLine)}A${String(cr)},${String(cr)} 0 0 ${String(arcSweep)} ${fmt(outerStartArc)}`;
 			d += `A${String(ro)},${String(ro)} 0 ${String(large(outerArc))} ${String(arcSweep)} ${fmt(outerEndArc)}`;
 			d += `A${String(cr)},${String(cr)} 0 0 ${String(arcSweep)} ${fmt(outerEndLine)}`;
-			if (ri > 0) {
-				const innerLine = Math.sqrt((ri + cr) ** 2 - cr ** 2);
-				const innerEndLine = p(innerLine, end);
-				const innerEndArc = p(ri, end - sign * innerDeltaDeg);
-				const innerStartArc = p(ri, startAngle + sign * innerDeltaDeg);
-				const innerStartLine = p(innerLine, startAngle);
-				const innerArc = sweep - 2 * innerDeltaDeg;
-				d += `L${fmt(innerEndLine)}A${String(cr)},${String(cr)} 0 0 ${String(arcSweep)} ${fmt(innerEndArc)}`;
-				d += `A${String(ri)},${String(ri)} 0 ${String(large(innerArc))} ${String(reverseSweep)} ${fmt(innerStartArc)}`;
-				d += `A${String(cr)},${String(cr)} 0 0 ${String(arcSweep)} ${fmt(innerStartLine)}Z`;
-			} else {
-				d += `L${String(cx)},${String(cy)}Z`;
-			}
+			d += roundedInnerArc({
+				ri,
+				cr,
+				end,
+				sign,
+				innerDeltaDeg,
+				startAngle,
+				sweep,
+				p,
+				fmt,
+				large,
+				arcSweep,
+				reverseSweep,
+				cx,
+				cy
+			});
 			return d;
 		}
 	}
@@ -393,7 +475,8 @@ export function sectorPath({
 /** Resolves a radius (`number` or `"80%"`) against a max radius. */
 export function resolveRadius(value: number | string, maxRadius: number) {
 	if (typeof value === 'number') return value;
-	if (value.endsWith('%')) return (Number(value.slice(0, -1)) / 100) * maxRadius;
+	if (value.endsWith('%'))
+		return (Number(value.slice(0, -1)) / 100) * maxRadius;
 	return Number(value) || 0;
 }
 
