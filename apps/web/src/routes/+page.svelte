@@ -49,7 +49,7 @@
       .catch(() => undefined);
   }
 
-  // ─── Нам доверяют ─────────────────────────────────────────────
+  // ─── Партнёры проекта ─────────────────────────────────────────
   type Sponsor = { name: string; description: string; logo?: string };
 
   const sponsors: Sponsor[] = [
@@ -165,18 +165,18 @@
   const workSteps = [
     {
       icon: "chat" as const,
-      title: "Подбираем решение",
-      description: "Обсуждаем ваши задачи и подбираем услуги, которые действительно нужны вашему проекту.",
+      title: "Подбираю решение",
+      description: "Обсуждаю ваши задачи и подбираю услуги, которые действительно нужны вашему проекту.",
     },
     {
       icon: "document" as const,
-      title: "Согласовываем условия",
-      description: "Заключаем договор, определяем точные границы работ, сроки и стоимость.",
+      title: "Согласовываю условия",
+      description: "Заключаю договор, определяю точные границы работ, сроки и стоимость.",
     },
     {
       icon: "processing" as const,
-      title: "Передаём результат",
-      description: "Выполняем согласованные работы и передаём готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
+      title: "Передаю результат",
+      description: "Выполняю согласованные работы и передаю готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
     },
   ];
 
@@ -184,17 +184,17 @@
     {
       title: "Win-win подход",
       icon: "contracts" as const,
-      description: "Ищем решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
+      description: "Подбираю решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
     },
     {
       title: "Чёткие договорённости",
       icon: "document" as const,
-      description: "Заранее фиксируем объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
+      description: "Заранее фиксирую объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
     },
     {
       title: "Прозрачная стоимость",
       icon: "triage" as const,
-      description: "Согласовываем стоимость до начала работ, а дополнительные расходы обсуждаем отдельно.",
+      description: "Согласовываю стоимость до начала работ, а дополнительные расходы обсуждаю отдельно.",
     },
   ];
 
@@ -300,7 +300,7 @@
 
   <!-- Sponsors Section -->
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
-    <p class="section-overline"><Badge variant="default">Нам доверяют</Badge></p>
+    <p class="section-overline"><Badge variant="default">Партнёры проекта</Badge></p>
     <div class="sponsors-wrap" bind:this={sponsorsEl}>
       <div class="sponsors-measure" bind:this={measureEl} aria-hidden="true" inert>
         {#each sponsors as s (s.name)}
@@ -325,8 +325,8 @@
   </section>
 
   <!-- Services showcase -->
-  <section class="component-showcase" aria-label="О нас">
-    <h2 class="section-overline"><Badge variant="accent">О нас</Badge></h2>
+  <section class="component-showcase" aria-label="О проекте">
+    <h2 class="section-overline"><Badge variant="accent">О Opensophy</Badge></h2>
     <div class="component-grid">
       <article class="component-cell">
         <div class="component-visual component-visual-shield">
@@ -348,7 +348,7 @@
           <h3>Автоматизируем повторяющиеся задачи</h3>
           <p>
             <span class="text-strong">Автоматизируем выгрузку отчетов, рассылку уведомлений и проверку данных:</span>
-            <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а команда займётся реальной работой.
+            <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а я смогу сосредоточиться на задачах, требующих экспертного внимания.
           </p>
         </div>
       </article>
@@ -408,7 +408,7 @@
       colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, black)", "black"]}
     />
     <section class="work-content" aria-labelledby="work-heading">
-      <h2 id="work-heading" class="section-overline"><Badge variant="default">Как мы работаем</Badge></h2>
+      <h2 id="work-heading" class="section-overline"><Badge variant="default">Как я работаю</Badge></h2>
       <FeatureCards cards={workSteps} separate class="work-features" />
       <section class="benefits-content" aria-labelledby="benefits-heading">
         <h2 id="benefits-heading" class="section-overline"><Badge variant="default">Почему выбирают нас</Badge></h2>
