@@ -204,6 +204,7 @@
   onMount(() => {
     for (const card of sweeps) card.last = Date.now();
     const timer = window.setInterval(() => {
+      if (isPhone) return;
       for (const card of sweeps) {
         if (!card.busy && Date.now() - card.last >= 6000) swipe(card, 1);
       }
@@ -328,31 +329,41 @@
               <section class="case-swipe" aria-label={card.label}>
                 <div class="case-head">
                   <p class="case-overline">{card.label}</p>
-                  <button
-                    type="button"
-                    class="case-arrow"
-                    aria-label="{card.label}: назад"
-                    aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
-                    onclick={() => swipe(card, -1)}
-                  >‹</button>
-                  <button
-                    type="button"
-                    class="case-arrow"
-                    aria-label="{card.label}: вперёд"
-                    aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
-                    onclick={() => swipe(card, 1)}
-                  >›</button>
+                  {#if !isPhone}
+                    <button
+                      type="button"
+                      class="case-arrow"
+                      aria-label="{card.label}: назад"
+                      aria-controls="sweep-{card.label}"
+                      disabled={card.busy}
+                      onclick={() => swipe(card, -1)}
+                    >‹</button>
+                    <button
+                      type="button"
+                      class="case-arrow"
+                      aria-label="{card.label}: вперёд"
+                      aria-controls="sweep-{card.label}"
+                      disabled={card.busy}
+                      onclick={() => swipe(card, 1)}
+                    >›</button>
+                  {/if}
                 </div>
-                <div class="case-stage" id="sweep-{card.label}">
-                  <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
-                    {@render sweepPanel(card.items[card.slots[0]])}
-                    {#snippet alternate()}
-                      {@render sweepPanel(card.items[card.slots[1]])}
-                    {/snippet}
-                  </AsciiSweep>
-                </div>
+                {#if isPhone}
+                  <div class="case-mobile-items" id="sweep-{card.label}">
+                    {#each card.items as item}
+                      {@render sweepPanel(item)}
+                    {/each}
+                  </div>
+                {:else}
+                  <div class="case-stage" id="sweep-{card.label}">
+                    <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
+                      {@render sweepPanel(card.items[card.slots[0]])}
+                      {#snippet alternate()}
+                        {@render sweepPanel(card.items[card.slots[1]])}
+                      {/snippet}
+                    </AsciiSweep>
+                  </div>
+                {/if}
               </section>
             {/each}
           </div>
@@ -695,6 +706,8 @@
   .case-stage :global(.case-sweep) { position: absolute !important; inset: 0; width: 100%; height: 100%; }
   .case-stage :global(.case-sweep > div) { background-color: var(--background) !important; }
   .case-panel { width: 100%; min-width: 0; }
+  .case-mobile-items { display: flex; flex-direction: column; gap: 1rem; }
+  .case-mobile-items .case-panel + .case-panel { padding-top: 1rem; border-top: 1px solid var(--border); }
   .case-panel h3 { margin: 0 0 .5rem; }
   .case-panel p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
   .case-overline {
