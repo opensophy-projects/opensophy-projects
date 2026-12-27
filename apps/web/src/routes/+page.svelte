@@ -6,7 +6,7 @@
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import CardSection from "$lib/components/ui-registry/CardSection.svelte";
-  import AsciiWipe from "$lib/components/ui-registry/AsciiWipe.svelte";
+  import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
   // ─── Порядок загрузки hero ────────────────────────────────────
@@ -166,23 +166,46 @@
 
   // ─── Переключаемые карточки в кейсах ──────────────────────────
   type SweepItem = { title: string; description: string };
-  type SweepCard = { label: string; items: SweepItem[]; index: number; last: number };
+  type SweepCard = {
+    label: string;
+    items: SweepItem[];
+    slots: [number, number];
+    side: 0 | 1;
+    busy: boolean;
+    last: number;
+  };
 
   const sweeps = $state<SweepCard[]>([
-    { label: "Как я работаю", items: workSteps, index: 0, last: 0 },
-    { label: "Почему выбирают Opensophy", items: workBenefits, index: 0, last: 0 },
+    { label: "Как я работаю", items: workSteps, slots: [0, 1], side: 0, busy: false, last: 0 },
+    { label: "Почему выбирают Opensophy", items: workBenefits, slots: [0, 1], side: 0, busy: false, last: 0 },
   ]);
 
   function swipe(card: SweepCard, step: 1 | -1) {
-    card.index = (card.index + step + card.items.length) % card.items.length;
+    if (card.busy) return;
+
+    const hiddenSide = (1 - card.side) as 0 | 1;
+    const nextIndex = (card.slots[card.side] + step + card.items.length) % card.items.length;
+
+    card.busy = true;
     card.last = Date.now();
+    card.slots[hiddenSide] = nextIndex;
+
+    // Сначала скрытая панель получает новое содержимое, затем запускается свайп
+    window.setTimeout(() => {
+      card.side = hiddenSide;
+    }, 650);
+
+    window.setTimeout(() => {
+      card.busy = false;
+      card.last = Date.now();
+    }, 1900);
   }
 
   onMount(() => {
     for (const card of sweeps) card.last = Date.now();
     const timer = window.setInterval(() => {
       for (const card of sweeps) {
-        if (Date.now() - card.last >= 6000) swipe(card, 1);
+        if (!card.busy && Date.now() - card.last >= 6000) swipe(card, 1);
       }
     }, 500);
     return () => window.clearInterval(timer);
@@ -319,6 +342,7 @@
                     class="case-arrow"
                     aria-label="{card.label}: назад"
                     aria-controls="sweep-{card.label}"
+                    disabled={card.busy}
                     onclick={() => swipe(card, -1)}
                   >‹</button>
                   <button
@@ -326,18 +350,17 @@
                     class="case-arrow"
                     aria-label="{card.label}: вперёд"
                     aria-controls="sweep-{card.label}"
+                    disabled={card.busy}
                     onclick={() => swipe(card, 1)}
                   >›</button>
                 </div>
                 <div class="case-stage" id="sweep-{card.label}">
-                  <AsciiWipe index={card.index}>
-                    {#snippet panel(i: number)}
-                      <div class="case-panel">
-                        <h3>{card.items[i].title}</h3>
-                        <p>{card.items[i].description}</p>
-                      </div>
+                  <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
+                    {@render sweepPanel(card.items[card.slots[0]])}
+                    {#snippet alternate()}
+                      {@render sweepPanel(card.items[card.slots[1]])}
                     {/snippet}
-                  </AsciiWipe>
+                  </AsciiSweep>
                 </div>
               </section>
             {/each}
@@ -358,6 +381,13 @@
     </div>
   </section>
 </main>
+
+{#snippet sweepPanel(item: SweepItem)}
+  <div class="case-panel">
+    <h3>{item.title}</h3>
+    <p>{item.description}</p>
+  </div>
+{/snippet}
 
 {#snippet sponsorFace(s: Sponsor)}
   {#if s.logo}
@@ -711,6 +741,9 @@
   .case-arrow:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
   .case-swipe { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
   .case-stage { position: relative; flex: 1; min-height: 8rem; min-width: 0; overflow: hidden; }
+  .case-arrow:disabled { opacity: .45; cursor: wait; }
+  .case-stage :global(.case-sweep) { position: absolute !important; inset: 0; width: 100%; height: 100%; }
+  .case-stage :global(.case-sweep > div) { background-color: var(--background) !important; }
   .case-panel { width: 100%; min-width: 0; }
   .case-panel h3 { margin: 0 0 .5rem; }
   .case-panel p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
