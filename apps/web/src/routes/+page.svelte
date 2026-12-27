@@ -6,6 +6,7 @@
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import CardSection from "$lib/components/ui-registry/CardSection.svelte";
+  import AsciiWipe from "$lib/components/ui-registry/AsciiWipe.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
   // ─── Порядок загрузки hero ────────────────────────────────────
@@ -329,12 +330,14 @@
                   >›</button>
                 </div>
                 <div class="case-stage" id="sweep-{card.label}">
-                  {#key card.index}
-                    <div class="case-panel">
-                      <h3>{card.items[card.index].title}</h3>
-                      <p>{card.items[card.index].description}</p>
-                    </div>
-                  {/key}
+                  <AsciiWipe index={card.index}>
+                    {#snippet panel(i: number)}
+                      <div class="case-panel">
+                        <h3>{card.items[i].title}</h3>
+                        <p>{card.items[i].description}</p>
+                      </div>
+                    {/snippet}
+                  </AsciiWipe>
                 </div>
               </section>
             {/each}
@@ -708,14 +711,7 @@
   .case-arrow:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
   .case-swipe { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
   .case-stage { position: relative; flex: 1; min-height: 8rem; min-width: 0; overflow: hidden; }
-  .case-panel { width: 100%; min-width: 0; animation: case-wipe .5s ease-out; }
-  @keyframes case-wipe {
-    from { clip-path: inset(0 100% 0 0); }
-    to { clip-path: inset(0 0 0 0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .case-panel { animation: none; }
-  }
+  .case-panel { width: 100%; min-width: 0; }
   .case-panel h3 { margin: 0 0 .5rem; }
   .case-panel p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
   .case-overline {
