@@ -300,7 +300,7 @@
 
   <!-- Sponsors Section -->
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
-    <p class="section-overline"><Badge variant="default">Мне доверяют партнёры</Badge></p>
+    <p class="section-overline"><Badge variant="default">Мне доверяют</Badge></p>
     <div class="sponsors-wrap" bind:this={sponsorsEl}>
       <div class="sponsors-measure" bind:this={measureEl} aria-hidden="true" inert>
         {#each sponsors as s (s.name)}
