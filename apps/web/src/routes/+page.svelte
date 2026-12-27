@@ -888,6 +888,12 @@
     --hl-accent: #f43f5e;
   }
 
+  /* Enlarge the security illustration inside its canvas without changing card geometry. */
+  .component-visual-shield :global(svg) {
+    transform: scale(1.38);
+    transform-origin: center;
+  }
+
   .component-copy {
     width: 100%;
     min-width: 0;
