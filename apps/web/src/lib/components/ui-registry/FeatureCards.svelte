@@ -75,9 +75,10 @@
 	<div class={cn('grid grid-cols-1 sm:grid-cols-2', separate ? 'gap-4' : 'gap-2')}>
 		{#each cards as card (card.title)}
 			<div
-				class="inset-shadow relative overflow-hidden rounded-lg bg-background-inset p-1.5"
+				class="inset-shadow relative isolate overflow-hidden rounded-xl bg-background-inset p-1.5"
+				style="background-color: var(--background-inset);"
 			>
-				<article class={cn('grid h-full content-start gap-3 rounded-md bg-background p-4 card sm:gap-4 sm:p-6', separate ? 'min-h-44' : 'min-h-54 sm:min-h-72')}>
+				<article class={cn('grid h-full content-start gap-3 rounded-lg border p-4 card sm:gap-4 sm:p-6', separate ? 'min-h-44' : 'min-h-54 sm:min-h-72')} style="background-color: var(--background); border-color: var(--border);">
 					<div class="flex items-center gap-3">
 						<div
 							class="inset-shadow grid size-9 shrink-0 place-items-center rounded-sm bg-background-inset text-accent"
