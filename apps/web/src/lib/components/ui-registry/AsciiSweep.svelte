@@ -298,6 +298,7 @@ uniform float uTime;
 uniform float uLod;
 uniform float uActive;
 uniform float uMaxX;
+uniform float uGlyphsOnly;
 
 #define S(a, b, t) smoothstep(a, b, t)
 
@@ -403,6 +404,8 @@ void main () {
   // Cover wherever either panel has ink, so the live DOM never shows through
   // mid-sweep and the two panels never appear stacked.
   float alpha = max(rawFrom.a, rawTo.a);
+  vec3 mark = uInk;
+  float markAlpha = 0.0;
 
   vec2 cellTexUv = vec2(cellUv.x, 1.0 - cellUv.y);
 
@@ -432,6 +435,7 @@ void main () {
     edge = clamp(edge / (5.0 * 0.16), 0.0, 1.0);
     float haze = edge * aura * clamp(uGlow, 0.0, 2.0) * 0.5;
     base += uInk * haze * (0.55 + 0.85 * uAdditive);
+    markAlpha = haze * 0.8;
     alpha = max(alpha, haze * 0.8);
   }
 
@@ -505,6 +509,15 @@ void main () {
     base = mix(base, uBg, clamp(uFade, 0.0, 1.0) * ascii * (1.0 - on));
     base = mix(mix(base, glyphColor, lit), base + glyphColor * lit, uAdditive);
     alpha = max(alpha, lit);
+    if (lit > 0.0) mark = glyphColor;
+    markAlpha = max(markAlpha, lit);
+  }
+
+  // Только символы: сам текст показывает живой DOM
+  if (uGlyphsOnly > 0.5) {
+    float a = clamp(markAlpha, 0.0, 1.0) * uActive;
+    outColor = vec4(clamp(mark, 0.0, 1.0) * a, a);
+    return;
   }
 
   base = clamp(base, 0.0, 1.0);
@@ -1239,6 +1252,8 @@ function initializeAsciiSweep(
   function syncBacking() {
     let resolved: [number, number, number] | null = null;
     let resolvedCss: string | null = null;
+    const previous = states.map((entry) => entry.content.style.backgroundColor);
+    for (const entry of states) entry.content.style.backgroundColor = "";
     if (config.background && config.background !== "auto") {
       resolved = parseColor(config.background);
       if (resolved) resolvedCss = config.background;
@@ -1262,6 +1277,9 @@ function initializeAsciiSweep(
     backingLum =
       0.299 * backingRgb[0] + 0.587 * backingRgb[1] + 0.114 * backingRgb[2];
     backgroundCss = resolvedCss ?? "#ffffff";
+    states.forEach((entry, i) => {
+      if (previous[i]) entry.content.style.backgroundColor = backgroundCss;
+    });
     inkRgb = parseColor(config.color) ?? [0.29, 0.87, 0.5];
   }
 
@@ -1387,6 +1405,7 @@ function initializeAsciiSweep(
     gl!.uniform1f(uniforms.uTime, now / 1000);
     gl!.uniform1f(uniforms.uActive, active);
     gl!.uniform1f(uniforms.uMaxX, contentMaxX);
+    gl!.uniform1f(uniforms.uGlyphsOnly, htmlInCanvas || controlled() ? 0 : 1);
 
     gl!.bindFramebuffer(gl!.FRAMEBUFFER, null);
     gl!.viewport(0, 0, output.width, output.height);
@@ -1415,6 +1434,22 @@ function initializeAsciiSweep(
   /** Exact inverse of ease(), used to re-anchor the clock mid sweep. */
   function easeInverse(p: number): number {
     return 1 - Math.cbrt(1 - Math.min(Math.max(p, 0), 1));
+  }
+
+  // Старый и новый текст обрезаются по фронту волны и не накладываются друг на друга
+  function applyReveal() {
+    if (htmlInCanvas) return;
+    for (const entry of states) entry.content.style.clipPath = "";
+    if (!sweeping) return;
+    const band = Math.min(Math.max(config.band, 0.02), 1);
+    const travel = 1 + band * (1 + Math.max(config.trail, 0)) + Math.max(config.turbulence, 0) * band;
+    const head = progress * travel;
+    const percent = (value: number) => `${Math.min(1, Math.max(0, value)) * 100}%`;
+    const shown = percent(1 - (head - band * 0.75));
+    const hidden = percent(head - band * 0.15);
+    const reversed = Math.cos((sweepAngle * Math.PI) / 180) < 0;
+    states[toSlot].content.style.clipPath = reversed ? `inset(0 0 0 ${shown})` : `inset(0 ${shown} 0 0)`;
+    states[fromSlot].content.style.clipPath = reversed ? `inset(0 ${hidden} 0 0)` : `inset(0 0 0 ${hidden})`;
   }
 
   function frame(now: number) {
@@ -1475,6 +1510,7 @@ function initializeAsciiSweep(
     }
     lastFrame = now;
 
+    applyReveal();
     render(now);
 
     if (!sweeping && !fadingOut) {
@@ -1545,6 +1581,7 @@ function initializeAsciiSweep(
     // Raise the destination panel now. Both panels are always captured, so the
     // textures for either side of the sweep are already valid.
     applyStacking(currentSlot);
+    applyReveal();
     requestCapture(true);
     config.onSweepStart?.(target);
     start();
@@ -1557,15 +1594,33 @@ function initializeAsciiSweep(
   motionQuery.addEventListener("change", onMotionChange);
 
   let themeTimer = 0;
-  function onThemeShift() {
+  const themeKey = () => `${backgroundCss}|${getComputedStyle(states[0].content).color}`;
+  let lastTheme = themeKey();
+
+  function refreshTheme() {
     syncBacking();
+    const key = themeKey();
+    if (key === lastTheme) return;
+    lastTheme = key;
+    if (sweeping) config.onSweepEnd?.(currentSlot);
+    sweeping = false;
+    fadingOut = false;
+    settleFrames = 0;
+    active = 0;
+    applyReveal();
+    gl!.clearColor(0, 0, 0, 0);
+    gl!.clear(gl!.COLOR_BUFFER_BIT);
+    for (const entry of states) {
+      if (htmlInCanvas) entry.paintable.requestPaint?.();
+      else captureFallback(entry);
+    }
     start();
+  }
+
+  function onThemeShift() {
+    refreshTheme();
     window.clearTimeout(themeTimer);
-    themeTimer = window.setTimeout(() => {
-      syncBacking();
-      requestCapture();
-      start();
-    }, 300);
+    themeTimer = window.setTimeout(refreshTheme, 300);
   }
 
   const themeObserver = new MutationObserver(onThemeShift);

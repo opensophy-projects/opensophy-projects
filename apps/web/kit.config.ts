@@ -334,6 +334,7 @@ const config: Config = {
 		vitePreprocess()
 	],
 
+	// Keep the legacy alias until all existing imports are migrated to #lib.
 	alias: { '$lib': './src/lib' },
 	adapter: adapter({
 		pages: 'build',
