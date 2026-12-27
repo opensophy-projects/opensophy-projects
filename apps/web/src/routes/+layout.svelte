@@ -32,7 +32,7 @@
 
 	const siteName = siteConfig.name;
 	const authorName = siteConfig.author;
-	const homeTitle = `${siteConfig.name} — Мастерская DevSecOps`;
+	const homeTitle = `${siteConfig.name} — О проекте, DevSecOps и IT-кейсах`;
 	const homeDescription = siteConfig.description;
 	const homeKeywords = siteConfig.keywords.slice(0, 24).join(', ');
 	const sharedOgImage = new URL(siteConfig.ogImage, siteOrigin).href;
@@ -156,7 +156,7 @@
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={sharedOgImage} />
-		<meta property="og:image:alt" content="Opensophy — Мастерская DevSecOps" />
+		<meta property="og:image:alt" content="Opensophy — о проекте, DevSecOps и IT-кейсах" />
 		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
