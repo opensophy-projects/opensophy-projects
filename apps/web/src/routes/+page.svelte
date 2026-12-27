@@ -1,6 +1,4 @@
-from pathlib import Path
-
-source = r'''<script lang="ts">
+<script lang="ts">
   import { onMount, type Component } from "svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
@@ -1048,8 +1046,3 @@ source = r'''<script lang="ts">
   }
   .services-action-primary { border-color: transparent; background: var(--accent); color: #fff; }
 </style>
-'''
-
-path = Path("/mnt/data/opensophy-fixed.svelte")
-path.write_text(source, encoding="utf-8")
-print(f"Готово: {path.name} ({len(source):,} символов)")
