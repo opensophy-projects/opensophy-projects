@@ -70,7 +70,7 @@
       grid-row: 4;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 800px) {
       .services-grid {
         grid-template-columns: 1fr;
       }
@@ -397,7 +397,7 @@
       justify-content: center;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 800px) {
       .card-automation .card-inner {
         flex-direction: column;
       }
@@ -877,7 +877,7 @@
   .cases-grid .card-automation .visual-area { width: 58%; }
   .cases-grid .card-automation .auto-visual { justify-content: center; padding: 1.5rem 1.75rem; gap: 0.6rem; }
   .cases-grid .card-automation .auto-item { min-height: 2.35rem; font-size: 0.76rem; }
-  @media (max-width: 600px) {
+  @media (max-width: 800px) {
     .cases-grid .case-half, .cases-grid .case-wide { grid-column: 1; }
     .cases-grid .case-visual { height: 15rem; }
     .cases-grid .card-automation .visual-area { width: 100%; height: 14rem; }
