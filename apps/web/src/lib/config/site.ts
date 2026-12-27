@@ -11,21 +11,25 @@ export const siteConfig = {
 	url: 'https://opensophy.com',
 	/** Default SEO description for the homepage. */
 	description:
-		'Opensophy — независимый IT-проект и мастерская DevSecOps. Здесь представлены проекты и практические кейсы в области кибербезопасности, аудита веб-приложений, автоматизации инфраструктуры, разработки цифровых продуктов и open-source инструментов.',
+		'Opensophy — мастерская DevSecOps. Разрабатываем и внедряем DevSecOps-культуру: объединяем разработку, эксплуатацию и информационную безопасность, автоматизируем процессы поставки ПО, встраиваем практики AppSec и помогаем командам создавать безопасные и надёжные цифровые продукты.',
 	/** Fallback SEO description used on content pages without a frontmatter description. */
 	fallbackDescription:
-		'Opensophy — независимая IT-мастерская: проекты, портфолио и практические кейсы по DevSecOps, кибербезопасности, аудиту приложений, автоматизации процессов, веб-разработке и open-source инструментам.',
+		'Opensophy — мастерская DevSecOps. Разработка и внедрение DevSecOps-культуры, автоматизация CI/CD, безопасность приложений и инфраструктуры, AppSec, аудит и open-source инструменты для надёжной разработки и эксплуатации ПО.',
 	/** Author shown in metadata and structured data. */
 	author: 'opensophy',
 	/** Primary SEO keywords for indexing and discovery. */
 	keywords: [
 		'opensophy',
 		'О Opensophy',
-		'Opensophy проекты',
-		'Opensophy портфолио',
+		'мастерская DevSecOps',
+		'внедрение DevSecOps-культуры',
+		'разработка DevSecOps-процессов',
+		'DevSecOps культура',
+		'безопасная разработка ПО',
+		'AppSec',
+		'автоматизация CI/CD',
 		'проекты в области DevSecOps',
 		'кейсы кибербезопасности',
-		'практические IT-проекты',
 		'разработка и автоматизация инфраструктуры',
 		'opensophy - открытая философия',
 		'открытая философия',
