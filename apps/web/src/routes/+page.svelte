@@ -3,17 +3,9 @@
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
-  import ShieldInfinity from "$lib/components/ui-registry/ShieldInfinity.svelte";
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
-  import Terminal from "$lib/components/ui-registry/Terminal.svelte";
-  import Radar from "$lib/components/ui-registry/Radar.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import Svelosophy from "$lib/components/ui-registry/Svelosophy.svelte";
   import CardSection from "$lib/components/ui-registry/CardSection.svelte";
-  import FeatureCards from "$lib/components/ui-registry/FeatureCards.svelte";
-  import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
-  import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
-  import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
   // ─── Порядок загрузки hero ────────────────────────────────────
@@ -172,50 +164,24 @@
   ];
 
   // ─── Переключаемые карточки в кейсах ──────────────────────────
-  // Индекс активной панели переключается только после подготовки скрытой панели.
   type SweepItem = { title: string; description: string };
-  type SweepCard = {
-    label: string;
-    items: SweepItem[];
-    slots: [number, number];
-    side: 0 | 1;
-    busy: boolean;
-    last: number;
-  };
+  type SweepCard = { label: string; items: SweepItem[]; index: number; last: number };
 
   const sweeps = $state<SweepCard[]>([
-    { label: "Как я работаю", items: workSteps, slots: [0, 1], side: 0, busy: false, last: 0 },
-    { label: "Почему выбирают Opensophy", items: workBenefits, slots: [0, 1], side: 0, busy: false, last: 0 },
+    { label: "Как я работаю", items: workSteps, index: 0, last: 0 },
+    { label: "Почему выбирают Opensophy", items: workBenefits, index: 0, last: 0 },
   ]);
 
   function swipe(card: SweepCard, step: 1 | -1) {
-    if (card.busy) return;
-
-    const hiddenSide = (1 - card.side) as 0 | 1;
-    const currentIndex = card.slots[card.side];
-    const nextIndex = (currentIndex + step + card.items.length) % card.items.length;
-
-    card.busy = true;
+    card.index = (card.index + step + card.items.length) % card.items.length;
     card.last = Date.now();
-    card.slots[hiddenSide] = nextIndex;
-
-    // Сначала AsciiSweep получает новое содержимое скрытой панели,
-    // затем меняем активную сторону после завершения подготовки.
-    window.setTimeout(() => {
-      card.side = hiddenSide;
-    }, 650);
-
-    window.setTimeout(() => {
-      card.busy = false;
-      card.last = Date.now();
-    }, 1900);
   }
 
   onMount(() => {
     for (const card of sweeps) card.last = Date.now();
     const timer = window.setInterval(() => {
       for (const card of sweeps) {
-        if (!card.busy && Date.now() - card.last >= 6000) swipe(card, 1);
+        if (Date.now() - card.last >= 6000) swipe(card, 1);
       }
     }, 500);
     return () => window.clearInterval(timer);
@@ -320,68 +286,6 @@
     </div>
   </section>
 
-  <section class="component-showcase" aria-label="О проекте">
-    <h2 class="section-overline"><Badge variant="accent">О Opensophy</Badge></h2>
-    <div class="component-grid">
-      <article class="component-cell">
-        <div class="component-visual component-visual-shield">
-          <ShieldInfinity accent="#f43f5e" width="100%" />
-        </div>
-        <div class="component-copy">
-          <h3>Автоматизирую защиту бизнеса</h3>
-          <p><span class="text-strong">Настраиваю системы так, чтобы они автоматически проверяли код и конфигурации</span> <span class="text-accent">на каждом этапе разработки и поставки.</span> Применяю методы машинного обучения для выявления новых угроз и автоматизации защитных реакций.</p>
-        </div>
-      </article>
-      <article class="component-cell">
-        <div class="component-visual component-visual-phosphor">
-          <Phosphor accent="#f43f5e" width="100%" showControls={false} />
-        </div>
-        <div class="component-copy">
-          <h3>Автоматизирую повторяющиеся задачи</h3>
-          <p><span class="text-strong">Настраиваю автоматическую выгрузку отчётов, рассылку уведомлений и проверку данных:</span> <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а я смогу сосредоточиться на задачах, требующих экспертного внимания.</p>
-        </div>
-      </article>
-      <article class="component-cell">
-        <div class="component-visual component-visual-svelosophy">
-          <Svelosophy width="100%" />
-        </div>
-        <div class="component-copy">
-          <h3>Проектирую современные интерфейсы</h3>
-          <p><span class="text-strong">Создаю удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Использую готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span></p>
-        </div>
-      </article>
-      <article class="component-cell">
-        <div class="component-visual component-visual-terminal">
-          <Terminal accent="#f43f5e" width="100%" showControls={false} />
-        </div>
-        <div class="component-copy">
-          <h3>Разрабатываю продукты и решаю технические проблемы</h3>
-          <p><span class="text-strong">Разрабатываю платформы и внутренние инструменты, настраиваю серверы и устраняю сбои.</span> Если система тормозит или не запускается — <span class="text-accent">найду причину и налажу работу.</span></p>
-        </div>
-      </article>
-      <article class="component-cell">
-        <div class="component-visual component-visual-radar"><Radar scope="self" /></div>
-        <div class="component-copy">
-          <h3>Нахожу уязвимости и помогаю снижать риски</h3>
-          <p><span class="text-strong">Провожу технический и процессный аудит вашей инфраструктуры и процессов,</span> <span class="text-accent">чтобы обнаружить слабые места и помочь устранить их до того, как они приведут к инцидентам или проблемам с требованиями.</span></p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <NeumorphicCard variant="inset" background="var(--accent)" radius={0} padding={0} class="accent-section">
-    <GlowHorizon variant="bottom" opacity={0.28} colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, white)", "white"]} />
-    <GlowHorizon variant="top" opacity={0.22} colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, black)", "black"]} />
-    <section class="work-content" aria-labelledby="work-heading">
-      <h2 id="work-heading" class="section-overline"><Badge variant="default">Как я работаю</Badge></h2>
-      <FeatureCards cards={workSteps} separate class="work-features" />
-      <section class="benefits-content" aria-labelledby="benefits-heading">
-        <h2 id="benefits-heading" class="section-overline"><Badge variant="default">Почему выбирают Opensophy</Badge></h2>
-        <FeatureCards cards={workBenefits} separate class="work-features" />
-      </section>
-    </section>
-  </NeumorphicCard>
-
   <section class="cases-section" aria-labelledby="cases-heading">
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Мои кейсы</Badge></h2>
     <div class="cases-layout">
@@ -414,7 +318,6 @@
                     class="case-arrow"
                     aria-label="{card.label}: назад"
                     aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
                     onclick={() => swipe(card, -1)}
                   >‹</button>
                   <button
@@ -422,17 +325,16 @@
                     class="case-arrow"
                     aria-label="{card.label}: вперёд"
                     aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
                     onclick={() => swipe(card, 1)}
                   >›</button>
                 </div>
                 <div class="case-stage" id="sweep-{card.label}">
-                  <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
-                    {@render sweepPanel(card.items[card.slots[0]])}
-                    {#snippet alternate()}
-                      {@render sweepPanel(card.items[card.slots[1]])}
-                    {/snippet}
-                  </AsciiSweep>
+                  {#key card.index}
+                    <div class="case-panel">
+                      <h3>{card.items[card.index].title}</h3>
+                      <p>{card.items[card.index].description}</p>
+                    </div>
+                  {/key}
                 </div>
               </section>
             {/each}
@@ -453,13 +355,6 @@
     </div>
   </section>
 </main>
-
-{#snippet sweepPanel(item: SweepItem)}
-  <div class="case-panel">
-    <h3>{item.title}</h3>
-    <p>{item.description}</p>
-  </div>
-{/snippet}
 
 {#snippet sponsorFace(s: Sponsor)}
   {#if s.logo}
@@ -734,117 +629,6 @@
     transform: translate(-50%, 0);
   }
 
-  /* ─── Component showcase ─────────────────────────────────── */
-  .component-showcase {
-    width: 100%;
-    max-width: none;
-    margin: 0 auto;
-    padding: .5rem clamp(1rem, 2.2vw, 2.5rem) clamp(3rem, 6vw, 6rem);
-    box-sizing: border-box;
-  }
-  .component-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    align-items: start;
-    gap: 2.5rem clamp(1rem, 1.8vw, 2rem);
-    width: 100%;
-    max-width: 110rem;
-    margin-inline: auto;
-  }
-  .component-cell { display: flex; flex-direction: column; align-items: center; min-width: 0; gap: 1.25rem; }
-  .component-visual {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    max-width: 24rem;
-    aspect-ratio: 1 / 1;
-    min-width: 0;
-    min-height: 0;
-    position: relative;
-  }
-  .component-visual :global(.hl-wrap) {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-  }
-  .component-visual :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-  }
-  .component-visual-radar {
-    --hl-ink: var(--foreground);
-    --hl-surface: var(--background);
-    --hl-rim: var(--accent);
-    --hl-accent: #f43f5e;
-  }
-  .component-copy { width: 100%; min-width: 0; text-align: left; overflow-wrap: anywhere; }
-  .component-copy h3 {
-    margin: 0 0 .75rem;
-    color: var(--foreground);
-    font-size: 1.25rem;
-    font-weight: 600;
-    line-height: 1.35;
-    letter-spacing: -.025em;
-  }
-  .component-copy p {
-    margin: 0;
-    color: var(--foreground-muted);
-    font-size: 1.125rem;
-    font-weight: 500;
-    line-height: 1.6;
-    letter-spacing: -.02em;
-  }
-  .component-copy .text-strong { color: var(--foreground); }
-  .component-copy .text-accent { color: var(--accent); }
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .component-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .component-cell { grid-column: span 2; }
-    .component-cell:last-child { grid-column: 2 / span 2; }
-  }
-  @media (max-width: 767px) {
-    .component-showcase { padding-inline: 1rem; }
-    .component-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .component-copy { max-width: 38rem; margin-inline: auto; }
-  }
-
-  :global(.accent-section) {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    width: 100%;
-    min-height: 0;
-    height: auto;
-    flex: none;
-    display: block;
-  }
-  .work-content {
-    position: relative;
-    z-index: 1;
-    width: min(100%, 76rem);
-    min-width: 0;
-    margin-inline: auto;
-    box-sizing: border-box;
-    padding: clamp(2.5rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem) 2rem;
-  }
-  .work-content :global(.work-features) { margin-top: 2rem; }
-  @media (min-width: 768px) {
-    .work-content :global(.work-features > .grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 767px) {
-    .work-content :global(.work-features > .grid) { grid-template-columns: 1fr; }
-  }
-  .benefits-content { margin-top: clamp(2.5rem, 5vw, 4rem); }
-
   .cases-section {
     width: 100%;
     min-width: 0;
@@ -921,13 +705,17 @@
     transition: border-color 150ms ease, background 150ms ease, opacity 150ms ease;
   }
   .case-arrow:hover:not(:disabled) { border-color: var(--accent); }
-  .case-arrow:disabled { opacity: .45; cursor: wait; }
   .case-arrow:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
   .case-swipe { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
   .case-stage { position: relative; flex: 1; min-height: 8rem; min-width: 0; overflow: hidden; }
-  .case-stage :global(.case-sweep) { position: absolute !important; inset: 0; width: 100%; height: 100%; }
-  .case-stage :global(.case-sweep > div) { background-color: var(--background) !important; }
-  .case-panel { width: 100%; min-width: 0; }
+  .case-panel { width: 100%; min-width: 0; animation: case-wipe .5s ease-out; }
+  @keyframes case-wipe {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .case-panel { animation: none; }
+  }
   .case-panel h3 { margin: 0 0 .5rem; }
   .case-panel p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
   .case-overline {
