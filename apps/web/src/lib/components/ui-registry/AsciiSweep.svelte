@@ -793,11 +793,33 @@ function paintFallbackText(
     ctx.letterSpacing =
       style.letterSpacing === "normal" ? "0px" : style.letterSpacing;
   }
-  // Every word is drawn where the browser actually laid it out. Splitting a
-  // paragraph into lines by estimate breaks words apart mid-sweep.
-  ctx.textAlign = "left";
-  ctx.direction = style.direction === "rtl" ? "rtl" : "ltr";
-  if (ctx.direction === "rtl") ctx.textAlign = "right";
+  const textAlign: CanvasTextAlign =
+    style.textAlign === "center" ||
+    style.textAlign === "right" ||
+    style.textAlign === "start" ||
+    style.textAlign === "end"
+      ? style.textAlign
+      : "left";
+  const direction: CanvasDirection = style.direction === "rtl" ? "rtl" : "ltr";
+  ctx.textAlign = textAlign;
+  ctx.direction = direction;
+
+  const whiteSpace = style.whiteSpace;
+  const preservesNewlines =
+    whiteSpace === "pre" ||
+    whiteSpace === "pre-wrap" ||
+    whiteSpace === "pre-line" ||
+    whiteSpace === "break-spaces";
+  const preservesSpaces = preservesNewlines && whiteSpace !== "pre-line";
+
+  const anchor =
+    textAlign === "center"
+      ? 0.5
+      : textAlign === "right" ||
+          (textAlign === "end" && direction === "ltr") ||
+          (textAlign === "start" && direction === "rtl")
+        ? 1
+        : 0;
 
   function transform(text: string): string {
     if (style.textTransform === "uppercase") return text.toUpperCase();
@@ -805,50 +827,71 @@ function paintFallbackText(
     return text;
   }
 
-  const range = document.createRange();
-
-  function measureRange(node: Node, start: number, end: number): DOMRect[] {
-    range.setStart(node, start);
-    range.setEnd(node, end);
-    return Array.from(range.getClientRects()).filter((rect) => rect.width > 0);
-  }
-
-  function draw(text: string, rect: DOMRect) {
-    if (
-      rect.right <= rootRect.left ||
-      rect.left >= rootRect.right ||
-      rect.bottom <= rootRect.top ||
-      rect.top >= rootRect.bottom
-    ) return;
-    const x = (ctx.direction === "rtl" ? rect.right : rect.left) - rootRect.left;
-    const metrics = ctx.measureText(text);
-    const ascent = metrics.fontBoundingBoxAscent ?? 0;
-    const descent = metrics.fontBoundingBoxDescent ?? 0;
-    const y =
-      ascent > 0
-        ? rect.top - rootRect.top + (rect.height - ascent - descent) / 2 + ascent
-        : rect.bottom - rootRect.top - rect.height * 0.2;
-    ctx.fillText(text, x, y, Math.max(rect.width, 1));
+  function drawAcrossRects(text: string, rects: DOMRect[]) {
+    const visible = rects.filter(
+      (rect) =>
+        rect.right > rootRect.left &&
+        rect.left < rootRect.right &&
+        rect.bottom > rootRect.top &&
+        rect.top < rootRect.bottom,
+    );
+    if (visible.length === 0) return;
+    const totalWidth = visible.reduce((sum, rect) => sum + rect.width, 0);
+    let offset = 0;
+    for (let index = 0; index < visible.length; index++) {
+      const rect = visible[index];
+      const remaining = text.length - offset;
+      if (remaining <= 0) break;
+      const count =
+        index === visible.length - 1
+          ? remaining
+          : Math.min(
+              remaining,
+              Math.max(1, Math.round((text.length * rect.width) / totalWidth)),
+            );
+      const slice = text.slice(offset, offset + count);
+      offset += count;
+      const line = preservesSpaces ? slice : slice.trim();
+      if (!line.trim()) continue;
+      const x = rect.left - rootRect.left + rect.width * anchor;
+      const metrics = ctx.measureText(line);
+      const ascent = metrics.fontBoundingBoxAscent ?? 0;
+      const descent = metrics.fontBoundingBoxDescent ?? 0;
+      const y =
+        ascent > 0
+          ? rect.top -
+            rootRect.top +
+            (rect.height - ascent - descent) / 2 +
+            ascent
+          : rect.bottom - rootRect.top - rect.height * 0.2;
+      ctx.fillText(line, x, y, Math.max(rect.width, 1));
+    }
   }
 
   for (const node of textNodes) {
-    for (const match of (node.textContent ?? "").matchAll(/\S+/g)) {
-      const word = match[0];
-      const start = match.index;
-      const rects = measureRange(node, start, start + word.length);
-      if (rects.length === 1) {
-        draw(transform(word), rects[0]);
-        continue;
+    const raw = node.textContent ?? "";
+    const range = document.createRange();
+
+    if (preservesNewlines) {
+      let position = 0;
+      for (const part of raw.split("\n")) {
+        const start = position;
+        position += part.length + 1;
+        if (!part.trim()) continue;
+        range.setStart(node, start);
+        range.setEnd(node, start + part.length);
+        const text = transform(
+          preservesSpaces ? part : part.replace(/\s+/g, " ").trim(),
+        );
+        drawAcrossRects(text, Array.from(range.getClientRects()));
       }
-      // The browser wrapped inside the word (a hyphen or a very long word),
-      // so place it character by character.
-      let offset = start;
-      for (const char of word) {
-        const [rect] = measureRange(node, offset, offset + char.length);
-        offset += char.length;
-        if (rect) draw(transform(char), rect);
-      }
+      continue;
     }
+
+    const text = transform(raw.replace(/\s+/g, " ").trim());
+    if (!text) continue;
+    range.selectNodeContents(node);
+    drawAcrossRects(text, Array.from(range.getClientRects()));
   }
 }
 
@@ -1196,6 +1239,8 @@ function initializeAsciiSweep(
   function syncBacking() {
     let resolved: [number, number, number] | null = null;
     let resolvedCss: string | null = null;
+    const previous = states.map((entry) => entry.content.style.backgroundColor);
+    for (const entry of states) entry.content.style.backgroundColor = "";
     if (config.background && config.background !== "auto") {
       resolved = parseColor(config.background);
       if (resolved) resolvedCss = config.background;
@@ -1219,6 +1264,9 @@ function initializeAsciiSweep(
     backingLum =
       0.299 * backingRgb[0] + 0.587 * backingRgb[1] + 0.114 * backingRgb[2];
     backgroundCss = resolvedCss ?? "#ffffff";
+    states.forEach((entry, i) => {
+      if (previous[i]) entry.content.style.backgroundColor = backgroundCss;
+    });
     inkRgb = parseColor(config.color) ?? [0.29, 0.87, 0.5];
   }
 
@@ -1514,15 +1562,32 @@ function initializeAsciiSweep(
   motionQuery.addEventListener("change", onMotionChange);
 
   let themeTimer = 0;
-  function onThemeShift() {
+  const themeKey = () => `${backgroundCss}|${getComputedStyle(states[0].content).color}`;
+  let lastTheme = themeKey();
+
+  function refreshTheme() {
     syncBacking();
+    const key = themeKey();
+    if (key === lastTheme) return;
+    lastTheme = key;
+    if (sweeping) config.onSweepEnd?.(currentSlot);
+    sweeping = false;
+    fadingOut = false;
+    settleFrames = 0;
+    active = 0;
+    gl!.clearColor(0, 0, 0, 0);
+    gl!.clear(gl!.COLOR_BUFFER_BIT);
+    for (const entry of states) {
+      if (htmlInCanvas) entry.paintable.requestPaint?.();
+      else captureFallback(entry);
+    }
     start();
+  }
+
+  function onThemeShift() {
+    refreshTheme();
     window.clearTimeout(themeTimer);
-    themeTimer = window.setTimeout(() => {
-      syncBacking();
-      requestCapture();
-      start();
-    }, 300);
+    themeTimer = window.setTimeout(refreshTheme, 300);
   }
 
   const themeObserver = new MutationObserver(onThemeShift);
