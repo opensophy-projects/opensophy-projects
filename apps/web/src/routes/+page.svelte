@@ -246,10 +246,7 @@
     {/if}
 
     <div class="hero-inner">
-      <h1 class="hero-lead">
-        <span class="text-foreground">opensophy</span>
-        <span class="hero-lead-line text-accent">Мастерская DevSecOps</span>
-      </h1>
+      <h1 class="hero-lead text-foreground">opensophy</h1>
 
       <div class="hero-logo" bind:this={logoEl}>
         <picture class="hero-poster" class:hero-poster-hidden={logoLive}>
@@ -279,10 +276,7 @@
         {/if}
       </div>
 
-      <div class="services-actions hero-actions">
-        <button type="button" class="services-action services-action-primary" onclick={() => contactsState.open()}>Контакты</button>
-        <a class="services-action" href="/solutions">Услуги</a>
-      </div>
+      <p class="hero-lead hero-tagline text-accent">Мастерская DevSecOps</p>
     </div>
   </section>
 
@@ -319,7 +313,7 @@
         <article class="case-card">
           <div class="case-inner">
             <div class="case-art"><Phosphor accent="#f43f5e" width="100%" showControls={false} /></div>
-            <p class="case-overline">Автоматизация защиты и задач</p>
+            <p class="case-overline">DevSecOps</p>
             <h3>Автоматизирую защиту и рутину</h3>
             <p>Настраиваю автоматическую проверку кода и конфигураций на каждом этапе разработки и поставки, а машинное обучение помогает выявлять новые угрозы и реагировать на них. Отчёты, уведомления и проверки данных запускаю по расписанию.</p>
           </div>
@@ -488,15 +482,8 @@
     align-self: center;
   }
 
-  .hero-lead-line { display: block; }
-
-  .services-actions.hero-actions {
-    grid-column: 3;
-    grid-row: 1;
-    align-self: center;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
+  h1.hero-lead { color: var(--foreground); }
+  .hero-tagline { grid-column: 3; text-align: right; color: var(--accent); }
 
   .hero-logo {
     position: relative;
@@ -561,13 +548,7 @@
       justify-self: center;
       height: clamp(18rem, 88vw, 26rem);
     }
-    .services-actions.hero-actions {
-      grid-column: 1;
-      grid-row: auto;
-      align-self: auto;
-      justify-content: center;
-      margin-top: .5rem;
-    }
+    .hero-tagline { grid-column: 1; text-align: center; }
   }
 
   @media (max-width: 767px) {
@@ -580,7 +561,6 @@
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
-    .services-actions.hero-actions { display: none; }
   }
 
   /* ─── Sponsors ─────────────────────────────────────────────── */
@@ -863,7 +843,6 @@
     color: var(--foreground-muted);
     margin-bottom: 1rem;
   }
-  .services-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; justify-content: center; }
   .services-action {
     display: inline-flex;
     align-items: center;
