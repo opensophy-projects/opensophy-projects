@@ -863,14 +863,24 @@
   .cases-grid .case-chart { height: 13rem; padding: 1rem 1rem 1.5rem; }
   .case-chart-fade { width: 100%; height: 100%; mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent); }
   .cases-grid .case-logo { padding: 0.5rem 1rem 1rem; box-sizing: border-box; }
-  .cases-grid .case-logo, .cases-grid .case-visual { height: 13rem; }
+  .cases-grid .case-logo { height: 13rem; }
+  /* The WAF → NGFW graphic gets a taller canvas so the arcs use the full card width. */
+  .cases-grid .case-visual { height: 17rem; }
+  .cases-grid .case-visual .pt-arc-outer,
+  .cases-grid .case-visual .pt-arc-outer-accent { left: -1rem; right: -1rem; top: -1.5rem; }
+  .cases-grid .case-visual .pt-arc-inner,
+  .cases-grid .case-visual .pt-arc-inner-accent { left: 1.5rem; right: 1.5rem; top: 0.5rem; }
   .cases-grid .card-title { font-size: clamp(1.15rem, 2vw, 1.5rem); }
   .cases-grid .card-title.case-stat { font-size: clamp(1.6rem, 3.5vw, 2.5rem); }
   .cases-grid .card-desc { font-size: 1rem; }
-  .cases-grid .card-automation .card-inner { min-height: 16rem; }
+  .cases-grid .card-automation .card-inner { min-height: 17rem; }
+  .cases-grid .card-automation .visual-area { width: 58%; }
+  .cases-grid .card-automation .auto-visual { justify-content: center; padding: 1.5rem 1.75rem; gap: 0.6rem; }
+  .cases-grid .card-automation .auto-item { min-height: 2.35rem; font-size: 0.76rem; }
   @media (max-width: 600px) {
     .cases-grid .case-half, .cases-grid .case-wide { grid-column: 1; }
-    .cases-grid .card-automation .visual-area { height: 12rem; }
+    .cases-grid .case-visual { height: 15rem; }
+    .cases-grid .card-automation .visual-area { width: 100%; height: 14rem; }
   }
 
   @keyframes bookFloat {
