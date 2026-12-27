@@ -333,7 +333,7 @@
           <ShieldInfinity accent="#f43f5e" width="100%" />
         </div>
         <div class="component-copy">
-          <h3>Автоматизируем защиту бизнеса</h3>
+          <h3>Автоматизирую защиту бизнеса</h3>
           <p>
             <span class="text-strong">Настраиваем систему так, чтобы она сама проверяла код и настройки</span>
             <span class="text-accent">на каждом этапе.</span> Используем машинное обучение для обнаружения новых угроз и автоматического блокирования атак.
@@ -345,9 +345,9 @@
           <Phosphor accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h3>Автоматизируем повторяющиеся задачи</h3>
+          <h3>Автоматизирую повторяющиеся задачи</h3>
           <p>
-            <span class="text-strong">Автоматизируем выгрузку отчетов, рассылку уведомлений и проверку данных:</span>
+            <span class="text-strong">Настраиваю автоматическую выгрузку отчётов, рассылку уведомлений и проверку данных:</span>
             <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а я смогу сосредоточиться на задачах, требующих экспертного внимания.
           </p>
         </div>
@@ -357,9 +357,9 @@
           <Svelosophy width="100%" />
         </div>
         <div class="component-copy">
-          <h3>Проектируем современные интерфейсы</h3>
+          <h3>Проектирую современные интерфейсы</h3>
           <p>
-            <span class="text-strong">Создаём удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Используем готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
+            <span class="text-strong">Создаю удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Использую готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
           </p>
         </div>
       </article>
@@ -368,10 +368,10 @@
           <Terminal accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h3>Разрабатываем продукты и решаем технические проблемы</h3>
+          <h3>Разрабатываю продукты и решаю технические проблемы</h3>
           <p>
-            <span class="text-strong">Разрабатываем платформы и внутренние инструменты, настраиваем серверы и устраняем сбои.</span> Если система тормозит или не запускается —
-            <span class="text-accent">найдём причину и наладим работу.</span>
+            <span class="text-strong">Разрабатываю платформы и внутренние инструменты, настраиваю серверы и устраняю сбои.</span> Если система тормозит или не запускается —
+            <span class="text-accent">найду причину и налажу работу.</span>
           </p>
         </div>
       </article>
@@ -382,7 +382,7 @@
         <div class="component-copy">
           <h3>Выявляем уязвимости и устраняем риски</h3>
           <p>
-            <span class="text-strong">Проводим полный пассивный и процессный аудит вашей компании,</span>
+            <span class="text-strong">Провожу полный пассивный и процессный аудит вашей компании,</span>
             <span class="text-accent">выявляя уязвимости до того, как о них узнают хакеры или регуляторы.</span>
           </p>
         </div>
@@ -418,7 +418,7 @@
   </NeumorphicCard>
 
   <section class="cases-section" aria-labelledby="cases-heading">
-    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
+    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Мои кейсы</Badge></h2>
     <CardSection variant="cases" />
     <div class="cases-links">
       <a class="services-action cases-services" href="/solutions">Посмотреть услуги</a>
