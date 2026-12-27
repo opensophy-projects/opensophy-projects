@@ -246,8 +246,6 @@
     {/if}
 
     <div class="hero-inner">
-      <h1 class="hero-lead text-foreground">opensophy</h1>
-
       <div class="hero-logo" bind:this={logoEl}>
         <picture class="hero-poster" class:hero-poster-hidden={logoLive}>
           <source media="(max-width: 1023px)" srcset="/logo-ascii-narrow.webp" />
@@ -276,7 +274,6 @@
         {/if}
       </div>
 
-      <p class="hero-lead hero-tagline">Мастерская DevSecOps</p>
     </div>
   </section>
 
@@ -471,20 +468,6 @@
     mask-image: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, #000 100%);
   }
 
-  .hero-lead {
-    margin: 0;
-    font-size: clamp(1.75rem, 3.5vw, 2.6rem);
-    font-weight: 500;
-    line-height: 1.4;
-    color: var(--foreground-muted);
-    grid-column: 1;
-    grid-row: 1;
-    align-self: center;
-  }
-
-  h1.hero-lead { color: var(--foreground); }
-  .hero-tagline { grid-column: 3; text-align: right; color: var(--foreground); }
-
   .hero-logo {
     position: relative;
     width: 100%;
@@ -540,7 +523,6 @@
       padding: 0 1rem;
       row-gap: .5rem;
     }
-    .hero-lead { grid-column: 1; grid-row: auto; align-self: auto; text-align: center; }
     .hero-logo {
       grid-column: 1;
       grid-row: auto;
@@ -549,18 +531,6 @@
       height: clamp(18rem, 88vw, 26rem);
     }
     .hero-tagline { grid-column: 1; text-align: center; }
-  }
-
-  @media (max-width: 767px) {
-    .hero-lead {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
-    }
   }
 
   /* ─── Sponsors ─────────────────────────────────────────────── */
