@@ -486,15 +486,11 @@
             <p>Настраиваю автоматическую проверку кода и конфигураций на каждом этапе разработки и поставки, а машинное обучение помогает выявлять новые угрозы и реагировать на них. Отчёты, уведомления и проверки данных запускаю по расписанию.</p>
           </div>
         </article>
-        <nav class="case-card" aria-label="Связаться и узнать больше">
+        <nav class="case-card case-nav" aria-label="Контакты, услуги и политики">
           <div class="case-inner case-actions">
             <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>Контакты</button>
             <a class="services-action" href="/solutions">Посмотреть услуги</a>
             <a class="services-action" href="/article">Посмотреть статьи</a>
-          </div>
-        </nav>
-        <nav class="case-card" aria-label="Политики">
-          <div class="case-inner case-actions">
             <a class="services-action" href="/service-policy">Политика услуг</a>
             <a class="services-action" href="/data-policy">Политика конфиденциальности</a>
           </div>
@@ -1092,20 +1088,26 @@
   .cases-center { min-width: 0; }
 
   .cases-side {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    grid-auto-rows: minmax(18rem, auto);
-    gap: 0.75rem;
-    min-width: 0;
+    display: contents;
+  }
+
+  .cases-center,
+  .case-nav {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 640px) {
+    .cases-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 
   .case-card {
     display: flex;
     min-width: 0;
-    min-height: 0;
-    padding: 4px;
-    border: 1px solid var(--border);
-    border-radius: 0.8rem;
+    min-height: 18rem;
+    padding: 5px;
+    border: 1px solid color-mix(in srgb, var(--foreground) 6%, var(--background));
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--foreground) 2%, var(--background));
   }
 
   .case-inner {
@@ -1115,9 +1117,23 @@
     min-width: 0;
     min-height: 0;
     padding: 1rem;
-    border: 1px solid var(--border);
-    border-radius: 0.55rem;
+    border: 2px solid color-mix(in srgb, var(--foreground) 6%, var(--background));
+    border-top-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
+    border-radius: 0.5rem;
+    background: var(--background);
   }
+
+  :global(html:not(.dark)) .case-card {
+    border-color: color-mix(in srgb, var(--foreground) 9%, var(--background));
+    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+  }
+
+  :global(html:not(.dark)) .case-inner {
+    border-width: 1px;
+    border-color: color-mix(in srgb, var(--foreground) 9%, var(--background));
+    border-bottom-color: color-mix(in srgb, var(--foreground) 25%, var(--background));
+  }
+
 
   .case-stage {
     position: relative;
@@ -1128,6 +1144,10 @@
   .case-stage :global(.case-sweep) {
     position: absolute !important;
     inset: 0;
+  }
+
+  .case-stage :global(.case-sweep > div) {
+    background-color: var(--background) !important;
   }
 
   .case-panel p {
@@ -1164,8 +1184,9 @@
 
   .case-art {
     flex: 1;
-    min-height: 5rem;
+    min-height: 11rem;
     position: relative;
+    overflow: hidden;
   }
 
   /* Иллюстрация вписывается в свободное место и не растягивает карточку */
@@ -1175,9 +1196,11 @@
     justify-content: center;
   }
 
+  /* У Phosphor большие поля вокруг рисунка, поэтому увеличиваем масштабом */
   .case-art :global(svg) {
     width: 100%;
     height: 100%;
+    transform: scale(1.5);
   }
 
   .case-actions {
@@ -1193,6 +1216,7 @@
 
   .case-actions .cases-contact-button {
     flex: 2;
+    min-height: 4.5rem;
     font-size: 1.35rem;
     font-weight: 500;
   }
@@ -1210,10 +1234,17 @@
       max-width: none;
       justify-content: center;
     }
-    .cases-center { grid-area: center; }
+    .cases-center { grid-area: center; grid-column: auto; }
+    .case-card { min-height: 0; }
+    .case-art { min-height: 5rem; }
+    .case-art :global(svg) { transform: scale(1.6); }
+    .cases-right .case-nav { grid-column: auto; grid-row: span 2; }
     .cases-left { grid-area: left; }
     .cases-right { grid-area: right; }
     .cases-side {
+      display: grid;
+      gap: 0.75rem;
+      min-width: 0;
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: minmax(min-content, 312fr) minmax(0, 337fr) minmax(15rem, 210fr);
       grid-auto-rows: auto;
