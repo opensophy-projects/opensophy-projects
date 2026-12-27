@@ -13,6 +13,7 @@
   import FeatureCards from "$lib/components/ui-registry/FeatureCards.svelte";
   import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import NeumorphicCard from "$lib/components/ui-registry/NeumorphicCard.svelte";
+  import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
 
@@ -197,6 +198,29 @@
       description: "Согласовываю стоимость до начала работ, а дополнительные расходы обсуждаю отдельно.",
     },
   ];
+
+  // ─── Свайпы в кейсах ──────────────────────────────────────────
+  // У AsciiSweep две панели: следующий пункт кладётся в скрытую, затем свайп
+  const sweeps = $state([
+    { label: "Как я работаю", items: workSteps, slots: [0, 1], side: 0, paused: false },
+    { label: "Почему выбирают Opensophy", items: workBenefits, slots: [0, 1], side: 0, paused: false },
+  ]);
+
+  onMount(() => {
+    let swipeTimer = 0;
+    const timer = window.setInterval(() => {
+      const idle = sweeps.filter((c) => !c.paused);
+      for (const c of idle) c.slots[1 - c.side] = (c.slots[c.side] + 1) % c.items.length;
+      // AsciiSweep переснимает изменённую панель примерно через 500 мс
+      swipeTimer = window.setTimeout(() => {
+        for (const c of idle) c.side = 1 - c.side;
+      }, 650);
+    }, 5000);
+    return () => {
+      window.clearInterval(timer);
+      window.clearTimeout(swipeTimer);
+    };
+  });
 
   // Цвет пламени совпадает с акцентом сайта (#f43f5e)
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
@@ -419,18 +443,73 @@
 
   <section class="cases-section" aria-labelledby="cases-heading">
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Мои кейсы</Badge></h2>
-    <CardSection variant="cases" />
-    <div class="cases-links">
-      <a class="services-action cases-services" href="/solutions">Посмотреть услуги</a>
-      <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
-        Контакты
-      </button>
-      <a class="services-action cases-service-policy" href="/service-policy">Политика услуг</a>
-      <a class="services-action cases-articles" href="/article">Посмотреть статьи</a>
-      <a class="services-action cases-data-policy" href="/data-policy">Политика конфиденциальности</a>
+    <div class="cases-layout">
+      <div class="cases-center">
+        <CardSection variant="cases" />
+      </div>
+
+      <div class="cases-side cases-left">
+        <article class="case-card">
+          <div class="case-inner case-center-text">
+            <p class="case-overline">Стоимость услуг</p>
+            <h3>Индивидуальная оценка</h3>
+            <p>Все услуги оцениваются индивидуально: стоимость зависит от задачи, объёма работ и сроков. Напишите мне — подготовлю оценку под ваш проект.</p>
+          </div>
+        </article>
+        {#each sweeps as card (card.label)}
+          <article
+            class="case-card"
+            onpointerenter={() => (card.paused = true)}
+            onpointerleave={() => (card.paused = false)}
+          >
+            <div class="case-inner">
+              <p class="case-overline">{card.label}</p>
+              <div class="case-stage">
+                <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
+                  {@render sweepPanel(card.items[card.slots[0]])}
+                  {#snippet alternate()}
+                    {@render sweepPanel(card.items[card.slots[1]])}
+                  {/snippet}
+                </AsciiSweep>
+              </div>
+            </div>
+          </article>
+        {/each}
+      </div>
+
+      <div class="cases-side cases-right">
+        <article class="case-card">
+          <div class="case-inner">
+            <div class="case-art"><Phosphor accent="#f43f5e" width="100%" showControls={false} /></div>
+            <p class="case-overline">Автоматизация защиты и задач</p>
+            <h3>Автоматизирую защиту и рутину</h3>
+            <p>Настраиваю автоматическую проверку кода и конфигураций на каждом этапе разработки и поставки, а машинное обучение помогает выявлять новые угрозы и реагировать на них. Отчёты, уведомления и проверки данных запускаю по расписанию.</p>
+          </div>
+        </article>
+        <nav class="case-card" aria-label="Связаться и узнать больше">
+          <div class="case-inner case-actions">
+            <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>Контакты</button>
+            <a class="services-action" href="/solutions">Посмотреть услуги</a>
+            <a class="services-action" href="/article">Посмотреть статьи</a>
+          </div>
+        </nav>
+        <nav class="case-card" aria-label="Политики">
+          <div class="case-inner case-actions">
+            <a class="services-action" href="/service-policy">Политика услуг</a>
+            <a class="services-action" href="/data-policy">Политика конфиденциальности</a>
+          </div>
+        </nav>
+      </div>
     </div>
   </section>
 </main>
+
+{#snippet sweepPanel(item: { title: string; description: string })}
+  <div class="case-panel">
+    <h3>{item.title}</h3>
+    <p>{item.description}</p>
+  </div>
+{/snippet}
 
 {#snippet sponsorFace(s: Sponsor)}
   {#if s.logo}
@@ -991,68 +1070,154 @@
   }
 
   .cases-section {
-    width: min(100%, 76rem);
-    padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
+    width: min(100%, 126rem);
+    box-sizing: border-box;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 2vw, 2rem);
     background: var(--background);
-  }
-
-  .cases-links {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-    grid-template-areas:
-      "services contact service-policy"
-      "articles contact data-policy";
-    gap: 0.75rem;
-    margin-top: 1.5rem;
-    align-items: stretch;
-  }
-
-  .cases-links .services-action {
-    min-width: 0;
-    min-height: 3.25rem;
-    margin: 0;
-    text-align: center;
-    overflow-wrap: anywhere;
-    font-family: inherit;
-  }
-
-  .cases-services { grid-area: services; }
-  .cases-articles { grid-area: articles; }
-  .cases-service-policy { grid-area: service-policy; }
-  .cases-data-policy { grid-area: data-policy; }
-
-  .cases-links .cases-contact-button {
-    grid-area: contact;
-    font-size: clamp(1.125rem, 2vw, 1.5rem);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-  }
-
-  .cases-links .services-action:focus-visible {
-    outline: 2px solid var(--foreground);
-    outline-offset: 3px;
-  }
-
-  @media (max-width: 767px) {
-    .cases-links {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas:
-        "contact contact"
-        "services articles"
-        "service-policy data-policy";
-    }
-    .cases-links .cases-contact-button { min-height: 5rem; }
-  }
-
-  @media (max-width: 420px) {
-    .cases-links {
-      grid-template-columns: 1fr;
-      grid-template-areas: "contact" "services" "articles" "service-policy" "data-policy";
-    }
   }
 
   .cases-section .section-overline {
     margin-bottom: 2rem;
+  }
+
+  /* Узкие экраны: кейсы сверху, новые карточки под ними */
+  .cases-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    max-width: 68rem;
+    margin-inline: auto;
+  }
+
+  .cases-center { min-width: 0; }
+
+  .cases-side {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    grid-auto-rows: minmax(18rem, auto);
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  .case-card {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 0.8rem;
+  }
+
+  .case-inner {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+  }
+
+  .case-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .case-stage :global(.case-sweep) {
+    position: absolute !important;
+    inset: 0;
+  }
+
+  .case-panel p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--foreground-muted);
+  }
+
+  .case-center-text { justify-content: flex-end; }
+
+  .case-overline {
+    margin: 0;
+    font: 700 0.7rem/1.4 monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--foreground-muted);
+  }
+
+  .case-inner h3 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--foreground);
+  }
+
+  .case-inner > p:last-child {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--foreground-muted);
+  }
+
+  .case-art {
+    flex: 1;
+    min-height: 5rem;
+    position: relative;
+  }
+
+  /* Иллюстрация вписывается в свободное место и не растягивает карточку */
+  .case-art :global(.hl-wrap) {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+  }
+
+  .case-art :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .case-actions {
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+
+  .case-actions .services-action {
+    flex: 1;
+    text-align: center;
+    font-family: inherit;
+  }
+
+  .case-actions .cases-contact-button {
+    flex: 2;
+    font-size: 1.35rem;
+    font-weight: 500;
+  }
+
+  .case-actions .services-action:focus-visible {
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
+  }
+
+  /* Широкий экран: три колонки, боковые ряды в пропорциях центральных карточек */
+  @media (min-width: 1440px) {
+    .cases-layout {
+      grid-template-columns: minmax(0, 26rem) minmax(0, 68rem) minmax(0, 26rem);
+      grid-template-areas: "left center right";
+      max-width: none;
+      justify-content: center;
+    }
+    .cases-center { grid-area: center; }
+    .cases-left { grid-area: left; }
+    .cases-right { grid-area: right; }
+    .cases-side {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: minmax(min-content, 312fr) minmax(0, 337fr) minmax(15rem, 210fr);
+      grid-auto-rows: auto;
+    }
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
