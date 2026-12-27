@@ -305,7 +305,7 @@
   </section>
 
   <section class="cases-section" aria-labelledby="cases-heading">
-    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Мои кейсы</Badge></h2>
+    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">О Opensophy</Badge></h2>
     <div class="cases-layout">
       <div class="cases-center"><CardSection variant="cases" /></div>
 
