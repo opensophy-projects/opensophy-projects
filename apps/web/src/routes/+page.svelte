@@ -276,7 +276,7 @@
         {/if}
       </div>
 
-      <p class="hero-lead hero-tagline text-accent">Мастерская DevSecOps</p>
+      <p class="hero-lead hero-tagline">Мастерская DevSecOps</p>
     </div>
   </section>
 
@@ -483,7 +483,7 @@
   }
 
   h1.hero-lead { color: var(--foreground); }
-  .hero-tagline { grid-column: 3; text-align: right; color: var(--accent); }
+  .hero-tagline { grid-column: 3; text-align: right; color: var(--foreground); }
 
   .hero-logo {
     position: relative;
