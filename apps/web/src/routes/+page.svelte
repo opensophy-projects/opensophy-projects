@@ -204,7 +204,6 @@
   onMount(() => {
     for (const card of sweeps) card.last = Date.now();
     const timer = window.setInterval(() => {
-      if (isPhone) return;
       for (const card of sweeps) {
         if (!card.busy && Date.now() - card.last >= 6000) swipe(card, 1);
       }
@@ -346,22 +345,14 @@
                     onclick={() => swipe(card, 1)}
                   >›</button>
                 </div>
-                {#if isPhone}
-                  <div class="case-mobile-items" id="sweep-{card.label}">
-                    {#each card.items as item}
-                      {@render sweepPanel(item)}
-                    {/each}
-                  </div>
-                {:else}
-                  <div class="case-stage" id="sweep-{card.label}">
-                    <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
-                      {@render sweepPanel(card.items[card.slots[0]])}
-                      {#snippet alternate()}
-                        {@render sweepPanel(card.items[card.slots[1]])}
-                      {/snippet}
-                    </AsciiSweep>
-                  </div>
-                {/if}
+                <div class="case-stage" id="sweep-{card.label}">
+                  <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
+                    {@render sweepPanel(card.items[card.slots[0]])}
+                    {#snippet alternate()}
+                      {@render sweepPanel(card.items[card.slots[1]])}
+                    {/snippet}
+                  </AsciiSweep>
+                </div>
               </section>
             {/each}
           </div>
