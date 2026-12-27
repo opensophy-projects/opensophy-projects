@@ -10,7 +10,7 @@
   import { contactsState } from "$lib/stores/contacts.svelte";
 
   // ─── Порядок загрузки hero ────────────────────────────────────
-  type LazyComponent = Component<any> | null;
+  type LazyComponent = Component | null;
   let AsciiObject = $state<LazyComponent>(null);
   let GhostCursor = $state<LazyComponent>(null);
   let logoLive = $state(false);
