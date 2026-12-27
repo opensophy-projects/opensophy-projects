@@ -1016,6 +1016,20 @@
     }
   }
 
+  /* Левая колонка: всё помещается внутри карточек */
+  @media (min-width: 1440px) {
+    .cases-side.cases-left { height: auto; min-height: 0; grid-template-rows: minmax(min-content, 1fr) auto; }
+    .cases-left .case-inner { padding: .65rem .85rem; }
+    .cases-left .case-art { flex: 0 1 10rem; aspect-ratio: auto; min-height: 5rem; max-height: 10rem; }
+    .cases-left .case-stack { gap: .5rem; }
+    .cases-left .case-stack > section { flex: 0 0 auto; }
+    .cases-left .case-inner h3 { margin: .3rem 0; font-size: 1.1rem; }
+    .cases-left .case-inner p:not(.case-overline) { margin: 0; font-size: .9rem; line-height: 1.45; }
+    .cases-left .case-arrow { width: 1.75rem; height: 1.75rem; font-size: 1.2rem; }
+    .cases-left .case-swipe { gap: .25rem; }
+    .cases-left .case-stage { flex: none; height: 8rem; min-height: 0; }
+  }
+
   /* ─── Section Layout ───────────────────────────────────────── */
   .section-overline {
     display: flex;
