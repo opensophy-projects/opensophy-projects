@@ -11,10 +11,10 @@ export const siteConfig = {
 	url: 'https://opensophy.com',
 	/** Default SEO description for the homepage. */
 	description:
-		'Opensophy — мастерская DevSecOps: автоматизация, аудит безопасности, разработка цифровых продуктов и интерфейсов, управление и защита инфраструктуры.',
+		'Opensophy — независимый экспертный проект в области DevSecOps: автоматизация, аудит безопасности, разработка цифровых продуктов и интерфейсов, управление и защита инфраструктуры.',
 	/** Fallback SEO description used on content pages without a frontmatter description. */
 	fallbackDescription:
-		'Opensophy: DevSecOps, аудит безопасности, автоматизация процессов, веб-разработка, проектирование интерфейсов, управление и защита инфраструктуры, open-source инструменты.',
+		'Opensophy — независимый проект одного специалиста: DevSecOps, аудит безопасности, автоматизация процессов, веб-разработка, проектирование интерфейсов, управление и защита инфраструктуры, open-source инструменты.',
 	/** Author shown in metadata and structured data. */
 	author: 'opensophy',
 	/** Primary SEO keywords for indexing and discovery. */

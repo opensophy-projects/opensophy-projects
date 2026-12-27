@@ -49,7 +49,7 @@
       .catch(() => undefined);
   }
 
-  // ─── Нам доверяют ─────────────────────────────────────────────
+  // ─── Партнёры проекта ─────────────────────────────────────────
   type Sponsor = { name: string; description: string; logo?: string };
 
   const sponsors: Sponsor[] = [
@@ -165,18 +165,18 @@
   const workSteps = [
     {
       icon: "chat" as const,
-      title: "Подбираем решение",
-      description: "Обсуждаем ваши задачи и подбираем услуги, которые действительно нужны вашему проекту.",
+      title: "Подбираю решение",
+      description: "Обсуждаю ваши задачи и подбираю услуги, которые действительно нужны вашему проекту.",
     },
     {
       icon: "document" as const,
-      title: "Согласовываем условия",
-      description: "Заключаем договор, определяем точные границы работ, сроки и стоимость.",
+      title: "Согласовываю условия",
+      description: "Заключаю договор, определяю точные границы работ, сроки и стоимость.",
     },
     {
       icon: "processing" as const,
-      title: "Передаём результат",
-      description: "Выполняем согласованные работы и передаём готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
+      title: "Передаю результат",
+      description: "Выполняю согласованные работы и передаю готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
     },
   ];
 
@@ -184,17 +184,17 @@
     {
       title: "Win-win подход",
       icon: "contracts" as const,
-      description: "Ищем решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
+      description: "Подбираю решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
     },
     {
       title: "Чёткие договорённости",
       icon: "document" as const,
-      description: "Заранее фиксируем объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
+      description: "Заранее фиксирую объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
     },
     {
       title: "Прозрачная стоимость",
       icon: "triage" as const,
-      description: "Согласовываем стоимость до начала работ, а дополнительные расходы обсуждаем отдельно.",
+      description: "Согласовываю стоимость до начала работ, а дополнительные расходы обсуждаю отдельно.",
     },
   ];
 
@@ -300,7 +300,7 @@
 
   <!-- Sponsors Section -->
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
-    <p class="section-overline"><Badge variant="default">Нам доверяют</Badge></p>
+    <p class="section-overline"><Badge variant="default">Партнёры проекта</Badge></p>
     <div class="sponsors-wrap" bind:this={sponsorsEl}>
       <div class="sponsors-measure" bind:this={measureEl} aria-hidden="true" inert>
         {#each sponsors as s (s.name)}
@@ -325,15 +325,15 @@
   </section>
 
   <!-- Services showcase -->
-  <section class="component-showcase" aria-label="О нас">
-    <h2 class="section-overline"><Badge variant="accent">О нас</Badge></h2>
+  <section class="component-showcase" aria-label="О проекте">
+    <h2 class="section-overline"><Badge variant="accent">О Opensophy</Badge></h2>
     <div class="component-grid">
       <article class="component-cell">
         <div class="component-visual component-visual-shield">
           <ShieldInfinity accent="#f43f5e" width="100%" />
         </div>
         <div class="component-copy">
-          <h3>Автоматизируем защиту бизнеса</h3>
+          <h3>Автоматизирую защиту бизнеса</h3>
           <p>
             <span class="text-strong">Настраиваем систему так, чтобы она сама проверяла код и настройки</span>
             <span class="text-accent">на каждом этапе.</span> Используем машинное обучение для обнаружения новых угроз и автоматического блокирования атак.
@@ -345,10 +345,10 @@
           <Phosphor accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h3>Автоматизируем повторяющиеся задачи</h3>
+          <h3>Автоматизирую повторяющиеся задачи</h3>
           <p>
-            <span class="text-strong">Автоматизируем выгрузку отчетов, рассылку уведомлений и проверку данных:</span>
-            <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а команда займётся реальной работой.
+            <span class="text-strong">Настраиваю автоматическую выгрузку отчётов, рассылку уведомлений и проверку данных:</span>
+            <span class="text-accent">рутина будет выполняться сама по расписанию,</span> а я смогу сосредоточиться на задачах, требующих экспертного внимания.
           </p>
         </div>
       </article>
@@ -357,9 +357,9 @@
           <Svelosophy width="100%" />
         </div>
         <div class="component-copy">
-          <h3>Проектируем современные интерфейсы</h3>
+          <h3>Проектирую современные интерфейсы</h3>
           <p>
-            <span class="text-strong">Создаём удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Используем готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
+            <span class="text-strong">Создаю удобные и отзывчивые интерфейсы на базе собственной библиотеки Svelosophy.</span> Использую готовые компоненты, интерактивную графику и анимации, чтобы <span class="text-accent">ускорить разработку без ущерба для качества.</span>
           </p>
         </div>
       </article>
@@ -368,10 +368,10 @@
           <Terminal accent="#f43f5e" width="100%" showControls={false} />
         </div>
         <div class="component-copy">
-          <h3>Разрабатываем продукты и решаем технические проблемы</h3>
+          <h3>Разрабатываю продукты и решаю технические проблемы</h3>
           <p>
-            <span class="text-strong">Разрабатываем платформы и внутренние инструменты, настраиваем серверы и устраняем сбои.</span> Если система тормозит или не запускается —
-            <span class="text-accent">найдём причину и наладим работу.</span>
+            <span class="text-strong">Разрабатываю платформы и внутренние инструменты, настраиваю серверы и устраняю сбои.</span> Если система тормозит или не запускается —
+            <span class="text-accent">найду причину и налажу работу.</span>
           </p>
         </div>
       </article>
@@ -382,7 +382,7 @@
         <div class="component-copy">
           <h3>Выявляем уязвимости и устраняем риски</h3>
           <p>
-            <span class="text-strong">Проводим полный пассивный и процессный аудит вашей компании,</span>
+            <span class="text-strong">Провожу полный пассивный и процессный аудит вашей компании,</span>
             <span class="text-accent">выявляя уязвимости до того, как о них узнают хакеры или регуляторы.</span>
           </p>
         </div>
@@ -408,7 +408,7 @@
       colors={["var(--accent)", "color-mix(in srgb, var(--accent) 55%, black)", "black"]}
     />
     <section class="work-content" aria-labelledby="work-heading">
-      <h2 id="work-heading" class="section-overline"><Badge variant="default">Как мы работаем</Badge></h2>
+      <h2 id="work-heading" class="section-overline"><Badge variant="default">Как я работаю</Badge></h2>
       <FeatureCards cards={workSteps} separate class="work-features" />
       <section class="benefits-content" aria-labelledby="benefits-heading">
         <h2 id="benefits-heading" class="section-overline"><Badge variant="default">Почему выбирают нас</Badge></h2>
@@ -418,7 +418,7 @@
   </NeumorphicCard>
 
   <section class="cases-section" aria-labelledby="cases-heading">
-    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Наши кейсы</Badge></h2>
+    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Мои кейсы</Badge></h2>
     <CardSection variant="cases" />
     <div class="cases-links">
       <a class="services-action cases-services" href="/solutions">Посмотреть услуги</a>
