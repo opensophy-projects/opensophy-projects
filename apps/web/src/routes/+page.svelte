@@ -246,7 +246,7 @@
     <div class="hero-inner">
       <h1 class="hero-lead">
         <span class="text-foreground">opensophy</span>
-        <span class="hero-lead-line text-accent">Независимая практика DevSecOps</span>
+        <span class="hero-lead-line text-accent">Мастерская DevSecOps</span>
       </h1>
 
       <div class="hero-logo" bind:this={logoEl}>
