@@ -420,14 +420,16 @@
   <section class="cases-section" aria-labelledby="cases-heading">
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">Мои кейсы</Badge></h2>
     <CardSection variant="cases" />
-    <div class="cases-links">
-      <a class="services-action cases-services" href="/solutions">Посмотреть услуги</a>
-      <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
-        Контакты
-      </button>
-      <a class="services-action cases-service-policy" href="/service-policy">Политика услуг</a>
-      <a class="services-action cases-articles" href="/article">Посмотреть статьи</a>
-      <a class="services-action cases-data-policy" href="/data-policy">Политика конфиденциальности</a>
+    <div class="cases-actions-shell">
+      <div class="cases-links">
+        <a class="services-action cases-services" href="/solutions">Посмотреть услуги</a>
+        <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>
+          Контакты
+        </button>
+        <a class="services-action cases-service-policy" href="/service-policy">Политика услуг</a>
+        <a class="services-action cases-articles" href="/article">Посмотреть статьи</a>
+        <a class="services-action cases-data-policy" href="/data-policy">Политика конфиденциальности</a>
+      </div>
     </div>
   </section>
 </main>
@@ -992,8 +994,24 @@
 
   .cases-section {
     width: min(100%, 76rem);
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-inline: auto;
     padding: clamp(3rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem);
     background: var(--background);
+  }
+
+  .cases-actions-shell {
+    margin-top: 1.5rem;
+    padding: 0.375rem;
+    border-radius: 0.75rem;
+    background: var(--background-inset);
+    box-shadow:
+      inset 0 1px 1px -0.5px rgba(0,0,0,.06),
+      inset 0 3px 3px -1.5px rgba(0,0,0,.06),
+      inset 0 6px 6px -3px rgba(0,0,0,.06),
+      inset 0 -0.5px rgba(255,255,255,.08),
+      inset 0 0 0 0.5px oklch(from var(--highlight) l c h / 8%);
   }
 
   .cases-links {
@@ -1003,7 +1021,7 @@
       "services contact service-policy"
       "articles contact data-policy";
     gap: 0.75rem;
-    margin-top: 1.5rem;
+    margin-top: 0;
     align-items: stretch;
   }
 
