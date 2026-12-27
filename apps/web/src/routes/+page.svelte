@@ -246,7 +246,7 @@
     <div class="hero-inner">
       <h1 class="hero-lead">
         <span class="text-foreground">opensophy</span>
-        <span class="hero-lead-line text-accent">Мастерская DevSecOps</span>
+        <span class="hero-lead-line text-accent">Независимая практика DevSecOps</span>
       </h1>
 
       <div class="hero-logo" bind:this={logoEl}>
@@ -300,7 +300,7 @@
 
   <!-- Sponsors Section -->
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
-    <p class="section-overline"><Badge variant="default">Партнёры проекта</Badge></p>
+    <p class="section-overline"><Badge variant="default">Мне доверяют</Badge></p>
     <div class="sponsors-wrap" bind:this={sponsorsEl}>
       <div class="sponsors-measure" bind:this={measureEl} aria-hidden="true" inert>
         {#each sponsors as s (s.name)}
@@ -335,8 +335,8 @@
         <div class="component-copy">
           <h3>Автоматизирую защиту бизнеса</h3>
           <p>
-            <span class="text-strong">Настраиваем систему так, чтобы она сама проверяла код и настройки</span>
-            <span class="text-accent">на каждом этапе.</span> Используем машинное обучение для обнаружения новых угроз и автоматического блокирования атак.
+            <span class="text-strong">Настраиваю системы так, чтобы они автоматически проверяли код и конфигурации</span>
+            <span class="text-accent">на каждом этапе разработки и поставки.</span> Применяю методы машинного обучения для выявления новых угроз и автоматизации защитных реакций.
           </p>
         </div>
       </article>
@@ -380,10 +380,10 @@
           <Radar scope="self" />
         </div>
         <div class="component-copy">
-          <h3>Выявляем уязвимости и устраняем риски</h3>
+          <h3>Нахожу уязвимости и помогаю снижать риски</h3>
           <p>
-            <span class="text-strong">Провожу полный пассивный и процессный аудит вашей компании,</span>
-            <span class="text-accent">выявляя уязвимости до того, как о них узнают хакеры или регуляторы.</span>
+            <span class="text-strong">Провожу технический и процессный аудит вашей инфраструктуры и процессов,</span>
+            <span class="text-accent">чтобы обнаружить слабые места и помочь устранить их до того, как они приведут к инцидентам или проблемам с требованиями.</span>
           </p>
         </div>
       </article>
@@ -411,7 +411,7 @@
       <h2 id="work-heading" class="section-overline"><Badge variant="default">Как я работаю</Badge></h2>
       <FeatureCards cards={workSteps} separate class="work-features" />
       <section class="benefits-content" aria-labelledby="benefits-heading">
-        <h2 id="benefits-heading" class="section-overline"><Badge variant="default">Почему выбирают нас</Badge></h2>
+        <h2 id="benefits-heading" class="section-overline"><Badge variant="default">Почему выбирают Opensophy</Badge></h2>
         <FeatureCards cards={workBenefits} separate class="work-features" />
       </section>
     </section>
