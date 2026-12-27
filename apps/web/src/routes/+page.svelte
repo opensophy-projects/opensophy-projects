@@ -481,15 +481,13 @@
       </div>
 
       <div class="cases-side cases-right">
-        <nav class="case-card case-nav" aria-label="Контакты, услуги и политики">
-          <div class="case-inner case-actions">
-            <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>Контакты</button>
-            <a class="services-action" href="/solutions">Посмотреть услуги</a>
-            <a class="services-action" href="/article">Посмотреть статьи</a>
-            <a class="services-action" href="/components/overview">Посмотреть UI-компоненты</a>
-            <a class="services-action" href="/service-policy">Политика услуг</a>
-            <a class="services-action" href="/data-policy">Политика конфиденциальности</a>
-          </div>
+        <nav class="case-nav" aria-label="Контакты, услуги и политики">
+          <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>Контакты</button>
+          <a class="services-action case-btn-services" href="/solutions">Посмотреть услуги</a>
+          <a class="services-action case-btn-articles" href="/article">Посмотреть статьи</a>
+          <a class="services-action case-btn-ui" href="/components/overview">Посмотреть UI-компоненты</a>
+          <a class="services-action case-btn-terms" href="/service-policy">Политика услуг</a>
+          <a class="services-action case-btn-privacy" href="/data-policy">Политика конфиденциальности</a>
         </nav>
       </div>
     </div>
@@ -1135,15 +1133,11 @@
     gap: 0.75rem;
   }
 
-  .case-stack > section + section {
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border);
-  }
 
   .case-stack section > p:last-child {
     margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.55;
     color: var(--foreground-muted);
   }
 
@@ -1176,15 +1170,15 @@
 
   .case-panel p {
     margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.55;
     color: var(--foreground-muted);
   }
 
 
   .case-overline {
     margin: 0;
-    font: 700 0.7rem/1.4 monospace;
+    font: 700 0.78rem/1.4 monospace;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--foreground-muted);
@@ -1192,7 +1186,7 @@
 
   .case-inner h3 {
     margin: 0.75rem 0 0.5rem;
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 600;
     line-height: 1.3;
     color: var(--foreground);
@@ -1200,51 +1194,65 @@
 
   .case-inner > p:last-child {
     margin: 0;
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 1.05rem;
+    line-height: 1.55;
     color: var(--foreground-muted);
   }
 
   .case-art {
-    flex: 1;
-    min-height: 11rem;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    width: 100%;
+    max-width: 18rem;
+    aspect-ratio: 1 / 1;
+    min-height: 0;
     position: relative;
-    overflow: hidden;
   }
 
-  /* Иллюстрация вписывается в свободное место и не растягивает карточку */
   .case-art :global(.hl-wrap) {
     position: absolute;
     inset: 0;
     justify-content: center;
   }
 
-  /* У Phosphor большие поля вокруг рисунка, поэтому увеличиваем масштабом */
   .case-art :global(svg) {
+    display: block;
     width: 100%;
     height: 100%;
-    transform: scale(1.5);
   }
 
-  .case-actions {
-    gap: 0.5rem;
-    padding: 0.5rem;
+  .case-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "services contact"
+      "articles terms"
+      "ui privacy";
+    gap: 0.75rem;
   }
 
-  .case-actions .services-action {
-    flex: 1;
+  .case-nav .services-action {
+    min-width: 0;
+    min-height: 4rem;
     text-align: center;
     font-family: inherit;
+    font-size: 1.05rem;
   }
 
-  .case-actions .cases-contact-button {
-    flex: 2;
-    min-height: 4.5rem;
-    font-size: 1.35rem;
+  .case-nav .cases-contact-button {
+    grid-area: contact;
+    font-size: 1.4rem;
     font-weight: 500;
   }
 
-  .case-actions .services-action:focus-visible {
+  .case-btn-services { grid-area: services; }
+  .case-btn-articles { grid-area: articles; }
+  .case-btn-ui { grid-area: ui; }
+  .case-btn-terms { grid-area: terms; }
+  .case-btn-privacy { grid-area: privacy; }
+
+  .case-nav .services-action:focus-visible {
     outline: 2px solid var(--foreground);
     outline-offset: 3px;
   }
@@ -1259,8 +1267,13 @@
     }
     .cases-center { grid-area: center; grid-column: auto; }
     .case-card { min-height: 0; }
-    .case-art { min-height: 5rem; }
-    .case-art :global(svg) { transform: scale(1.6); }
+    /* на широком экране рисунок занимает только свободное место в карточке */
+    .case-art { flex: 1; aspect-ratio: auto; max-height: 18rem; }
+    .case-nav {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "contact" "services" "articles" "ui" "terms" "privacy";
+      grid-template-rows: 2fr repeat(5, 1fr);
+    }
     .cases-right .case-nav { grid-column: auto; grid-row: 1 / -1; }
     .cases-left { grid-area: left; }
     .cases-right { grid-area: right; }
