@@ -202,18 +202,17 @@
   // ─── Свайпы в кейсах ──────────────────────────────────────────
   // У AsciiSweep две панели: следующий пункт кладётся в скрытую, затем свайп
   const sweeps = $state([
-    { label: "Как я работаю", items: workSteps, slots: [0, 1], side: 0, paused: false },
-    { label: "Почему выбирают Opensophy", items: workBenefits, slots: [0, 1], side: 0, paused: false },
+    { label: "Как я работаю", items: workSteps, slots: [0, 1], side: 0 },
+    { label: "Почему выбирают Opensophy", items: workBenefits, slots: [0, 1], side: 0 },
   ]);
 
   onMount(() => {
     let swipeTimer = 0;
     const timer = window.setInterval(() => {
-      const idle = sweeps.filter((c) => !c.paused);
-      for (const c of idle) c.slots[1 - c.side] = (c.slots[c.side] + 1) % c.items.length;
+      for (const c of sweeps) c.slots[1 - c.side] = (c.slots[c.side] + 1) % c.items.length;
       // AsciiSweep переснимает изменённую панель примерно через 500 мс
       swipeTimer = window.setTimeout(() => {
-        for (const c of idle) c.side = 1 - c.side;
+        for (const c of sweeps) c.side = 1 - c.side;
       }, 650);
     }, 5000);
     return () => {
@@ -450,35 +449,6 @@
 
       <div class="cases-side cases-left">
         <article class="case-card">
-          <div class="case-inner case-center-text">
-            <p class="case-overline">Стоимость услуг</p>
-            <h3>Индивидуальная оценка</h3>
-            <p>Все услуги оцениваются индивидуально: стоимость зависит от задачи, объёма работ и сроков. Напишите мне — подготовлю оценку под ваш проект.</p>
-          </div>
-        </article>
-        {#each sweeps as card (card.label)}
-          <article
-            class="case-card"
-            onpointerenter={() => (card.paused = true)}
-            onpointerleave={() => (card.paused = false)}
-          >
-            <div class="case-inner">
-              <p class="case-overline">{card.label}</p>
-              <div class="case-stage">
-                <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
-                  {@render sweepPanel(card.items[card.slots[0]])}
-                  {#snippet alternate()}
-                    {@render sweepPanel(card.items[card.slots[1]])}
-                  {/snippet}
-                </AsciiSweep>
-              </div>
-            </div>
-          </article>
-        {/each}
-      </div>
-
-      <div class="cases-side cases-right">
-        <article class="case-card">
           <div class="case-inner">
             <div class="case-art"><Phosphor accent="#f43f5e" width="100%" showControls={false} /></div>
             <p class="case-overline">Автоматизация защиты и задач</p>
@@ -486,11 +456,37 @@
             <p>Настраиваю автоматическую проверку кода и конфигураций на каждом этапе разработки и поставки, а машинное обучение помогает выявлять новые угрозы и реагировать на них. Отчёты, уведомления и проверки данных запускаю по расписанию.</p>
           </div>
         </article>
+        <article class="case-card">
+          <div class="case-inner case-stack">
+            <section>
+            <p class="case-overline">Стоимость услуг</p>
+            <h3>Индивидуальная оценка</h3>
+            <p>Все услуги оцениваются индивидуально: стоимость зависит от задачи, объёма работ и сроков. Напишите мне — подготовлю оценку под ваш проект.</p>
+            </section>
+            {#each sweeps as card (card.label)}
+              <section class="case-swipe">
+                <p class="case-overline">{card.label}</p>
+                <div class="case-stage">
+                  <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
+                    {@render sweepPanel(card.items[card.slots[0]])}
+                    {#snippet alternate()}
+                      {@render sweepPanel(card.items[card.slots[1]])}
+                    {/snippet}
+                  </AsciiSweep>
+                </div>
+              </section>
+            {/each}
+          </div>
+        </article>
+      </div>
+
+      <div class="cases-side cases-right">
         <nav class="case-card case-nav" aria-label="Контакты, услуги и политики">
           <div class="case-inner case-actions">
             <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>Контакты</button>
             <a class="services-action" href="/solutions">Посмотреть услуги</a>
             <a class="services-action" href="/article">Посмотреть статьи</a>
+            <a class="services-action" href="/components/overview">Посмотреть UI-компоненты</a>
             <a class="services-action" href="/service-policy">Политика услуг</a>
             <a class="services-action" href="/data-policy">Политика конфиденциальности</a>
           </div>
@@ -1135,11 +1131,39 @@
   }
 
 
+  .case-stack {
+    gap: 0.75rem;
+  }
+
+  .case-stack > section + section {
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .case-stack section > p:last-child {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--foreground-muted);
+  }
+
+  .case-stack h3 {
+    margin: 0.4rem 0;
+  }
+
+  .case-swipe {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
   .case-stage {
     position: relative;
     flex: 1;
-    min-height: 0;
+    min-height: 8rem;
   }
+
 
   .case-stage :global(.case-sweep) {
     position: absolute !important;
@@ -1157,7 +1181,6 @@
     color: var(--foreground-muted);
   }
 
-  .case-center-text { justify-content: flex-end; }
 
   .case-overline {
     margin: 0;
@@ -1238,15 +1261,18 @@
     .case-card { min-height: 0; }
     .case-art { min-height: 5rem; }
     .case-art :global(svg) { transform: scale(1.6); }
-    .cases-right .case-nav { grid-column: auto; grid-row: span 2; }
+    .cases-right .case-nav { grid-column: auto; grid-row: 1 / -1; }
     .cases-left { grid-area: left; }
     .cases-right { grid-area: right; }
     .cases-side {
+      /* высоту ряда задаёт только центр, боковые колонки подстраиваются */
+      height: 0;
+      min-height: 100%;
       display: grid;
       gap: 0.75rem;
       min-width: 0;
       grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(min-content, 312fr) minmax(0, 337fr) minmax(15rem, 210fr);
+      grid-template-rows: minmax(min-content, 312fr) minmax(0, 547fr);
       grid-auto-rows: auto;
     }
   }
