@@ -329,24 +329,22 @@
               <section class="case-swipe" aria-label={card.label}>
                 <div class="case-head">
                   <p class="case-overline">{card.label}</p>
-                  {#if !isPhone}
-                    <button
-                      type="button"
-                      class="case-arrow"
-                      aria-label="{card.label}: назад"
-                      aria-controls="sweep-{card.label}"
-                      disabled={card.busy}
-                      onclick={() => swipe(card, -1)}
-                    >‹</button>
-                    <button
-                      type="button"
-                      class="case-arrow"
-                      aria-label="{card.label}: вперёд"
-                      aria-controls="sweep-{card.label}"
-                      disabled={card.busy}
-                      onclick={() => swipe(card, 1)}
-                    >›</button>
-                  {/if}
+                  <button
+                    type="button"
+                    class="case-arrow"
+                    aria-label="{card.label}: назад"
+                    aria-controls="sweep-{card.label}"
+                    disabled={card.busy}
+                    onclick={() => swipe(card, -1)}
+                  >‹</button>
+                  <button
+                    type="button"
+                    class="case-arrow"
+                    aria-label="{card.label}: вперёд"
+                    aria-controls="sweep-{card.label}"
+                    disabled={card.busy}
+                    onclick={() => swipe(card, 1)}
+                  >›</button>
                 </div>
                 {#if isPhone}
                   <div class="case-mobile-items" id="sweep-{card.label}">
