@@ -2,6 +2,8 @@
 	import PageSeo from '$lib/components/seo/PageSeo.svelte';
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
 
+  import { services } from '$lib/components/ui-registry/services';
+
   const sections = [
     {
       title: "Кто я",
@@ -9,20 +11,7 @@
         "Я — автор и исполнитель проекта Opensophy. Я оказываю услуги в области информационной безопасности, DevSecOps, инфраструктуры и разработки. Все работы выполняю лично и соблюдаю условия этого документа и обязательства по конфиденциальности.",
         "Мои услуги:",
       ],
-      list: [
-        "Интеграция DevSecOps.",
-        "Проверка безопасности (blackbox, graybox, whitebox).",
-        "Code review безопасности.",
-        "Поиск утечек данных (Data Leak Search).",
-        "Аудит внешнего периметра и OSINT.",
-        "Управление доступами и ролями.",
-        "Комплаенс и управление ИБ-рисками.",
-        "Документы и регламенты информационной безопасности.",
-        "Автоматизация.",
-        "Консультации.",
-        "Поиск и устранение неполадок.",
-        "Разработка сайтов и веб-приложений.",
-      ],
+      list: services.map(({ title }) => title + '.'),
     },
     {
       title: "Как я работаю — коротко",

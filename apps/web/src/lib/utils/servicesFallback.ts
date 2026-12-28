@@ -62,17 +62,6 @@ const shield = wrap(
    <path d="M82 98 L95 112 L120 84" fill="none" stroke="${ACCENT}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
 );
 
-// ── Проверка безопасности: дуги + вертикаль ─────────────────────────
-const pentest = wrap(
-  "0 0 450 152",
-  `<rect x="224.25" y="0" width="1.5" height="152" fill="${GRAY}" fill-opacity=".6"/>
-   <path d="M225 19.2 A273 273 0 0 0 225 565.2" fill="none" stroke="${GRAY}" stroke-opacity=".6" stroke-width="1.5"/>
-   <path d="M225 56 A225 225 0 0 1 225 506" fill="none" stroke="${GRAY}" stroke-opacity=".6" stroke-width="1.5"/>
-   <path d="M225 19.2 A273 273 0 0 1 225 565.2" fill="none" stroke="${ACCENT}" stroke-width="2"/>
-   <path d="M225 56 A225 225 0 0 0 225 506" fill="none" stroke="${ACCENT}" stroke-width="2"/>`,
-  "xMidYMid slice",
-);
-
 // ── Code review: столбики ───────────────────────────────────────────
 const bars = (() => {
   const padX = 20;
@@ -127,7 +116,6 @@ const gear = wrap(
 
 export const fallbackVisuals = {
   shield: toUrl(shield),
-  pentest: toUrl(pentest),
   review: toUrl(bars),
   leak: toUrl(leak),
   consult: toUrl(consult),

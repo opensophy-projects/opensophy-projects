@@ -55,7 +55,7 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 <Cards>
 <Card eyebrow="17" title="Светящаяся карточка" href="/components/glow-card">Карточка с интерактивным mesh-gradient glow при наведении.</Card>
 <Card eyebrow="18" title="Карточка со свечением" href="/components/glowcard2">Карточка с мягким градиентным свечением, настраиваемым скруглением углов и отключаемой обводкой при наведении.</Card>
-<Card eyebrow="19" title="Секция карточек" href="/components/card-section">Секция из 6 карточек услуг с кастомными SVG-визуализациями.</Card>
+<Card eyebrow="19" title="Секция карточек" href="/components/card-section">Секция из 6 карточек услуг с интерактивными ASCII-иллюстрациями.</Card>
 <Card eyebrow="20" title="Карточка" href="/components/card">Универсальная карточка с eyebrow, заголовком и поддержкой ссылок.</Card>
 <Card eyebrow="21" title="Карточки с иконками" href="/components/icon-cards">Сетка карточек с иконками для компактного представления возможностей.</Card>
 <Card eyebrow="22" title="Отзыв" href="/components/testimonial">Карточка отзыва с аватаром, именем и текстом.</Card>
@@ -108,6 +108,7 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 <Card eyebrow="48" title="Ветвление" href="/components/branches-illustration">Интерактивная изометрическая схема веток разработки: узлы коммитов приподнимаются при наведении, а радиус взаимодействия настраивается.</Card>
 <Card eyebrow="49" title="S-символ" href="/components/svelosophy">Иллюстрация ленты-змейки с орбитами и узлами, реагирующая на курсор.</Card>
 <Card eyebrow="50" title="Аналитика" href="/components/analytics-illustr">Панель аналитики под лупой: столбцы нагрузки вытягиваются за курсором.</Card>
+<Card eyebrow="Canvas" title="ASCII-фигуры" href="/components/ascii-shape">18 объёмных фигур из символов с управлением светом, вращением и палитрой.</Card>
 </Cards>
 
 ### Текстуры

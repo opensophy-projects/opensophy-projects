@@ -21,6 +21,8 @@
 	let dropdownTop = $state(0);
 	let dropdownLeft = $state(0);
 	let dropdownWidth = $state(0);
+	let dropdownHeight = $state(0);
+	let opensAbove = $state(false);
 
 	const inputId = $derived(`preview-control-${control.name}`);
 	const currentValue = $derived(value ?? getDefaultControlValue(control));
@@ -204,9 +206,13 @@
 	function updateDropdownPosition() {
 		if (!triggerEl) return;
 		const rect = triggerEl.getBoundingClientRect();
-		dropdownTop = rect.bottom + 4;
-		dropdownLeft = rect.left;
-		dropdownWidth = rect.width;
+		const below = window.innerHeight - rect.bottom - 12;
+		const above = rect.top - 12;
+		opensAbove = below < 240 && above > below;
+		dropdownHeight = Math.max(0, Math.min(320, opensAbove ? above : below));
+		dropdownTop = opensAbove ? rect.top - 4 : rect.bottom + 4;
+		dropdownWidth = Math.min(window.innerWidth - 16, Math.max(rect.width, 180));
+		dropdownLeft = Math.max(8, Math.min(rect.left, window.innerWidth - dropdownWidth - 8));
 	}
 
 	function openSelect() {
@@ -245,7 +251,17 @@
 		const file = input.files?.[0];
 		if (!file) return;
 
-		onChange(control.name, await file.text());
+		if (control.accept === 'image/*') {
+			if (!file.type.startsWith('image/')) return;
+			const reader = new FileReader();
+			const name = control.name;
+			reader.onload = () => {
+				if (typeof reader.result === 'string') onChange(name, reader.result);
+			};
+			reader.readAsDataURL(file);
+		} else {
+			onChange(control.name, await file.text());
+		}
 		input.value = '';
 	};
 </script>
@@ -346,7 +362,7 @@
 				for={inputId}
 				class="flex h-8 cursor-pointer items-center rounded-sm bg-background px-3 text-sm text-foreground card transition-colors duration-150 ease-out hover:bg-background-muted"
 			>
-				Выбрать SVG
+				{control.accept === 'image/*' ? 'Выбрать файл' : 'Выбрать SVG'}
 			</label>
 			<input
 				id={inputId}
@@ -390,8 +406,8 @@
 					<div
 						bind:this={dropdownEl}
 						use:portal={'body'}
-						class="fixed z-[100] flex flex-col gap-0.5 rounded-sm bg-background p-1 shadow-2xl card"
-						style={`top: ${dropdownTop.toString()}px; left: ${dropdownLeft.toString()}px; min-width: ${dropdownWidth.toString()}px;`}
+						class="fixed z-[100] flex flex-col overflow-y-auto gap-0.5 rounded-sm bg-background p-1 shadow-2xl card"
+						style={`top: ${dropdownTop.toString()}px; transform: translateY(${opensAbove ? '-100%' : '0'}); left: ${dropdownLeft.toString()}px; width: ${dropdownWidth.toString()}px; max-height: ${dropdownHeight.toString()}px;`}
 					>
 						{#each control.options as option (option.value)}
 							<button
