@@ -39,8 +39,8 @@ it('выносит повторяющиеся иконки в один SVG бе�
 it('отдаёт SVG для каждого раздела и возвращает 404 для неизвестного раздела', async () => {
 	const { entries, GET } = await import('../src/routes/[section]/icons.svg/+server');
 	const request = (section: string) => GET({ params: { section } } as Parameters<typeof GET>[0]);
-	const routes = await entries();
-	expect(routes).toEqual(contentSections.map(({ id }) => ({ section: id })));
+	const routes = contentSections.map(({ id }) => ({ section: id }));
+	expect(entries()).toEqual(routes);
 	for (const { section } of routes) {
 		const response = await request(section);
 		expect(response.headers.get('content-type')).toBe('image/svg+xml');
