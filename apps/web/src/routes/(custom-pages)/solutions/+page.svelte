@@ -4,6 +4,7 @@
   import ServicesGrid from "$lib/components/ui-registry/ServicesGrid.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
+  import { siteConfig } from '$lib/config/site';
   import { services } from '$lib/components/ui-registry/services';
 
   const servicesStructuredData = JSON.stringify({
@@ -14,18 +15,21 @@
         "@id": "https://opensophy.com/#organization",
         name: "Opensophy",
         url: "https://opensophy.com/",
-        email: "opensophy@gmail.com",
+        email: siteConfig.links.serviceEmail,
         sameAs: ["https://github.com/opensophy-projects"]
       },
       {
         "@type": "ItemList",
-        name: "Услуги Opensophy",
+        name: "Услуги DevSecOps Opensophy",
+        description: "Стоимость по договорённости. Объём работ, цену и сроки согласуем до начала проекта.",
+        numberOfItems: services.length,
         itemListElement: services.map(({ title, description }, index) => ({
           "@type": "ListItem",
           position: index + 1,
           item: {
             "@type": "Service",
             name: title,
+            serviceType: title,
             description,
             provider: { "@id": "https://opensophy.com/#organization" },
             url: "https://opensophy.com/solutions"
@@ -37,8 +41,9 @@
 </script>
 
 <PageSeo
-  title="Услуги DevSecOps и безопасности — opensophy"
-  description="Внедряю DevSecOps в CI/CD, защищаю инфраструктуру и цепочку поставок ПО, помогаю управлять уязвимостями, автоматизирую задачи и консультирую команды."
+  title="Услуги DevSecOps и автоматизация — Opensophy"
+  description="Внедрение DevSecOps в CI/CD, защита инфраструктуры и цепочки поставок ПО, управление уязвимостями, автоматизация и консалтинг. Стоимость по договорённости."
+  keywords={services.map(({ title }) => title)}
   type="website"
 />
 
