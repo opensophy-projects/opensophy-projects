@@ -103,7 +103,7 @@ priority: 7
 
 ## Примеры
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 	<div class="rounded-lg border border-border p-3">
 		<div class="mb-2 font-mono text-xs text-foreground-muted">variant="lines"</div>
 		<RadarChart data={skillsData} config={monthlyConfig} angleKey="skill" variant="lines" dot="default" class="h-[280px] w-full" />

@@ -142,7 +142,7 @@ priority: 3
 
 ### Варианты точек
 
-<div class="grid gap-4 md:grid-cols-3">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 {#each ['default', 'border', 'colored-border'] as v (v)}
 	<div class="rounded-lg border border-border p-3">
 		<div class="mb-2 font-mono text-xs text-foreground-muted">dot="{v}"</div>
@@ -157,7 +157,7 @@ priority: 3
 
 ### Варианты легенды
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 {#each ['square', 'circle', 'circle-outline', 'rounded-square', 'rounded-square-outline', 'vertical-bar', 'horizontal-bar'] as v (v)}
 	<div class="rounded-lg border border-border p-3">
 		<div class="mb-2 font-mono text-xs text-foreground-muted">legend.variant="{v}"</div>
@@ -172,7 +172,7 @@ priority: 3
 
 ### Фоновые паттерны
 
-<div class="grid gap-4 md:grid-cols-3">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-3">
 {#each BACKGROUND_VARIANTS as v (v)}
 	<div class="rounded-lg border border-border p-3">
 		<div class="mb-2 font-mono text-xs text-foreground-muted">{v}</div>

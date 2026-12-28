@@ -83,7 +83,7 @@ priority: 6
 
 ## Примеры
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 	<div class="rounded-lg border border-border p-3">
 		<div class="mb-2 font-mono text-xs text-foreground-muted">базовая</div>
 		<PieChart data={browserData} config={browserConfig} dataKey="visitors" nameKey="browser" legend class="h-[260px] w-full" />

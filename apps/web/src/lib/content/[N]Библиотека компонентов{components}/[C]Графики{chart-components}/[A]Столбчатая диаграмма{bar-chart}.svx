@@ -113,7 +113,7 @@ priority: 4
 
 ### Варианты заливки
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 {#each variants as v (v)}
 	<div class="rounded-lg border border-border p-3">
 		<div class="mb-2 font-mono text-xs text-foreground-muted">variant="{v}"</div>
@@ -128,7 +128,7 @@ priority: 4
 
 ### Стек и процентный стек
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 	<BarChart data={monthlyData} config={monthlyConfig} xDataKey="month" stackType="stacked" legend xAxis={{ tickFormatter: shortMonth }} class="h-[260px] w-full" />
 	<BarChart data={monthlyData} config={monthlyConfig} xDataKey="month" stackType="percent" yAxis legend xAxis={{ tickFormatter: shortMonth }} class="h-[260px] w-full" />
 </div>
@@ -148,7 +148,7 @@ priority: 4
 
 ### Подсветка, свечение и буферный столбец
 
-<div class="grid gap-4 md:grid-cols-2">
+<div class="grid grid-cols-1 gap-4 md:grid-cols-2">
 	<BarChart data={monthlyData} config={monthlyConfig} xDataKey="month" enableHoverHighlight glowing xAxis={{ tickFormatter: shortMonth }} class="h-[260px] w-full" />
 	<BarChart data={monthlyData} config={monthlyConfig} xDataKey="month" bufferBar isClickable legend={{ isClickable: true }} xAxis={{ tickFormatter: shortMonth }} class="h-[260px] w-full" />
 </div>
