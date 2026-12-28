@@ -6,7 +6,7 @@
   import Badge from "$lib/components/ui-registry/Badge.svelte";
   import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import CardSection from "$lib/components/ui-registry/CardSection.svelte";
+  import CaseCards from "$lib/components/ui-registry/CaseCards.svelte";
   import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
@@ -302,7 +302,7 @@
   <section class="cases-section" aria-labelledby="cases-heading">
     <h2 id="cases-heading" class="section-overline"><Badge variant="accent">О Opensophy</Badge></h2>
     <div class="cases-layout">
-      <div class="cases-center"><CardSection variant="cases" /></div>
+      <div class="cases-center"><CaseCards /></div>
 
       <div class="cases-side cases-left">
         <article class="case-card">

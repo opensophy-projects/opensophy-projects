@@ -77,13 +77,14 @@
 		'@context': 'https://schema.org',
 		'@type': 'Organization',
 		name: 'Opensophy',
+		'@id': siteOrigin + '/#organization',
 		url: siteOrigin,
 		logo: `${siteOrigin}/logo-1024.png`,
 		description: siteConfig.description,
 		sameAs: [siteConfig.links.github, siteConfig.links.telegram],
 		contactPoint: {
 			'@type': 'ContactPoint',
-			email: siteConfig.links.email,
+			email: siteConfig.links.serviceEmail,
 			contactType: 'customer service'
 		}
 	});
@@ -175,7 +176,7 @@
 		<meta property="og:type" content="website" />
 		<meta property="og:url" content={canonicalUrl} />
 		<meta property="og:image" content={sharedOgImage} />
-		<meta property="og:image:alt" content="Opensophy — мастерская DevSecOps: разработка и внедрение DevSecOps-культуры" />
+		<meta property="og:image:alt" content="Opensophy — мастерская DevSecOps" />
 		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />

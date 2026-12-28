@@ -1,65 +1,31 @@
 ---
 icon: widget-2-bold-duotone
 title: Секция карточек
-description: Секция из 6 карточек услуг с уникальными SVG-визуализациями для каждой карточки.
-keywords: 'Opensophy, Секция карточек, UI, UI components, библиотека компонентов, open-source'
+description: Адаптивная сетка услуг DevSecOps с шестью ASCII-иллюстрациями.
+keywords: 'Opensophy, ServicesGrid, CardSection, AsciiShape, DevSecOps'
 ---
 
 <script lang="ts">
-	import { ComponentPreview } from '$lib';
-	import CardSection from '$lib/components/ui-registry/CardSection.svelte';
-	import cardSectionSource from '$lib/components/ui-registry/CardSection.svelte?raw';
+ import { ComponentPreview } from '$lib';
+ import ServicesGrid from '$lib/components/ui-registry/ServicesGrid.svelte';
+ import grid from '$lib/components/ui-registry/ServicesGrid.svelte?raw';
+ import data from '$lib/components/ui-registry/services.ts?raw';
+ import shape from '$lib/components/ui-registry/AsciiShape.svelte?raw';
+ import flame from '$lib/components/ui-registry/FlameWrap.svelte?raw';
 </script>
 
-# Секция карточек
 
-Компонент-секция с карточками услуг. Каждая карточка имеет уникальную визуализацию: tool badges, концентрические дуги, чеклист автоматизации, бар-чарт, shield с протоколами и анимированная SVG-книга.
+Шесть направлений DevSecOps с отдельными [ASCII-фигурами](/components/ascii-shape). При ширине экрана до 600 пикселей карточки выстраиваются в одну колонку.
 
-## Превью
-
-<ComponentPreview
-	sources={[
-		{ name: 'CardSection.svelte', code: cardSectionSource, language: 'svelte' }
-	]}
->
-	<div class="w-full p-4">
-		<CardSection />
-	</div>
+<ComponentPreview sources={[
+ {name:'ServicesGrid.svelte',code:grid,language:'svelte'},
+ {name:'services.ts',code:data,language:'typescript'},
+ {name:'AsciiShape.svelte',code:shape,language:'svelte'},
+ {name:'FlameWrap.svelte',code:flame,language:'svelte'}
+]}>
+ <div class="w-full p-4"><ServicesGrid /></div>
 </ComponentPreview>
 
-## Карточки
+## Настройка
 
-| Карточка | Визуализация | Услуга |
-| --- | --- | --- |
-| Security Analysis | Tool badges на линиях | SCA, SAST, DAST, LINT, WAF, IaC |
-| Pentest | Концентрические дуги | Проверка защищённости |
-| Automation | Чеклист с fade | Автоматизация процессов |
-| Dev | Вертикальные бары | Разработка под заказ |
-| Access | Shield + протокол chips | Настройка безопасного доступа |
-| Knowledge | Анимированная книга | Открытые знания |
-
-## Особенности
-
-- Адаптивная сетка: 2 колонки → 1 колонка на мобильных
-- Карточки Automation и Knowledge — на всю ширину
-- CSS-only анимация книги (`bookFloat` keyframes)
-- Поддержка тёмной/светлой темы через CSS-переменные
-- Все визуализации — чистый HTML/CSS/SVG, без зависимостей
-
-## Использование
-
-```svelte
-<script>
-	import CardSection from '$lib/components/ui-registry/CardSection.svelte';
-</script>
-
-<CardSection />
-```
-
-## Кастомизация
-
-Компонент не принимает пропсов — содержимое задано жёстко. Для изменений:
-
-- **Тексты и цены**: заголовки, описания, `.card-price-value`
-- **Визуализации**: CSS и SVG-разметка внутри компонента
-- **Списки**: массивы `automationVisible`, `automationHidden`
+Сохраните четыре файла из вкладки кода в одной папке. Тексты и названия фигур задаются в `services.ts`. Поле `wide` растягивает карточку на две колонки, а `recommended` добавляет метку и огненный контур.

@@ -25,6 +25,7 @@ import GhostCursorSource from './GhostCursor.svelte?raw';
 import LaserSource from './Laser.svelte?raw';
 import FlameWrapSource from './FlameWrap.svelte?raw';
 import LiquidSource from './Liquid.svelte?raw';
+import AsciiShapeSource from './AsciiShape.svelte?raw';
 import AsciiObjectSource from './AsciiObject.svelte?raw';
 import LatticeloaderSource from './Latticeloader.svelte?raw';
 import GooeyTextSource from './GooeyText.svelte?raw';
@@ -64,6 +65,7 @@ export {
 	FlameWrapSource,
 	LiquidSource,
 	AsciiObjectSource,
+	AsciiShapeSource,
 	LatticeloaderSource,
 	GooeyTextSource,
 	ElectriclogoSource,

@@ -33,6 +33,7 @@ import {
 } from '../src/routes/[section]/[...slug]/+page.server';
 import { load as layoutLoad } from '../src/routes/[section]/+layout.server';
 import { handle } from '../src/hooks.server';
+import { services } from '$lib/components/ui-registry/services';
 import { siteConfig } from '$lib/config/site';
 import { ContactsState } from '$lib/stores/contacts.svelte';
 import { SearchState } from '$lib/stores/search.svelte';
@@ -154,6 +155,15 @@ describe('public content endpoints', () => {
 		).text();
 		expect(llmsText).toContain('/article/general');
 		expect(llmsText).toContain('Raw Markdown');
+		const catalog = llmsText.split('## Услуги')[1].split('## Продукты')[0];
+		for (const { title, description } of services) {
+			expect(catalog).toContain(`- ${title}. ${description}`);
+		}
+		expect(catalog).toContain('Стоимость по договорённости');
+		expect(catalog).not.toMatch(/₽|по запросу|blackbox|пентест/i);
+		for (const path of ['/service-policy', '/data-policy']) {
+			expect(llmsText).toContain(siteConfig.url + path);
+		}
 		const full = await (
 			await llmsFull(event() as Parameters<typeof llmsFull>[0])
 		).text();

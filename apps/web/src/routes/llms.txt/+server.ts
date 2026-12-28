@@ -1,4 +1,5 @@
 import type { RequestHandler } from './$types';
+import { services } from '$lib/components/ui-registry/services';
 import { siteConfig } from '$lib/config/site';
 import { archivedProducts, flagshipProducts } from '$lib/config/products';
 export const prerender = true;
@@ -18,14 +19,14 @@ type ContentEntry = {
 	fallbackTitle: string;
 };
 
-const summary = `${siteConfig.name} is ${siteConfig.description}`;
+const summary = siteConfig.description;
 
 const overviewParagraphs = [
-	'Opensophy — мастерская DevSecOps, которая помогает бизнесу автоматизировать процессы, создавать цифровые продукты и защищать инфраструктуру.', '',
-	'## Чем занимается', '',
-	'Автоматизация защиты бизнеса и повторяющихся задач; разработка цифровых продуктов и устранение технических проблем; аудит безопасности и устранение рисков; проектирование интерфейсов на базе Svelosophy; управление инфраструктурой и защита сервисов с NginxionS. Развитие open-source инструментов и образовательных материалов.', '',
 	'## Услуги', '',
-	'- Проверка безопасности (blackbox, graybox, whitebox).', '- Code review безопасности.', '- Поиск утечек данных (Data Leak Search).', '- Интеграция DevSecOps.', '- Консультация.', '- Поиск и устранение неполадок.', '',
+	...services.map(({ title, description }) => `- ${title}. ${description}`),
+	'',
+	'Стоимость по договорённости. Объём работ, цену и сроки согласуем письменно до начала проекта.',
+	`По вопросам услуг и оформления договора пишите на ${siteConfig.links.serviceEmail}.`, '',
 	'## Продукты', '',
 	...Object.values(flagshipProducts).map(
 		(product) => `- ${product.name} — ${product.tagline}. ${product.description}`
@@ -45,14 +46,15 @@ type StaticPage = {
 };
 
 const staticPages: StaticPage[] = [
-	{ title: 'Главная', path: '/', description: 'Шесть направлений работы Opensophy: DevSecOps, автоматизация, разработка, аудит безопасности, интерфейсы Svelosophy и управление инфраструктурой с NginxionS.' },
-	{ title: 'Услуги', path: '/solutions', description: 'Аудит безопасности, Code review, DevSecOps, консультации и устранение неполадок.' },
+	{ title: 'Главная', path: '/', description: siteConfig.description },
+	{ title: 'Услуги', path: '/solutions', description: 'Внедрение DevSecOps, защита инфраструктуры и цепочки поставок ПО, управление уязвимостями, автоматизация и консалтинг.' },
 	{ title: 'NginxionS', path: '/nginxions', description: 'Open-source обратный прокси на nginx с ML-WAF, CrowdSec, своим PKI и mTLS. В разработке.' },
 	{ title: 'Библиотека UI-компонентов', path: '/components', description: 'Обзор библиотеки Svelte-компонентов Opensophy.' },
 	{ title: 'os.mtls', path: '/mtls', description: 'Инструмент для создания и управления mTLS-сертификатами для Traefik.' },
 	{ title: 'Новости', path: '/news', description: 'Новости и обновления проектов Opensophy.' },
 
-	{ title: 'Политика сервиса', path: '/service-policy', description: 'Условия и политика предоставления сервисов Opensophy.' }
+	{ title: 'Политика оказания услуг', path: '/service-policy', description: 'Согласование стоимости, сроков и доступа к системам.' },
+	{ title: 'Политика обработки персональных данных', path: '/data-policy', description: 'Цели обработки, сроки хранения и права пользователей.' }
 ];
 
 const buildContentEntry = (origin: string, entry: ContentEntry) => {

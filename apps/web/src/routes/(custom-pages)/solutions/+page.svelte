@@ -4,6 +4,9 @@
   import ServicesGrid from "$lib/components/ui-registry/ServicesGrid.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
+  import { siteConfig } from '$lib/config/site';
+  import { services } from '$lib/components/ui-registry/services';
+
   const servicesStructuredData = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
@@ -12,99 +15,35 @@
         "@id": "https://opensophy.com/#organization",
         name: "Opensophy",
         url: "https://opensophy.com/",
-        email: "opensophy@gmail.com",
+        email: siteConfig.links.serviceEmail,
         sameAs: ["https://github.com/opensophy-projects"]
       },
       {
         "@type": "ItemList",
-        name: "Услуги Opensophy",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            item: {
-              "@type": "Service",
-              name: "Интеграция DevSecOps",
-              description: "Интеграция автоматических проверок безопасности кода и зависимостей, поиска секретов и безопасных сборок в CI/CD-пайплайны.",
-              provider: { "@id": "https://opensophy.com/#organization" },
-              url: "https://opensophy.com/solutions"
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            item: {
-              "@type": "Service",
-              name: "Пентест сайтов и веб-приложений",
-              description: "Тестирование на проникновение в форматах blackbox, graybox и whitebox с подтверждением находок и рекомендациями по исправлению.",
-              provider: { "@id": "https://opensophy.com/#organization" },
-              url: "https://opensophy.com/solutions"
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 3,
-            item: {
-              "@type": "Service",
-              name: "Code review безопасности",
-              description: "Анализ исходного кода на уязвимости, секреты, ошибки логики и проблемы контроля доступа.",
-              provider: { "@id": "https://opensophy.com/#organization" },
-              url: "https://opensophy.com/solutions"
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 4,
-            item: {
-              "@type": "Service",
-              name: "Поиск утечек данных и аудит внешнего периметра",
-              description: "Поиск открытых данных и секретов, OSINT, проверка публично доступных сервисов, поддоменов и конфигураций.",
-              provider: { "@id": "https://opensophy.com/#organization" },
-              url: "https://opensophy.com/solutions"
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 5,
-            item: {
-              "@type": "Service",
-              name: "Комплаенс и документы по информационной безопасности",
-              description: "Оценка процессов информационной безопасности, требований 152-ФЗ и ISO/IEC 27001, подготовка политик и регламентов.",
-              provider: { "@id": "https://opensophy.com/#organization" },
-              url: "https://opensophy.com/solutions"
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 6,
-            item: {
-              "@type": "Service",
-              name: "Автоматизация инфраструктуры и устранение неполадок",
-              description: "Автоматизация резервного копирования, мониторинга, сетевых правил и ключей доступа; диагностика Docker, Linux и CI/CD.",
-              provider: { "@id": "https://opensophy.com/#organization" },
-              url: "https://opensophy.com/solutions"
-            }
-          },
-          {
-            "@type": "ListItem",
-            position: 7,
-            item: {
-              "@type": "Service",
-              name: "Разработка сайтов и веб-приложений",
-              description: "Разработка лендингов, корпоративных сайтов и веб-приложений с интеграцией API, авторизацией и вниманием к безопасности и производительности.",
-              provider: { "@id": "https://opensophy.com/#organization" },
-              url: "https://opensophy.com/solutions"
-            }
+        name: "Услуги DevSecOps Opensophy",
+        description: "Стоимость по договорённости. Объём работ, цену и сроки согласуем до начала проекта.",
+        numberOfItems: services.length,
+        itemListElement: services.map(({ title, description }, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: {
+            "@type": "Service",
+            name: title,
+            serviceType: title,
+            description,
+            provider: { "@id": "https://opensophy.com/#organization" },
+            url: "https://opensophy.com/solutions"
           }
-        ]
+        }))
       }
     ]
   });
 </script>
 
 <PageSeo
-  title="Услуги DevSecOps и безопасности — opensophy"
-  description="Мои услуги в Opensophy: интеграция DevSecOps в CI/CD, пентест сайтов и веб-приложений (blackbox, graybox, whitebox), аудит безопасности и внешнего периметра, OSINT, code review, поиск утечек данных и секретов, управление доступами, комплаенс по 152-ФЗ и ISO 27001, документы по ИБ, автоматизация инфраструктуры, устранение неполадок, консультации и разработка сайтов и веб-приложений."
+  title="Услуги DevSecOps и автоматизация — Opensophy"
+  description="Внедрение DevSecOps в CI/CD, защита инфраструктуры и цепочки поставок ПО, управление уязвимостями, автоматизация и консалтинг. Стоимость по договорённости."
+  keywords={services.map(({ title }) => title)}
   type="website"
 />
 
@@ -118,7 +57,7 @@
   <SiteMenu />
 
   <div class="mx-auto w-full max-w-5xl px-4 py-24 md:py-32">
-    <header class="mb-12 max-w-3xl"></header>
+    <h1 class="sr-only">Услуги DevSecOps</h1>
 
     <ServicesGrid />
 
