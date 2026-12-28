@@ -21,9 +21,6 @@
         </div>
         <h3 class="card-title">{s.title}</h3>
         <p class="card-desc">{s.description}</p>
-        <div class="card-pricing">
-          <p class="card-price">{s.price}</p>
-        </div>
       </div>
     </div>
   </div>
@@ -50,6 +47,10 @@
       {/if}
     </div>
   {/each}
+  <aside class="pricing-note">
+    <strong>Стоимость по договорённости</strong>
+    <p>Оценю объём работ и согласую с вами цену и сроки до начала проекта.</p>
+  </aside>
 </section>
 
 <style>
@@ -206,22 +207,25 @@
     flex: 1;
   }
 
-  .card-pricing {
-    margin-top: 0.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--border, rgba(255, 255, 255, 0.1));
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
+  .pricing-note {
+    grid-column: 1 / -1;
+    padding: 1rem 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+    background: color-mix(in srgb, var(--accent) 4%, var(--background));
+    font-size: 0.95rem;
+    line-height: 1.5;
   }
 
-  .card-price {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.2;
+  .pricing-note strong {
     color: var(--foreground);
-    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .pricing-note p {
+    margin: 0.25rem 0 0;
+    color: var(--foreground-muted);
+    font-size: 0.875rem;
   }
 
   @media (min-width: 768px) {
@@ -230,9 +234,6 @@
     }
     .card-desc {
       font-size: 0.9rem;
-    }
-    .card-price {
-      font-size: 1.15rem;
     }
     .card-badge {
       font-size: 0.65rem;
