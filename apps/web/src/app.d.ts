@@ -20,11 +20,6 @@ declare module '*.svg?raw' {
 	export default content;
 }
 
-declare module 'virtual:content-index' {
-	const contentMeta: Record<string, Record<string, unknown>>;
-	export { contentMeta };
-}
-
 declare module '*.svelte?raw' {
 	const content: string;
 	export default content;

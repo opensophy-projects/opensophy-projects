@@ -1,4 +1,9 @@
+import { readFileSync } from 'node:fs';
 import type { Handle } from '@sveltejs/kit/hooks';
+
+// Вкладка браузера запрашивает favicon отдельно от картинок на странице.
+// Для статической сборки используем копию маленького логотипа прямо в HTML.
+const tabIcon = 'data:image/png;base64,' + readFileSync('static/logo-96.png').toString('base64');
 
 // Постер ASCII-логотипа — главный визуальный элемент первого экрана.
 // Его предзагрузка ставится в самое начало <head>, до скриптов и стилей,
@@ -13,6 +18,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 		transformPageChunk: ({ html }) => {
 			// Keep the app-shell fallback only when no route supplied a title.
 			const fallback = '<title>Opensophy</title>';
+			html = html.replace('%opensophy.icon%', tabIcon);
 			const withoutFallback = html.replace(fallback, '');
 			const headEnd = withoutFallback.indexOf('</head>');
 			const head = headEnd === -1 ? withoutFallback : withoutFallback.slice(0, headEnd);

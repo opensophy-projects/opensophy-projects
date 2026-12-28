@@ -49,7 +49,7 @@
 			>
 				<path
 					class="notch-fill"
-					d={`M0 0 H${SLANT_WIDTH + 2} V${edgeY} H${SLANT_WIDTH} C${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH / 2} 0.5 0 0.5 Z`}
+					d={`M0 -2 H${SLANT_WIDTH + 2} V${edgeY} H${SLANT_WIDTH} C${SLANT_WIDTH / 2} ${edgeY} ${SLANT_WIDTH / 2} 0.5 0 0.5 Z`}
 				/>
 				<path
 					class="notch-stroke"
@@ -106,7 +106,7 @@
 	.notch-edge {
 		/* Mirror only the silhouette; icons, hover states and hit targets stay upright. */
 		transform: scaleX(-1);
-		clip-path: polygon(0 0, calc(100% + 2px) 0, calc(100% + 2px) 100%, 100% 100%,
+		clip-path: polygon(0 -2px, calc(100% + 2px) -2px, calc(100% + 2px) 100%, 100% 100%,
 			100% calc(100% + 12px), 0 calc(100% + 12px));
 		filter: drop-shadow(0 1px 0.5px rgb(0 0 0 / 6%))
 			drop-shadow(0 1.5px 1.5px rgb(0 0 0 / 6%))
@@ -117,7 +117,8 @@
 	.notch-bar::after {
 		content: '';
 		position: absolute;
-		inset: 0 -12px 0 0;
+		/* Cover the card border even when the top pixel rounds at fractional zoom. */
+		inset: -2px -12px 0 0;
 		z-index: -1;
 		background: var(--color-background);
 	}

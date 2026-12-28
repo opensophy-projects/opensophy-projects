@@ -201,7 +201,7 @@ function transformChartBlocks(content: string) {
 	return withFencedCodeBlocksProtected(content, (text) =>
 		text.replace(/^:::chart\s*\n([\s\S]*?)^:::\s*$/gm, (_match, body: string) => {
 			const source = JSON.stringify(body.trim());
-			return `<svelte:component this={Reflect.get(globalThis, "__MarkdownChart")} source={${source}} />`;
+			return `<MarkdownChart source={${source}} />`;
 		})
 	);
 }
@@ -212,7 +212,7 @@ function transformChartBlocks(content: string) {
 
 
 
-const MARKDOWN_COMPONENTS = ['Admonition', 'Card', 'Cards', 'Chart', 'Columns', 'Faq', 'Katex', 'Step', 'Steps', 'Testimonial'] as const;
+const MARKDOWN_COMPONENTS = ['Admonition', 'Card', 'Cards', 'Chart', 'Columns', 'Faq', 'Katex', 'MarkdownChart', 'Step', 'Steps', 'Testimonial'] as const;
 
 function injectMarkdownComponentImports(content: string, filename: string) {
 	// Check if this is a .svx file (use includes() for robustness)
@@ -232,7 +232,7 @@ function injectMarkdownComponentImports(content: string, filename: string) {
 		return !instanceScript || !imported.test(instanceScript[0]);
 	});
 
-	if (usedComponents.length === 0) return content;
+	if (!usedComponents.length) return content;
 
 	const importBlock = usedComponents
 		.map(
@@ -301,23 +301,11 @@ const mdsvexOptions = {
 			const safeLang = highlighter.getLoadedLanguages().includes(requestedLang)
 				? requestedLang
 				: 'text';
-			const lightHtml = escapeSvelte(
-				highlighter.codeToHtml(code, {
-					lang: safeLang,
-					theme: themes.light
-				})
-			);
-			const darkHtml = escapeSvelte(
-				highlighter.codeToHtml(code, {
-					lang: safeLang,
-					theme: themes.dark
-				})
-			);
-			const htmlLightProp = JSON.stringify(lightHtml);
-			const htmlDarkProp = JSON.stringify(darkHtml);
+			const html = escapeSvelte(highlighter.codeToHtml(code, { lang: safeLang, themes }));
+			const htmlLightProp = JSON.stringify(html);
 			const langProp = JSON.stringify(lang);
 			const rawProp = JSON.stringify(code);
-			return `<svelte:component this={Reflect.get(globalThis, "__MarkdownPre")} lang={${langProp}} htmlLight={${htmlLightProp}} htmlDark={${htmlDarkProp}} raw={${rawProp}} />`;
+			return `<svelte:component this={Reflect.get(globalThis, "__MarkdownPre")} lang={${langProp}} htmlLight={${htmlLightProp}} raw={${rawProp}} />`;
 		}
 	}
 };
@@ -331,6 +319,18 @@ const config: Config = {
 			})
 		},
 		mdsvex(mdsvexOptions as unknown as Parameters<typeof mdsvex>[0]),
+		{
+			// Inspect actual, compiled math markup, ignoring dollar signs and fenced examples.
+			// A regular CSS import in the content glob would preload KaTeX for every article.
+			markup: ({ content, filename }) => {
+				if (!filename?.endsWith('.svx') || !/<Katex\b|class="katex\b/.test(content)) return;
+				const code = content.replace(
+					/<script\b[^>]*>/,
+					"$&\nimport katexStyles from 'katex/dist/katex.min.css?url';\n"
+				);
+				return { code: code + '\n<svelte:head><link rel="stylesheet" href={katexStyles} /></svelte:head>' };
+			}
+		},
 		vitePreprocess()
 	],
 
@@ -344,7 +344,7 @@ const config: Config = {
 		strict: true
 	}),
 	// Мелкие стили встраиваются в HTML: меньше запросов на медленной сети
-	inlineStyleThreshold: 2048,
+	inlineStyleThreshold: 4096,
 	prerender: {
 		entries: ['*', '/robots.txt', '/sitemap.xml', '/llms.txt', '/llms-full.txt', '/search-index.json'],
 		handleMissingId: 'ignore'

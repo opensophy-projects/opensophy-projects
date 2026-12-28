@@ -41,11 +41,7 @@
 	let revealed = $state(false);
 	/** WebGL готов и рисует кадры. */
 	let webglReady = $state(false);
-	/** Страница загрузилась полностью. */
-	let pageReady = $state(false);
-	/** WebGL недоступен: показываем статичный логотип и не блокируем сайт. */
-	let fallback = $state(false);
-
+	let animate = $state(false);
 	const readSeen = (): boolean => {
 		try {
 			return window.sessionStorage.getItem(storageKey) === '1';
@@ -78,24 +74,20 @@
 		// критический CSS успел спрятать его по сохранённой отметке.
 		delete document.documentElement.dataset.introSeen;
 
-		const onLoad = () => {
-			pageReady = true;
-		};
-
-		if (document.readyState === 'complete') {
-			pageReady = true;
-		} else {
-			window.addEventListener('load', onLoad, { once: true });
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			writeSeen();
+			document.documentElement.dataset.introSeen = '1';
+			allowed = false;
+			return;
 		}
 
-		return () => {
-			window.removeEventListener('load', onLoad);
-		};
+		// Не ждём загрузки остальных ресурсов страницы или зависшего WebGL.
+		animate = true;
+		const timer = window.setTimeout(() => (revealed = true), 1200);
+		return () => window.clearTimeout(timer);
 	});
 
-	// Экран убираем, когда выполнены оба условия: логотип проявлен
-	// и страница загрузилась.
-	const shouldClose = $derived(allowed && revealed && pageReady);
+	const shouldClose = $derived(allowed && revealed);
 
 	$effect(() => {
 		if (!shouldClose) return;
@@ -106,7 +98,7 @@
 		writeSeen();
 
 		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		const exitDuration = reduceMotion ? 80 : 980;
+		const exitDuration = reduceMotion ? 80 : 440;
 
 		const timer = window.setTimeout(() => {
 			document.documentElement.dataset.introSeen = '1';
@@ -118,7 +110,8 @@
 
 	const handleError = () => {
 		// Без WebGL показываем статичный логотип и сразу отпускаем страницу.
-		fallback = true;
+		animate = false;
+		webglReady = false;
 		revealed = true;
 	};
 </script>
@@ -137,27 +130,20 @@
 		<div
 			class="site-intro-logo relative flex h-56 w-56 items-center justify-center sm:h-72 sm:w-72"
 		>
-			{#if fallback}
-				<img
-					src={poster}
-					alt="Opensophy"
-					class="h-full w-full object-contain"
-					decoding="async"
-				/>
-			{:else}
-				<!-- Постер виден до первого кадра WebGL: логотип есть в HTML
-				     с первого байта и не зависит от загрузки скриптов. -->
-				<img
-					src={poster}
-					alt="Opensophy"
-					class="site-intro-poster h-full w-full object-contain"
-					class:site-intro-poster-hidden={webglReady}
-					decoding="async"
-				/>
+			<img
+				src={poster}
+				alt="Opensophy"
+				class="site-intro-poster h-full w-full object-contain"
+				class:site-intro-poster-hidden={webglReady}
+				loading="lazy"
+				decoding="async"
+			/>
+			{#if animate}
 				<div class="site-intro-canvas absolute inset-0" class:site-intro-canvas-ready={webglReady}>
 					<LogoReveal
 						class="h-full w-full"
-						revealDuration={2.4}
+						src={poster}
+						revealDuration={0.85}
 						onReady={() => (webglReady = true)}
 						onComplete={() => (revealed = true)}
 						onError={handleError}
@@ -166,9 +152,9 @@
 			{/if}
 		</div>
 
-		{#if !revealed}
+		{#if animate && !revealed}
 			<div class="site-intro-progress absolute bottom-16 left-1/2 -translate-x-1/2">
-				<LogoLoader class="h-10 w-10" dim={0.12} />
+				<LogoLoader src={poster} class="h-10 w-10" dim={0.12} />
 			</div>
 		{/if}
 
@@ -216,12 +202,12 @@
 
 	.site-intro-done {
 		/* Сначала гаснет логотип, затем плавно растворяется фон. */
-		animation: site-intro-leave 720ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+		animation: site-intro-leave 360ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 		pointer-events: none;
 	}
 
 	.site-intro-done .site-intro-logo {
-		animation: site-intro-logo-out 420ms cubic-bezier(0.4, 0, 0.8, 0.4) both;
+		animation: site-intro-logo-out 240ms cubic-bezier(0.4, 0, 0.8, 0.4) both;
 	}
 
 	.site-intro-done .site-intro-aura {

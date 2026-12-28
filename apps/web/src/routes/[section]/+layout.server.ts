@@ -1,22 +1,26 @@
 import { error } from '@sveltejs/kit';
-import type { LayoutLoad } from './$types';
+import type { LayoutServerLoad } from './$types';
 import {
-	contentSections,
+	getContentSectionConfig,
+	getContentSectionItemBySlug,
+	getContentSectionLinks,
+	getContentSectionRawHref,
 	getContentSectionAdjacentItems,
 	getContentSectionMetadata,
 	getContentSectionSlug,
 	getContentSectionTocHeadings,
 	getContentSectionUiConfig
 } from '$lib/content/sections';
+import { sectionNavigation } from '$lib/server/navigation';
 import { resolveTocSelector } from '$lib/config/content-ui';
 
 export const prerender = true;
 
-export const load: LayoutLoad = ({ params, url }) => {
+export const load: LayoutServerLoad = ({ params, url }) => {
 	const sectionId = params.section;
 
-	const isKnownSection = contentSections.some((s) => s.id === sectionId);
-	if (!isKnownSection) {
+	const section = sectionNavigation.get(sectionId);
+	if (!section) {
 		error(404, 'Section not found');
 	}
 
@@ -27,13 +31,20 @@ export const load: LayoutLoad = ({ params, url }) => {
 	const tocSelector = resolveTocSelector(sectionUi.toc, slug);
 	const tocHeadings = getContentSectionTocHeadings(sectionId, slug, tocSelector);
 
+	const { label } = getContentSectionConfig(sectionId);
+
 	return {
 		sectionId,
+		label,
+		navigation: section.navigation,
+		sectionUi,
+		sectionLinks: getContentSectionLinks(),
+		currentDoc: getContentSectionItemBySlug(sectionId, slug),
+		rawPath: metadata ? getContentSectionRawHref(sectionId, slug) : null,
 		slug,
 		metadata,
 		tocHeadings,
 		previousDoc: previous,
-		nextDoc: next,
-		docOrigin: url.origin
+		nextDoc: next
 	};
 };

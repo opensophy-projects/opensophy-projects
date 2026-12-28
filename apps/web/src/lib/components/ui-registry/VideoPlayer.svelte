@@ -300,6 +300,7 @@
 		{@attach attachVideoRef}
 		{src}
 		{poster}
+		preload={autoplay ? "auto" : "none"}
 		{autoplay}
 		bind:muted
 		{loop}

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	import { cn } from '$lib/utils';
+	import { cn } from '$lib/utils/cn';
 	import { readNormalizedTextContent, segmentText, splitGraphemes } from '$lib/utils/text-utils';
 	import type { Snippet } from 'svelte';
 

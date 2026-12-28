@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import { cn } from '$lib/utils';
+  import { cn } from '$lib/utils/cn';
   import type { ArcTimelineProps, ArcTimelineRenderable } from './ArcTimeline.types';
 
   type TimelineStep = { line: ArcTimelineProps['data'][number]; step: ArcTimelineProps['data'][number]['steps'][number]; lineIndex: number; stepIndex: number; angle: number; isFirstStep: boolean; isLastStep: boolean };
@@ -19,7 +19,7 @@
   function setActive(angle: number) { rotation = -angle; }
 </script>
 
-<div bind:this={ref} class={cn('relative h-[380px] w-full overflow-hidden', className as string)} {...restProps}>
+<div bind:this={ref} class={cn('relative h-[380px] w-full overflow-hidden', className)} {...restProps}>
   <div class="absolute top-28 left-1/2 aspect-square origin-center rounded-full transition-all duration-500 ease-in-out" style:transform={`translateX(-50%) rotate(${rotation}deg)`} style:width={`${circleWidth}px`}>
     {#each timelineSteps as item (`${item.lineIndex}-${item.stepIndex}`)}
       {@const isActive = active(item.angle)}

@@ -1,9 +1,7 @@
 <script module lang="ts">
 	import MarkdownPre from './markdown/MarkdownPre.svelte';
-	import MarkdownChart from './markdown/MarkdownChart.svelte';
 
 	Reflect.set(globalThis, '__MarkdownPre', MarkdownPre);
-	Reflect.set(globalThis, '__MarkdownChart', MarkdownChart);
 
 	export { default as blockquote } from './markdown/Blockquote.svelte';
 	export { default as code } from './markdown/Code.svelte';
@@ -40,12 +38,9 @@
 	export { default as Card } from './markdown/Card.svelte';
 	export { default as Cards } from './markdown/Cards.svelte';
 	export { default as Columns } from './markdown/Columns.svelte';
-	export { default as Chart } from './markdown/Chart.svelte';
-	export { default as MarkdownChart } from './markdown/MarkdownChart.svelte';
 </script>
 
 <script lang="ts">
-	import 'katex/dist/katex.min.css';
 	import { type Snippet } from 'svelte';
 	let { children }: { children: Snippet } = $props();
 </script>

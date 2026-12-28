@@ -467,6 +467,16 @@
 	</div>
 </aside>
 
+{#snippet itemIcon(item: ContentItem, size: number)}
+	{#if item.iconHref}
+		<svg width={size} height={size} class="shrink-0" aria-hidden="true">
+			<use href={item.iconHref} />
+		</svg>
+	{:else if item.icon}
+		<SolarIcon icon={item.icon} width={size} class="shrink-0" />
+	{/if}
+{/snippet}
+
 {#snippet renderNavItem(item: ContentItem, depth: number)}
 	{#if item.items?.length}
 		{@const groupIsActive = isGroupActive(item.slug)}
@@ -481,7 +491,7 @@
 				)}
 			>
 				<span class="flex items-center gap-2">
-					{#if item.icon}<SolarIcon icon={item.icon} width={18} class="shrink-0" />{/if}
+					{@render itemIcon(item, 18)}
 					{item.name}
 				</span>
 				<SolarIcon icon={chevronRightIcon}
@@ -519,7 +529,7 @@
 					: 'text-foreground-muted hover:text-foreground'
 			)}
 		>
-			{#if item.icon}<SolarIcon icon={item.icon} width={16} class="shrink-0" />{/if}
+			{@render itemIcon(item, 16)}
 			{item.name}
 		</a>
 	{/if}

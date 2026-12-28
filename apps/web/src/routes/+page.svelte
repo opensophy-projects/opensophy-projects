@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, type Component } from "svelte";
+  import PointerEffect from "$lib/components/home/PointerEffect.svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
@@ -12,14 +13,14 @@
   // ─── Порядок загрузки hero ────────────────────────────────────
   type LazyComponent = Component | null;
   let AsciiObject = $state<LazyComponent>(null);
-  let GhostCursor = $state<LazyComponent>(null);
+
   let logoLive = $state(false);
 
   type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
   function shouldLoadEffects() {
     const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
-    if (connection?.saveData) return false;
+    if (!window.WebGL2RenderingContext || connection?.saveData) return false;
     if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
@@ -27,9 +28,6 @@
   function loadEffects() {
     void import("$lib/components/ui-registry/AsciiObject.svelte")
       .then((m) => (AsciiObject = m.default))
-      .catch(() => undefined);
-    void import("$lib/components/ui-registry/GhostCursor.svelte")
-      .then((m) => (GhostCursor = m.default))
       .catch(() => undefined);
   }
 
@@ -241,8 +239,8 @@
       />
     </div>
 
-    {#if GhostCursor && !isPhone}
-      <GhostCursor color="#f43f5e" zIndex={1} class="hero-ghost" />
+    {#if !isPhone}
+      <PointerEffect color="#f43f5e" zIndex={1} class="hero-ghost" />
     {/if}
 
     <div class="hero-inner">
@@ -253,7 +251,7 @@
         </picture>
         {#if AsciiObject}
           <AsciiObject
-            src="/logo-1024.png"
+            src="/logo-intro.webp"
             ascii={true}
             colored={false}
             color="#f43f5e"
@@ -530,7 +528,6 @@
       justify-self: center;
       height: clamp(18rem, 88vw, 26rem);
     }
-    .hero-tagline { grid-column: 1; text-align: center; }
   }
 
   /* ─── Sponsors ─────────────────────────────────────────────── */
@@ -695,8 +692,6 @@
   .case-stage :global(.case-sweep) { position: absolute !important; inset: 0; width: 100%; height: 100%; }
   .case-stage :global(.case-sweep > div) { background-color: var(--background) !important; }
   .case-panel { width: 100%; min-width: 0; }
-  .case-mobile-items { display: flex; flex-direction: column; gap: 1rem; }
-  .case-mobile-items .case-panel + .case-panel { padding-top: 1rem; border-top: 1px solid var(--border); }
   .case-panel h3 { margin: 0 0 .5rem; }
   .case-panel p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
   .case-overline {

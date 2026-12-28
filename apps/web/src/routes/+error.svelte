@@ -3,7 +3,6 @@
 	import { resolve } from '$app/paths';
 	import { siteConfig } from '$lib/config/site';
 	import { searchState } from '$lib/stores/search.svelte';
-	import SiteMenu from '$lib/components/ui-registry/SiteMenu.svelte';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
 	import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
 	import arrowLeftIcon from '@iconify-icons/solar/arrow-left-bold-duotone';
@@ -27,7 +26,11 @@
 	<meta name="robots" content="noindex, nofollow" />
 </svelte:head>
 
-<SiteMenu />
+{#await import('$lib/components/ui-registry/SiteMenu.svelte') then { default: SiteMenu }}
+	<SiteMenu />
+{:catch}
+	<!-- Keep recovery actions available if the menu chunk is missing after a deploy. -->
+{/await}
 
 <main class="error-page">
 	<p class="error-code" aria-hidden="true">{status}</p>

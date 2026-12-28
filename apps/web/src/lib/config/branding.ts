@@ -8,7 +8,7 @@
  */
 export const brandingConfig = {
 	/** Universal logo used for both themes when logoLight/logoDark are not set. */
-	logo: '/logo.png',
+	logo: '/logo-96.png',
 	/** Light theme logo. Falls back to logoDark, then logo. */
 	logoLight: '',
 	/** Dark theme logo. Falls back to logoLight, then logo. */

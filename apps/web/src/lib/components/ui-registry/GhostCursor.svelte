@@ -65,19 +65,26 @@
 		const fadeDelay: number = fadeDelayMs ?? (isTouch ? 500 : 1000);
 		const fadeDuration: number = fadeDurationMs ?? (isTouch ? 1000 : 1500);
 
+		let renderer: THREE.WebGLRenderer;
+		try {
+			renderer = new THREE.WebGLRenderer({
+				canvas: canvasEl,
+				antialias: !isTouch,
+				alpha: true,
+				depth: false,
+				stencil: false,
+				powerPreference: isTouch ? 'low-power' : 'high-performance',
+				premultipliedAlpha: false,
+				preserveDrawingBuffer: false
+			});
+		} catch {
+			// A browser can expose WebGL while refusing to create a context.
+			return;
+		}
+
 		const prevParentPos = parent.style.position;
 		if (!prevParentPos || prevParentPos === 'static') parent.style.position = 'relative';
 
-		const renderer = new THREE.WebGLRenderer({
-			canvas: canvasEl,
-			antialias: !isTouch,
-			alpha: true,
-			depth: false,
-			stencil: false,
-			powerPreference: isTouch ? 'low-power' : 'high-performance',
-			premultipliedAlpha: false,
-			preserveDrawingBuffer: false
-		});
 		renderer.setClearColor(0x000000, 0);
 		canvasEl.style.pointerEvents = 'none';
 		if (mixBlendMode) canvasEl.style.mixBlendMode = mixBlendMode;
