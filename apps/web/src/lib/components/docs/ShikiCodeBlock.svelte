@@ -14,26 +14,30 @@
 </script>
 
 <Pre {code} class={className} data-language={lang} {unstyled}>
-	<div class="shiki-theme-light">
+	<div class:shiki-theme-light={htmlDark !== undefined}>
 		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 		{@html htmlLight}
 	</div>
-	<div class="shiki-theme-dark">
-		<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-		{@html htmlDark ?? htmlLight}
-	</div>
+	{#if htmlDark !== undefined}
+		<div class="shiki-theme-dark">
+			<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+			{@html htmlDark}
+		</div>
+	{/if}
 </Pre>
 
 <style>
-	.shiki-theme-dark {
-		display: none;
+	/* Shiki emits both token colors in the same pre-rendered block. */
+	:global(.shiki-themes span[style]) {
+		font-style: var(--shiki-light-font-style, inherit);
+		font-weight: var(--shiki-light-font-weight, inherit);
+		text-decoration: var(--shiki-light-text-decoration, inherit);
 	}
 
-	:global(.dark) :global(.shiki-theme-light) {
-		display: none;
-	}
-
-	:global(.dark) :global(.shiki-theme-dark) {
-		display: block;
+	:global(.dark .shiki-themes span[style]) {
+		color: var(--shiki-dark) !important;
+		font-style: var(--shiki-dark-font-style, inherit) !important;
+		font-weight: var(--shiki-dark-font-weight, inherit) !important;
+		text-decoration: var(--shiki-dark-text-decoration, inherit) !important;
 	}
 </style>

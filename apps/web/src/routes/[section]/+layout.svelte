@@ -6,35 +6,26 @@
 	import { resolveTocSelector } from '$lib/config/content-ui';
 	import { siteConfig } from '$lib/config/site';
 	import ContentSectionLayout from '$lib/components/content/ContentSectionLayout.svelte';
-	import {
-		getContentSectionConfig,
-		getContentSectionHref,
-		getContentSectionLinks,
-		getContentSectionManifest,
-		getContentSectionRawHref,
-		getContentSectionUiConfig
-	} from '$lib/content/sections';
-	import type { SectionUiConfig } from '$lib/config/content-ui';
+	import { getHref } from '$lib/content/manifest';
+	import { page } from '$app/state';
 	import type { LayoutData } from './$types';
 	import type { Snippet } from 'svelte';
 
 	const { data, children }: { data: LayoutData; children: Snippet } = $props();
 
 	const sectionId = $derived(data.sectionId);
-	const sectionUi = $derived<SectionUiConfig>(getContentSectionUiConfig(sectionId));
-	const sectionConfig = $derived(getContentSectionConfig(sectionId));
-	const sectionManifest = $derived(getContentSectionManifest(sectionId));
+	const sectionUi = $derived(data.sectionUi);
 	const sectionBasePath = $derived(`/${sectionId}`);
 
 	const metadata = $derived(data.metadata);
 	const docSlug = $derived(metadata?.slug);
-	const currentDoc = $derived(sectionManifest.find((d) => d.slug === docSlug));
+	const currentDoc = $derived(data.currentDoc);
 
 	const previousLink = $derived(
 		data.previousDoc
 			? {
 					title: data.previousDoc.name,
-					href: getContentSectionHref(sectionId, data.previousDoc.slug)
+					href: getHref(sectionBasePath, data.previousDoc.slug)
 				}
 			: null
 	);
@@ -42,7 +33,7 @@
 		data.nextDoc
 			? {
 					title: data.nextDoc.name,
-					href: getContentSectionHref(sectionId, data.nextDoc.slug)
+					href: getHref(sectionBasePath, data.nextDoc.slug)
 				}
 			: null
 	);
@@ -95,7 +86,7 @@
 				{
 					'@type': 'ListItem',
 					position: 2,
-					name: sectionConfig.label,
+					name: data.label,
 					item: new URL(sectionBasePath, siteOrigin).href
 				},
 				{
@@ -108,15 +99,8 @@
 		});
 	});
 
-	const rawDocSlug = $derived(
-		metadata
-			? metadata.href.replace(new RegExp(`^\\/${sectionId}(?:\\/|$)`), '').replace(/\/+$/, '') ||
-					'index'
-			: null
-	);
-	const rawPath = $derived(rawDocSlug ? getContentSectionRawHref(sectionId, rawDocSlug) : null);
-	const docOrigin = $derived(data.docOrigin);
-	const rawUrl = $derived(rawPath && docOrigin ? new URL(rawPath, docOrigin).href : null);
+	const rawPath = $derived(data.rawPath);
+	const rawUrl = $derived(rawPath ? new URL(rawPath, page.url.origin).href : null);
 
 	const showDocActions = $derived(sectionUi.pageActions.enabled && Boolean(metadata));
 	const showToc = $derived(sectionUi.toc.enabled);
@@ -127,9 +111,9 @@
 		sectionUi.pagination.enabled && (isSvxContent || Boolean(currentDoc?.showPagination))
 	);
 
-	const sectionLinks = getContentSectionLinks();
+	const sectionLinks = $derived(data.sectionLinks);
 	const sidebarConfig = $derived({
-		navigation: sectionConfig.navigation,
+		navigation: data.navigation,
 		navigationLabel: sectionUi.sidebar.navigationLabel,
 		basePath: sectionBasePath,
 		showSearch: sectionUi.search.enabled,

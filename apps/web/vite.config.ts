@@ -6,6 +6,32 @@ import { contentMeta } from './vite-plugins/content-meta.ts';
 
 export default defineConfig({
 	plugins: [contentMeta(), tailwindcss(), sveltekit(kitConfig)],
+	// Group frequently shared client modules, keeping page-specific demos lazy.
+	environments: {
+		client: {
+			build: {
+				rolldownOptions: {
+					output: {
+						strictExecutionOrder: true,
+						codeSplitting: {
+							includeDependenciesRecursively: false,
+							groups: [
+								// Kit initializes the page payload before dynamically importing its runtime.
+								{
+									name: 'runtime',
+									test: /\/node_modules\/(?:svelte\/src\/|clsx\/|@sveltejs\/kit\/src\/(?!runtime\/client\/(?:entry|payload)\.js))/
+								},
+								{ name: 'site', test: /\/src\/lib\/(config|stores)\// },
+								{ name: 'icons', test: /\/node_modules\/@iconify-icons\/solar\//, minShareCount: 12 },
+								{ name: 'markdown', test: /\/src\/lib\/components\/docs\/markdown\/(?!.*Chart|Katex)/ },
+								{ name: 'navigation', test: /\/src\/lib\/components\/content\/(?!search|ShellThemeToggle)/ }
+							]
+						}
+					}
+				}
+			}
+		}
+	},
 	optimizeDeps: {
 		exclude: ['@rollup/browser']
 	},

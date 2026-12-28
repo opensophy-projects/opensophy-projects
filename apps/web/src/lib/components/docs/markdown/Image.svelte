@@ -63,6 +63,8 @@
 
 <span class="inset-shadow mx-auto my-8 block w-fit max-w-full overflow-hidden rounded-lg bg-background-inset p-1.5">
 	<img
+		loading="lazy"
+		decoding="async"
 		{...restProps}
 		{alt}
 		{src}

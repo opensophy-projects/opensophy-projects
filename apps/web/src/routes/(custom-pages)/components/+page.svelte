@@ -2,7 +2,7 @@
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import TextLoop from "$lib/components/ui-registry/TextLoop.svelte";
   import Button from "$lib/components/ui-registry/Button.svelte";
-  import GhostCursor from "$lib/components/ui-registry/GhostCursor.svelte";
+  import PointerEffect from "$lib/components/home/PointerEffect.svelte";
   import PageSeo from "$lib/components/seo/PageSeo.svelte";
 
   const heroLoopTexts = [
@@ -46,7 +46,7 @@
   <section
     class="hero-section relative flex w-full items-center justify-center overflow-hidden px-6 py-24 md:py-32"
   >
-    <GhostCursor color={accentColor} />
+    <PointerEffect color={accentColor} />
 
     <div
       class="relative z-10 flex w-full max-w-5xl flex-col items-center gap-6 text-center"

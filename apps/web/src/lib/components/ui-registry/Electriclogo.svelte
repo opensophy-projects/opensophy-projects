@@ -705,28 +705,23 @@ void main() {
     onRender
   });
 
-  // Трассировка контура при смене src
+  // Trace the poster itself, including when it finished loading before hydration.
+  let poster = $state<HTMLImageElement>();
   $effect(() => {
-    const source = src || PROJECT_LOGO;
-    let alive = true;
-    const image = new Image();
-    image.crossOrigin = 'anonymous';
-    image.decoding = 'async';
-    image.onload = () => {
-      if (!alive) return;
-      let traced: Shape | null = null;
+    const image = poster;
+    if (!image) return;
+    function trace() {
+      if (!image?.naturalWidth) return;
       try {
-        traced = traceShape(image);
+        tracedShape = traceShape(image);
       } catch {
-        traced = null;
+        // Cross-origin posters may not allow canvas reads.
+        tracedShape = null;
       }
-      if (traced) tracedShape = traced;
-    };
-    image.src = source;
-    return () => {
-      alive = false;
-      image.onload = null;
-    };
+    }
+    if (image.complete) trace();
+    image.addEventListener('load', trace);
+    return () => image.removeEventListener('load', trace);
   });
 
   $effect(() => {
@@ -1123,7 +1118,7 @@ void main() {
 </script>
 
 <div bind:this={container} class="electric-logo {className}" {style}>
-  <img class="electric-poster" class:poster-hidden={ready} src={src || PROJECT_LOGO} alt="" decoding="async" draggable="false" />
+  <img bind:this={poster} loading="lazy" crossorigin="anonymous" class="electric-poster" class:poster-hidden={ready} src={src || PROJECT_LOGO} alt="" decoding="async" draggable="false" />
 </div>
 
 <style>

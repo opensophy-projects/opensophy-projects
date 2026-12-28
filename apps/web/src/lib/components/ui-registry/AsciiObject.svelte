@@ -2,8 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-unsafe-argument, @typescript-eslint/no-redundant-type-constituents */
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
-import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import type { DRACOLoader } from "three/addons/loaders/DRACOLoader.js";
 import { SvelteMap, SvelteSet } from "svelte/reactivity";
 
 export type AsciiObjectOptions = {
@@ -1106,10 +1105,7 @@ export function createAsciiObject(
   let loadToken = 0;
   let disposed = false;
 
-  const loader = new GLTFLoader();
-  const draco = new DRACOLoader();
-  draco.setDecoderPath(config.dracoDecoderPath);
-  loader.setDRACOLoader(draco);
+  let draco: InstanceType<typeof DRACOLoader> | undefined;
 
   function applyRoughness() {
     if (!model) return;
@@ -1166,6 +1162,20 @@ export function createAsciiObject(
       return;
     }
     try {
+      // Reuse a local bitmap already being loaded by an <img> (e.g. the intro poster).
+      // A separate fetch would bypass the browser's image request deduplication.
+      if (/^\/(?!\/).+\.(?:webp|png|jpe?g)$/i.test(src)) {
+        const image = new Image();
+        image.src = src;
+        await image.decode();
+        if (disposed || token !== loadToken) return;
+        const scale = Math.min(1, RASTER_SIZE / Math.max(image.naturalWidth, image.naturalHeight));
+        const source = drawToCanvas(image, image.naturalWidth * scale, image.naturalHeight * scale);
+        adoptModel(createImageObject(source, renderer.capabilities.getMaxAnisotropy()));
+        config.onLoad?.();
+        return;
+      }
+
       const response = await fetch(src);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const buffer = await response.arrayBuffer();
@@ -1175,7 +1185,15 @@ export function createAsciiObject(
       if (!kind) throw new Error("Unrecognized asset format");
 
       if (kind === "glb" || kind === "gltf") {
+        // Image logos do not need either of the 3D model decoders.
+        const [{ GLTFLoader }, { DRACOLoader }] = await Promise.all([
+          import("three/addons/loaders/GLTFLoader.js"),
+          import("three/addons/loaders/DRACOLoader.js"),
+        ]);
+        if (disposed || token !== loadToken) return;
+        draco ??= new DRACOLoader();
         draco.setDecoderPath(config.dracoDecoderPath);
+        const loader = new GLTFLoader().setDRACOLoader(draco);
         const resourcePath = src.slice(0, src.lastIndexOf("/") + 1);
         const data = kind === "glb" ? buffer : new TextDecoder().decode(bytes);
         const gltf = await loader.parseAsync(data, resourcePath);
@@ -1444,7 +1462,7 @@ export function createAsciiObject(
       if (roomScene) disposeObject(roomScene);
       envTarget?.dispose();
       pmrem.dispose();
-      draco.dispose();
+      draco?.dispose();
       target.dispose();
       cellTarget.dispose();
       cellMaterial.dispose();

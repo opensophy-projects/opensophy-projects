@@ -23,32 +23,24 @@
 	const tabRefs = new SvelteMap<number, HTMLButtonElement>();
 
 	let rootEl = $state<HTMLDivElement | null>(null);
-	let highlightedSources = $state<Record<string, { light: string; dark: string }>>({});
-	let highlightTabs:
-		| ((next: SourceTab[]) => Record<string, { light: string; dark: string }>)
-		| null = null;
-	let highlighterStarted = false;
+	let highlighter = $state.raw<ReturnType<typeof import('$lib/utils/highlighter').getHighlighter>>();
+	const highlighted = $derived.by(() => {
+		if (!highlighter || !activeSource) return null;
+		const lang = activeSource.language ?? 'typescript';
+		if (!highlighter.getLoadedLanguages().includes(lang)) return null;
+		return highlighter.codeToHtml(activeSource.code, {
+			lang,
+			themes: { light: 'github-light', dark: 'github-dark' }
+		});
+	});
 
 	async function loadHighlighter() {
-		if (highlighterStarted) return;
-		highlighterStarted = true;
+		if (!tabs.length) return;
 		try {
 			const { getHighlighter } = await import('$lib/utils/highlighter');
-			const highlighter = getHighlighter();
-			highlightTabs = (next: SourceTab[]) => {
-				const highlighted: Record<string, { light: string; dark: string }> = {};
-				for (const tab of next) {
-					const lang = tab.language ?? 'typescript';
-					highlighted[tab.name] = {
-						light: highlighter.codeToHtml(tab.code, { lang, theme: 'github-light' }),
-						dark: highlighter.codeToHtml(tab.code, { lang, theme: 'github-dark' })
-					};
-				}
-				return highlighted;
-			};
-			highlightedSources = highlightTabs(tabs);
+			highlighter = getHighlighter();
 		} catch {
-			highlighterStarted = false;
+			// The plain text remains readable when highlighting is unavailable.
 		}
 	}
 
@@ -68,12 +60,6 @@
 		);
 		observer.observe(target);
 		return () => observer.disconnect();
-	});
-
-	$effect(() => {
-		const currentTabs = tabs;
-		if (!highlightTabs) return;
-		highlightedSources = highlightTabs(currentTabs);
 	});
 
 	$effect(() => {
@@ -210,11 +196,10 @@
 			class="p-4 text-sm *:mt-0 *:rounded-none *:border-0 *:bg-transparent *:p-0 *:inset-shadow-none"
 		>
 			{#if activeSource}
-				{#if highlightedSources[activeSource.name]}
+				{#if highlighted}
 					<ShikiCodeBlock
 						code=""
-						htmlLight={highlightedSources[activeSource.name].light}
-						htmlDark={highlightedSources[activeSource.name].dark}
+						htmlLight={highlighted}
 						unstyled={true}
 					/>
 				{:else}

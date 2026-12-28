@@ -51,7 +51,7 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"@fontsource/inter": "^5.2.8",
+		"@fontsource-variable/inter": "^6.0.1",
 		"@iconify-icons/solar": "^2.0.10",
 		"@iconify/svelte": "^5.2.5",
 		"@takumi-rs/image-response": "1.0.0-rc.12",

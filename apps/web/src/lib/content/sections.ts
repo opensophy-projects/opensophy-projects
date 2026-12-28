@@ -40,8 +40,8 @@ function basePathFor(id: string): string {
 }
 
 // Glob-импорты контента.
-// В клиентский бандл попадают только лёгкие метаданные (frontmatter + заголовки,
-// см. vite-plugins/content-meta.ts), а сами страницы подгружаются по требованию.
+// Индекс используется при пререндеринге. Клиенту нужны только навигация
+// текущего раздела и данные открытой страницы.
 // Полные исходники доступны только на сервере: $lib/server/content-raw.ts.
 type ContentMeta = ContentFrontmatter & {
 	headings: [number, string][];

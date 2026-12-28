@@ -30,8 +30,8 @@ import {
 import {
 	entries as pageEntries,
 	load as pageLoad
-} from '../src/routes/[section]/[...slug]/+page';
-import { load as layoutLoad } from '../src/routes/[section]/+layout';
+} from '../src/routes/[section]/[...slug]/+page.server';
+import { load as layoutLoad } from '../src/routes/[section]/+layout.server';
 import { handle } from '../src/hooks.server';
 import { siteConfig } from '$lib/config/site';
 import { ContactsState } from '$lib/stores/contacts.svelte';
@@ -202,19 +202,13 @@ describe('public content endpoints', () => {
 				event({ section: 'invalid' }) as Parameters<typeof layoutLoad>[0]
 			)
 		).toThrow();
-		await expect(
-			pageLoad(
-				event({
-					section: 'article',
-					slug: 'missing'
-				}) as Parameters<typeof pageLoad>[0]
-			)
-		).rejects.toMatchObject({ status: 404 });
-		await expect(
-			pageLoad(
-				event({ section: 'article', slug: '' }) as Parameters<typeof pageLoad>[0]
-			)
-		).rejects.toMatchObject({ status: 302 });
+		const loadPage = (slug: string) =>
+			pageLoad(event({ section: 'article', slug }) as Parameters<typeof pageLoad>[0]);
+		expect(await loadPage('general')).toMatchObject({
+			source: expect.stringContaining('{general}.svx')
+		});
+		expect(() => loadPage('missing')).toThrow(expect.objectContaining({ status: 404 }));
+		expect(() => loadPage('')).toThrow(expect.objectContaining({ status: 302 }));
 	});
 	it('preserves canonical SEO title and homepage preload', async () => {
 		const html =
