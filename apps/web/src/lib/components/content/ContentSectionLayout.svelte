@@ -5,6 +5,7 @@
 	import { SvelteMap } from 'svelte/reactivity';
 	import ContentSidebar from '$lib/components/content/ContentSidebar.svelte';
 	import MobileSidebar from '$lib/components/content/MobileSidebar.svelte';
+	import MobileToc from '$lib/components/content/MobileToc.svelte';
 	import { widths, type ContentWidth } from './content-width';
 	import ShellHeader from '$lib/components/content/ShellHeader.svelte';
 	import ScrollArea from '$lib/components/ui-registry/ScrollArea.svelte';
@@ -34,7 +35,7 @@
 	const DEFAULT_CONTENT_SHELL_CLASS =
 		'flex h-full min-h-0 w-full min-w-0 flex-1 lg:pt-2 lg:pr-2 lg:pb-2 lg:pl-4';
 	const DEFAULT_CONTENT_WRAPPER_CLASS_BASE =
-		'inset-shadow relative flex h-full max-h-full min-h-0 w-full min-w-0 flex-col overflow-hidden border border-border bg-background-inset pt-12 lg:overflow-visible lg:rounded-xl lg:pt-0';
+		'inset-shadow relative flex h-full max-h-full min-h-0 w-full min-w-0 flex-col overflow-hidden border-0 border-border bg-background-inset pt-12 lg:overflow-visible lg:rounded-xl lg:border lg:pt-0';
 	const DEFAULT_CONTENT_WRAPPER_CLASS_WITH_ASIDE = '';
 	const DEFAULT_SCROLL_AREA_CLASS_BASE = 'min-h-0 w-full min-w-0 flex-1';
 	const DEFAULT_SCROLL_AREA_CLASS_NO_ASIDE = '';
@@ -254,10 +255,6 @@
 		{repositoryAriaLabel}
 		{searchConfig}
 		{sectionLinks}
-		{headings}
-		{tocTitle}
-		{tocSelector}
-		{scrollContainerId}
 	/>
 
 	<div class={resolvedGridClass}>
@@ -286,6 +283,16 @@
 					asideVisible={!asideHidden}
 					onToggleAside={toggleAside}
 				/>
+				{#if headings.length > 0}
+					<div class="shrink-0 border-b border-border bg-background lg:hidden">
+						<MobileToc
+							{headings}
+							title={tocTitle}
+							selector={tocSelector}
+							{scrollContainerId}
+						/>
+					</div>
+				{/if}
 				<ScrollArea
 					mode="vertical"
 					id={scrollContainerId}

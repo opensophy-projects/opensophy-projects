@@ -1,9 +1,9 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
 	import { cn } from '$lib/utils/cn';
 	import CopyCodeButton from './markdown/CopyCodeButton.svelte';
 	import Pre from './markdown/Pre.svelte';
-	import { getHighlighter } from '$lib/utils/highlighter';
 	import {
 		packageManagers,
 		packageManagerStore,
@@ -110,25 +110,33 @@
 		};
 	});
 
-	const highlightedCommands = $derived.by(() => {
-		const highlighter = getHighlighter();
-		const highlighted = {} as Record<PackageManager, { light: string; dark: string }>;
+	let highlightedCommands = $state<Record<PackageManager, { light: string; dark: string }> | null>(
+		null
+	);
 
-		for (const pm of packageManagers) {
-			const cmd = commands[pm];
-			highlighted[pm] = {
-				light: highlighter.codeToHtml(cmd, {
-					lang: 'bash',
-					theme: 'github-light'
-				}),
-				dark: highlighter.codeToHtml(cmd, {
-					lang: 'bash',
-					theme: 'github-dark'
-				})
-			};
-		}
+	onMount(() => {
+		void import('$lib/utils/highlighter')
+			.then(({ getHighlighter }) => {
+				const highlighter = getHighlighter();
+				const highlighted = {} as Record<PackageManager, { light: string; dark: string }>;
 
-		return highlighted;
+				for (const pm of packageManagers) {
+					const cmd = commands[pm];
+					highlighted[pm] = {
+						light: highlighter.codeToHtml(cmd, {
+							lang: 'bash',
+							theme: 'github-light'
+						}),
+						dark: highlighter.codeToHtml(cmd, {
+							lang: 'bash',
+							theme: 'github-dark'
+						})
+					};
+				}
+
+				highlightedCommands = highlighted;
+			})
+			.catch(() => undefined);
 	});
 </script>
 
@@ -179,12 +187,26 @@
 						data-active={packageManagerStore.active === pm}
 					>
 						<div class="shiki-theme-light">
-							<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-							{@html highlightedCommands[pm].light}
+							{#if highlightedCommands}
+								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+								{@html highlightedCommands[pm].light}
+							{:else}
+								<pre
+									class="shiki github-light m-0 bg-transparent font-mono text-sm"
+									style="background-color: transparent;"
+								><code>{commands[pm]}</code></pre>
+							{/if}
 						</div>
 						<div class="shiki-theme-dark">
-							<!-- eslint-disable-next-line svelte/no-at-html-tags -->
-							{@html highlightedCommands[pm].dark}
+							{#if highlightedCommands}
+								<!-- eslint-disable-next-line svelte/no-at-html-tags -->
+								{@html highlightedCommands[pm].dark}
+							{:else}
+								<pre
+									class="shiki github-dark m-0 bg-transparent font-mono text-sm"
+									style="background-color: transparent;"
+								><code>{commands[pm]}</code></pre>
+							{/if}
 						</div>
 					</div>
 				{/each}

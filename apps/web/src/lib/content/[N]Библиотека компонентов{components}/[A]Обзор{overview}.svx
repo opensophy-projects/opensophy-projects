@@ -106,7 +106,7 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 <Card eyebrow="46" title="Фосфор" href="/components/phosphor">Изометрическая матрица светящихся точек с рябью и послесвечением.</Card>
 <Card eyebrow="47" title="Сервер" href="/components/server">Изометрическая иллюстрация серверной стойки с настраиваемым количеством блоков и состоянием индикаторов.</Card>
 <Card eyebrow="48" title="Ветвление" href="/components/branches-illustration">Интерактивная изометрическая схема веток разработки: узлы коммитов приподнимаются при наведении, а радиус взаимодействия настраивается.</Card>
-<Card eyebrow="49" title="Svelosophy" href="/components/svelosophy">Лента-змейка с орбитами и узлами, реагирующая на курсор. Знак библиотеки компонентов.</Card>
+<Card eyebrow="49" title="S-символ" href="/components/svelosophy">Иллюстрация ленты-змейки с орбитами и узлами, реагирующая на курсор.</Card>
 <Card eyebrow="50" title="Аналитика" href="/components/analytics-illustr">Панель аналитики под лупой: столбцы нагрузки вытягиваются за курсором.</Card>
 </Cards>
 

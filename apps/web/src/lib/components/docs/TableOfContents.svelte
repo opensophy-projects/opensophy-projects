@@ -1,10 +1,13 @@
 <script lang="ts">
 	import { fromAction } from 'svelte/attachments';
+	import { untrack } from 'svelte';
+	import { slide } from 'svelte/transition';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import { cn } from '$lib/utils/cn';
 	import { page } from '$app/state';
 	import SolarIcon from '@iconify/svelte/dist/OfflineIcon.svelte';
 	import tableOfContentsIcon from '@iconify-icons/solar/list-bold-duotone';
+	import altArrowDownIcon from '@iconify-icons/solar/alt-arrow-down-bold-duotone';
 	import type { ContentTocHeading } from '$lib/content/sections';
 
 	type TocItem = ContentTocHeading & {
@@ -29,15 +32,19 @@
 		scrollContainerId?: string;
 		headings?: ContentTocHeading[];
 		maxHeight?: string;
+		variant?: 'default' | 'mobile';
 	};
 
 	const props = $props();
+	const variant = $derived((props as Props).variant ?? 'default');
 	const selector = $derived(
 		(props as Props).selector ?? '[data-doc-content] h2, [data-doc-content] h3'
 	);
 	const title = $derived((props as Props).title ?? 'On this page');
 	const emptyLabel = $derived((props as Props).emptyLabel ?? 'No headings');
-	const minViewportWidth = $derived((props as Props).minViewportWidth ?? 1280);
+	const minViewportWidth = $derived(
+		variant === 'mobile' ? 0 : ((props as Props).minViewportWidth ?? 1280)
+	);
 	const scrollContainerId = $derived((props as Props).scrollContainerId ?? null);
 	const initialHeadings = $derived(normalizeHeadings((props as Props).headings));
 	const maxHeight = $derived((props as Props).maxHeight ?? '70vh');
@@ -55,7 +62,11 @@
 	let pendingIndicatorFrame: number | null = null;
 	let lastPulsedRangeKey = '';
 	let viewportWidth = $state(0);
-	const tocViewportActive = $derived(viewportWidth >= minViewportWidth);
+	const tocViewportActive = $derived(
+		variant === 'mobile'
+			? viewportWidth > 0 && viewportWidth < 1024
+			: viewportWidth >= minViewportWidth
+	);
 	let collectFrame: number | null = null;
 	let collectCleanup: (() => void) | undefined;
 
@@ -77,6 +88,34 @@
 	let pulsingDotIds = $state<string[]>([]);
 	const uid = $props.id();
 	const linksWrapperId = `toc-links-wrapper-${uid}`;
+	const mobilePanelId = `mobile-toc-panel-${uid}`;
+
+	let mobileOpen = $state(false);
+	let mobileRootEl = $state<HTMLElement | null>(null);
+	let displayedHeadingId = $state('');
+	let rollDirection = $state(1);
+	let headingEngaged = $state(false);
+	const progressRadius = 7.5;
+	const progressCircumference = 2 * Math.PI * progressRadius;
+
+	const topActiveId = $derived(
+		headingEngaged ? (indicatorRange?.startId ?? activeId) : ''
+	);
+	const activeHeading = $derived(renderedHeadings.find((heading) => heading.id === topActiveId));
+	const progress = $derived.by(() => {
+		if (!headingEngaged || renderedHeadings.length === 0) return 0;
+		const activeIndex = renderedHeadings.findIndex(
+			(heading) => heading.id === (indicatorRange?.endId ?? activeId)
+		);
+		return ((activeIndex + 1) / renderedHeadings.length) * 100;
+	});
+
+	function prefersReducedMotion() {
+		return (
+			typeof window !== 'undefined' &&
+			window.matchMedia('(prefers-reduced-motion: reduce)').matches
+		);
+	}
 
 	const currentPath = $derived(page.url.pathname);
 
@@ -120,6 +159,7 @@
 		headings = nextHeadings;
 		syncHeadingOrder(nextHeadings);
 		activeId = nextHeadings[0]?.id ?? '';
+		headingEngaged = false;
 		lineHeight = 0;
 		indicatorTop = 0;
 		indicatorHeight = 0;
@@ -135,6 +175,7 @@
 			headingOrder.clear();
 		}
 		activeId = '';
+		headingEngaged = false;
 		lineHeight = 0;
 		indicatorTop = 0;
 		indicatorHeight = 0;
@@ -529,6 +570,7 @@
 
 		const updateActive = () => {
 			let current = parsed[0]?.id ?? '';
+			let engaged = false;
 			const scrollEl = getScrollContainer();
 			const isWindow = scrollEl === window;
 			const scrollY = isWindow ? window.scrollY : (scrollEl as HTMLElement).scrollTop;
@@ -550,6 +592,7 @@
 				}
 				if (rect.top - ACTIVE_OFFSET <= viewportTop + VISIBLE_BUFFER) {
 					current = item.id;
+					engaged = true;
 				}
 			}
 
@@ -557,8 +600,10 @@
 			const scrolledBottom = scrollY + viewportHeight;
 			if (scrolledBottom >= scrollHeight - 20) {
 				current = last.id;
+				engaged = true;
 			}
 
+			headingEngaged = engaged;
 			activeId = current;
 			const range: IndicatorRange | null =
 				visibleIds.length > 0
@@ -666,6 +711,13 @@
 
 		return {
 			update(nextDeps: { path: string; active: boolean; selector: string }) {
+				if (
+					nextDeps.path !== currentDeps.path ||
+					nextDeps.active !== currentDeps.active ||
+					nextDeps.selector !== currentDeps.selector
+				) {
+					mobileOpen = false;
+				}
 				currentDeps = nextDeps;
 				run();
 			},
@@ -734,6 +786,49 @@
 			}
 		};
 	}
+
+	function selectHeading(event: MouseEvent, id: string) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+		pulseDot(id);
+		if (variant === 'mobile') {
+			mobileOpen = false;
+			requestAnimationFrame(() => {
+				const heading = document.getElementById(id);
+				if (heading) {
+					heading.tabIndex = -1;
+					heading.focus({ preventScroll: true });
+				}
+			});
+		}
+	}
+
+	$effect(() => {
+		const nextId = activeHeading?.id ?? '';
+		if (nextId === displayedHeadingId) return;
+		const previousId = untrack(() => displayedHeadingId);
+		const prevIndex = renderedHeadings.findIndex((heading) => heading.id === previousId);
+		const nextIndex = renderedHeadings.findIndex((heading) => heading.id === nextId);
+		rollDirection = nextIndex >= prevIndex ? 1 : -1;
+		displayedHeadingId = nextId;
+	});
+
+	$effect(() => {
+		if (variant !== 'mobile' || !mobileOpen) return;
+		const onClickOutside = (event: MouseEvent) => {
+			if (!(event.target instanceof Node)) return;
+			if (mobileRootEl?.contains(event.target)) return;
+			mobileOpen = false;
+		};
+		const onKeydown = (event: KeyboardEvent) => {
+			if (event.key === 'Escape') mobileOpen = false;
+		};
+		document.addEventListener('click', onClickOutside);
+		window.addEventListener('keydown', onKeydown);
+		return () => {
+			document.removeEventListener('click', onClickOutside);
+			window.removeEventListener('keydown', onKeydown);
+		};
+	});
 </script>
 
 <svelte:window bind:innerWidth={viewportWidth} />
@@ -746,14 +841,76 @@
 		selector
 	}))}
 >
+	{#if variant === 'mobile'}
+		{#if renderedHeadings.length > 0}
+			<div bind:this={mobileRootEl} role="navigation" aria-label={title} class="relative">
+				<button
+					type="button"
+					aria-expanded={mobileOpen}
+					aria-controls={mobilePanelId}
+					onclick={() => {
+						mobileOpen = !mobileOpen;
+					}}
+					class="flex h-10 w-full cursor-pointer items-center gap-2.5 px-4 text-start text-sm text-foreground-muted outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-inset"
+				>
+					{@render tocProgress()}
+					<span
+						class={cn(
+							'flex min-w-0 flex-1 overflow-hidden transition-colors duration-200 motion-reduce:transition-none',
+							mobileOpen && 'text-foreground'
+						)}
+					>
+						{#key displayedHeadingId}
+							<span
+								class="toc-roll-in truncate"
+								style={`--toc-roll: ${rollDirection.toString()};`}
+							>
+								{activeHeading?.text ?? title}
+							</span>
+						{/key}
+					</span>
+					<SolarIcon
+						icon={altArrowDownIcon}
+						width={16}
+						class={cn(
+							'mx-0.5 shrink-0 transition-transform duration-200 motion-reduce:transition-none',
+							mobileOpen && 'rotate-180'
+						)}
+					/>
+				</button>
+
+				{#if mobileOpen}
+					<div
+						id={mobilePanelId}
+						class="overflow-hidden"
+						transition:slide={{ duration: prefersReducedMotion() ? 0 : 220 }}
+					>
+						<div
+							class="flex max-h-[13.75rem] flex-col overflow-hidden px-6 py-3"
+							style="--toc-fade-color: var(--color-background); --toc-halo: var(--color-background);"
+						>
+							{@render tocList(false)}
+						</div>
+					</div>
+				{/if}
+			</div>
+		{/if}
+	{:else}
+		{@render tocList(true)}
+	{/if}
+</div>
+
+{#snippet tocList(showTitle: boolean)}
 	{#if renderedHeadings.length > 0}
 		<nav aria-label={title}>
-			<div
-				class="mb-2 flex items-center gap-2 text-xs font-medium tracking-wide text-foreground-muted/70 uppercase"
-			>
-				<SolarIcon icon={tableOfContentsIcon} width={16} />
-				{title}
-			</div>
+			{#if showTitle}
+				<div
+					class="mb-2 flex items-center gap-2 text-xs font-medium tracking-wide text-foreground-muted/70 uppercase"
+				>
+					<SolarIcon icon={tableOfContentsIcon} width={16} />
+					{title}
+				</div>
+			{/if}
 
 			<!--
 				Outer wrapper is `relative` so the fade overlays below can be
@@ -805,9 +962,8 @@
 								>
 									<a
 										href={`#${heading.id}`}
-										onclick={() => {
-											pulseDot(heading.id);
-										}}
+										onclick={(event) => selectHeading(event, heading.id)}
+										aria-current={activeId === heading.id ? 'location' : undefined}
 										class={cn(
 											'flex items-center gap-2 py-1 font-medium tracking-normal transition-[color] duration-150 ease-out',
 											isLinkHighlighted(heading.id)
@@ -827,6 +983,7 @@
 										<span
 											class={cn(
 												'min-w-0 pl-1',
+												variant === 'mobile' && 'flex-1 truncate',
 												isLinkHighlighted(heading.id) && 'text-accent'
 											)}
 										>
@@ -862,7 +1019,47 @@
 	{:else}
 		<div class="hidden text-sm tracking-normal text-foreground-muted/70 lg:block">{emptyLabel}</div>
 	{/if}
-</div>
+{/snippet}
+
+{#snippet tocProgress()}
+	<svg
+		role="progressbar"
+		aria-label="Прогресс чтения"
+		aria-valuemin={0}
+		aria-valuemax={100}
+		aria-valuenow={Math.round(progress)}
+		viewBox="0 0 18 18"
+		width={18}
+		height={18}
+		class={cn(
+			'shrink-0 transition-colors duration-200 motion-reduce:transition-none',
+			mobileOpen ? 'text-accent' : 'text-foreground-muted'
+		)}
+	>
+		<circle
+			cx="9"
+			cy="9"
+			r={progressRadius}
+			fill="none"
+			stroke-width="1.5"
+			stroke="currentColor"
+			stroke-opacity="0.25"
+		/>
+		<circle
+			cx="9"
+			cy="9"
+			r={progressRadius}
+			fill="none"
+			stroke-width="1.5"
+			stroke="currentColor"
+			stroke-linecap="round"
+			stroke-dasharray={progressCircumference}
+			stroke-dashoffset={progressCircumference * (1 - progress / 100)}
+			transform="rotate(-90 9 9)"
+			class="transition-[stroke-dashoffset] duration-300 ease-out motion-reduce:transition-none"
+		/>
+	</svg>
+{/snippet}
 
 <style>
 	.toc-active-line {
@@ -879,7 +1076,7 @@
 
 	.toc-dot {
 		background-color: var(--color-foreground-muted);
-		box-shadow: 0 0 0 2px var(--color-background);
+		box-shadow: 0 0 0 2px var(--toc-halo, var(--color-background));
 		opacity: 0.72;
 	}
 
@@ -887,7 +1084,7 @@
 		background-color: var(--color-accent);
 		box-shadow:
 			inset 0 1px oklch(from var(--color-white-fixed) l c h / 0.35),
-			0 0 0 2px var(--color-background),
+			0 0 0 2px var(--toc-halo, var(--color-background)),
 			0 0 10px oklch(from var(--color-accent) l c h / 0.38);
 		opacity: 1;
 	}
@@ -907,20 +1104,32 @@
 	@keyframes toc-dot-pulse {
 		0% {
 			transform: scale(1);
-			box-shadow: 0 0 0 2px var(--color-background);
+			box-shadow: 0 0 0 2px var(--toc-halo, var(--color-background));
 		}
 
 		12% {
 			transform: scale(1.15);
 			background-color: var(--color-accent);
 			box-shadow:
-				0 0 0 2px var(--color-background),
+				0 0 0 2px var(--toc-halo, var(--color-background)),
 				0 0 0 3px oklch(from var(--color-accent) l c h / 0.18),
 				0 0 18px oklch(from var(--color-accent) l c h / 0.52);
 		}
 
 		100% {
 			transform: scale(1);
+		}
+	}
+
+	.toc-roll-in {
+		animation: toc-roll-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@keyframes toc-roll-in {
+		from {
+			opacity: 0;
+			translate: 0 calc(var(--toc-roll, 1) * 0.6em);
+			filter: blur(2px);
 		}
 	}
 
@@ -953,5 +1162,11 @@
 	.toc-fade-bottom {
 		mask-image: linear-gradient(to top, black 0%, black 15%, transparent 100%);
 		-webkit-mask-image: linear-gradient(to top, black 0%, black 15%, transparent 100%);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.toc-roll-in {
+			animation: none;
+		}
 	}
 </style>

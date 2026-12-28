@@ -2,7 +2,7 @@
 icon: card-bold-duotone
 title: Рельефная карточка
 description: Неоморфная карточка с пятью вариантами рельефа и настраиваемыми тенями.
-keywords: 'Opensophy, Svelosophy, NeumorphicCard, Neumorphism, UI'
+keywords: 'Opensophy, NeumorphicCard, Neumorphism, UI'
 ---
 
 <script lang="ts">
@@ -41,6 +41,6 @@ keywords: 'Opensophy, Svelosophy, NeumorphicCard, Neumorphism, UI'
 | `intensity` | `number` | 0.22 | Интенсивность теней от 0 до 1 |
 | `angle` | `number` | 45 | Угол освещения |
 | `padding` | `number` | 24 | Внутренний отступ, px |
-| `background` | `string` | — | CSS-цвет фона |
+| `background` | `string` | `var(--color-background-inset)` | CSS-фон карточки; в демо выбирается из токенов темы |
 | `children` | `Snippet` | — | Содержимое |
 | `class`, `style` | HTML-атрибуты | — | Дополнительное оформление |

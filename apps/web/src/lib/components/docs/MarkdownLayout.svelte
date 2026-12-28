@@ -42,7 +42,6 @@
 	export { default as Columns } from './markdown/Columns.svelte';
 	export { default as Chart } from './markdown/Chart.svelte';
 	export { default as MarkdownChart } from './markdown/MarkdownChart.svelte';
-	export { default as Katex } from './markdown/Katex.svelte';
 </script>
 
 <script lang="ts">

@@ -11,6 +11,7 @@ import {
 } from '$lib/content/manifest';
 import GithubSlugger from 'github-slugger';
 import type { Component } from 'svelte';
+import { contentMeta } from 'virtual:content-index';
 
 export type ContentSectionId = string;
 
@@ -48,11 +49,7 @@ type ContentMeta = ContentFrontmatter & {
 	categoryIconData?: ContentItem['icon'];
 };
 
-const allSvxMeta = import.meta.glob<ContentMeta>('/src/lib/content/**/*.svx', {
-	query: '?meta',
-	eager: true,
-	import: 'default'
-});
+const allSvxMeta = contentMeta as Record<string, ContentMeta>;
 
 const allSvelteMetadatas = import.meta.glob<Record<string, unknown>>(
 	'/src/lib/content/**/*.svelte',

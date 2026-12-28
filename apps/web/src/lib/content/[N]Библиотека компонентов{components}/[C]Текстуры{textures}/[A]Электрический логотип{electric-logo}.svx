@@ -8,7 +8,7 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
 <script lang="ts">
   import { ComponentPreview } from '$lib';
   import ElectricLogo from '$lib/components/ui-registry/Electriclogo.svelte';
-  import { ElectriclogoSource } from '$lib/components/ui-registry/ui-demo-sources';
+  import ElectriclogoSource from '$lib/components/ui-registry/Electriclogo.svelte?raw';
   import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
 
   const controls: ComponentPreviewControl[] = [

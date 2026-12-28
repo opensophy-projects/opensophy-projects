@@ -1,9 +1,9 @@
 ---
 icon: infinity-bold-duotone
 categoryIcon: gallery-bold-duotone
-title: Svelosophy
-description: Иллюстрация ленты-змейки с орбитами и узлами — фирменный знак библиотеки компонентов Svelosophy.
-keywords: 'Opensophy, Svelosophy, Svelte, SVG, illustration, UI components'
+title: S-символ
+description: Иллюстрация ленты-змейки с орбитами и узлами.
+keywords: 'Opensophy, S-символ, Svelte, SVG, illustration, UI components'
 ---
 
 <script lang="ts">
@@ -26,9 +26,9 @@ keywords: 'Opensophy, Svelosophy, Svelte, SVG, illustration, UI components'
 	];
 </script>
 
-# Svelosophy
+# S-символ
 
-`Svelosophy` — иллюстрация-лента с орбитами и узлами. Это знак библиотеки компонентов: тонкая линия, минимум деталей и живая реакция на курсор.
+Компонент `Svelosophy` — иллюстрация ленты-змейки с орбитами и узлами: тонкая линия, минимум деталей и живая реакция на курсор.
 
 Рисунок построен на токенах темы, поэтому одинаково читается в светлой и тёмной теме. Наведите курсор: лента и орбиты слегка расходятся в разные стороны.
 
@@ -60,7 +60,7 @@ keywords: 'Opensophy, Svelosophy, Svelte, SVG, illustration, UI components'
 | `accent` | `string` | `'var(--accent)'` | Цвет ленты и точек-узлов |
 | `intensity` | `number` | `1` | Амплитуда реакции на курсор; `0` — без реакции |
 | `width` | `string` | `'min(92vw, 520px)'` | CSS-ширина иллюстрации |
-| `label` | `string` | `'Лента Svelosophy с орбитами и узлами'` | Доступное имя SVG |
+| `label` | `string` | `'S-символ с орбитами и узлами'` | Доступное имя SVG |
 
 ## Темизация
 

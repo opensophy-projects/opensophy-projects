@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { onMount } from 'svelte';
 	import { SvelteMap } from 'svelte/reactivity';
-	import { getHighlighter } from '$lib/utils/highlighter';
 	import ScrollArea from '$lib/components/ui-registry/ScrollArea.svelte';
 	import ShikiCodeBlock from '../ShikiCodeBlock.svelte';
 	import CopyCodeButton from '../markdown/CopyCodeButton.svelte';
@@ -22,24 +22,58 @@
 
 	const tabRefs = new SvelteMap<number, HTMLButtonElement>();
 
-	const highlightedSources = $derived.by(() => {
-		const highlighter = getHighlighter();
-		const highlighted: Record<string, { light: string; dark: string }> = {};
+	let rootEl = $state<HTMLDivElement | null>(null);
+	let highlightedSources = $state<Record<string, { light: string; dark: string }>>({});
+	let highlightTabs:
+		| ((next: SourceTab[]) => Record<string, { light: string; dark: string }>)
+		| null = null;
+	let highlighterStarted = false;
 
-		tabs.forEach((tab) => {
-			const lang = tab.language ?? 'typescript';
-			const light = highlighter.codeToHtml(tab.code, {
-				lang,
-				theme: 'github-light'
-			});
-			const dark = highlighter.codeToHtml(tab.code, {
-				lang,
-				theme: 'github-dark'
-			});
-			highlighted[tab.name] = { light, dark };
-		});
+	async function loadHighlighter() {
+		if (highlighterStarted) return;
+		highlighterStarted = true;
+		try {
+			const { getHighlighter } = await import('$lib/utils/highlighter');
+			const highlighter = getHighlighter();
+			highlightTabs = (next: SourceTab[]) => {
+				const highlighted: Record<string, { light: string; dark: string }> = {};
+				for (const tab of next) {
+					const lang = tab.language ?? 'typescript';
+					highlighted[tab.name] = {
+						light: highlighter.codeToHtml(tab.code, { lang, theme: 'github-light' }),
+						dark: highlighter.codeToHtml(tab.code, { lang, theme: 'github-dark' })
+					};
+				}
+				return highlighted;
+			};
+			highlightedSources = highlightTabs(tabs);
+		} catch {
+			highlighterStarted = false;
+		}
+	}
 
-		return highlighted;
+	onMount(() => {
+		const target = rootEl;
+		if (!target || typeof IntersectionObserver === 'undefined') {
+			void loadHighlighter();
+			return;
+		}
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				observer.disconnect();
+				void loadHighlighter();
+			},
+			{ rootMargin: '0px' }
+		);
+		observer.observe(target);
+		return () => observer.disconnect();
+	});
+
+	$effect(() => {
+		const currentTabs = tabs;
+		if (!highlightTabs) return;
+		highlightedSources = highlightTabs(currentTabs);
 	});
 
 	$effect(() => {
@@ -121,6 +155,7 @@
 </script>
 
 <div
+	bind:this={rootEl}
 	class="mt-2 flex flex-1 flex-col overflow-hidden rounded-md rounded-b-md bg-background card"
 >
 	{#if tabs.length}
@@ -175,12 +210,19 @@
 			class="p-4 text-sm *:mt-0 *:rounded-none *:border-0 *:bg-transparent *:p-0 *:inset-shadow-none"
 		>
 			{#if activeSource}
-				<ShikiCodeBlock
-					code=""
-					htmlLight={highlightedSources[activeSource.name].light}
-					htmlDark={highlightedSources[activeSource.name].dark}
-					unstyled={true}
-				/>
+				{#if highlightedSources[activeSource.name]}
+					<ShikiCodeBlock
+						code=""
+						htmlLight={highlightedSources[activeSource.name].light}
+						htmlDark={highlightedSources[activeSource.name].dark}
+						unstyled={true}
+					/>
+				{:else}
+					<pre
+						class="shiki github-light m-0 bg-transparent font-mono text-sm leading-relaxed"
+						style="background-color: transparent;"
+					><code>{activeSource.code}</code></pre>
+				{/if}
 			{:else}
 				{@render codeSlot?.()}
 			{/if}

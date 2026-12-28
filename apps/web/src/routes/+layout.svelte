@@ -2,14 +2,13 @@
 	import './layout.css';
 	import './illustration-theme.css';
 	import { page } from '$app/state';
-	import CommandPalette from '$lib/components/content/search/CommandPalette.svelte';
 	import SiteIntro from '$lib/components/home/SiteIntro.svelte';
 	import { contentUiDefaults } from '$lib/config/content-ui';
 	import { siteConfig } from '$lib/config/site';
 	import { flagshipProducts } from '$lib/config/products';
-	import { getContentSectionByPathname, getContentSectionUiConfig } from '$lib/content/sections';
 	import type { SectionUiConfig } from '$lib/config/content-ui';
-	import { type Snippet } from 'svelte';
+	import { onMount, type Component, type Snippet } from 'svelte';
+	import { searchState } from '$lib/stores/search.svelte';
 
 	const { children }: { children: Snippet } = $props();
 
@@ -20,13 +19,33 @@
 	const currentUrl = $derived(currentPage.url);
 	const currentPath = $derived(currentUrl.pathname);
 	const isHomeRoute = $derived(isHomePath(currentPath));
-	const currentSection = $derived(getContentSectionByPathname(currentPath));
-	const currentSectionUi = $derived(
-		currentSection ? getContentSectionUiConfig(currentSection.id) : null
-	);
-	const searchConfig = $derived<SectionUiConfig['search']>(
-		currentSectionUi?.search ?? contentUiDefaults.search
-	);
+	const searchConfig: SectionUiConfig['search'] = contentUiDefaults.search;
+
+	let CommandPalette = $state<Component | null>(null);
+
+	onMount(() => {
+		const hotkey = searchConfig.hotkey;
+		function handleKeydown(e: KeyboardEvent) {
+			if (CommandPalette || !hotkey.enabled || !searchConfig.enabled) return;
+			const matchesModifier = hotkey.metaOrCtrl ? e.metaKey || e.ctrlKey : true;
+			const matchesKey = e.key.toLowerCase() === hotkey.key.toLowerCase();
+			if (matchesModifier && matchesKey) {
+				e.preventDefault();
+				searchState.toggle();
+			}
+		}
+		window.addEventListener('keydown', handleKeydown);
+		return () => window.removeEventListener('keydown', handleKeydown);
+	});
+
+	$effect(() => {
+		if (!searchState.isOpen || CommandPalette) return;
+		void import('$lib/components/content/search/CommandPalette.svelte')
+			.then((module) => {
+				CommandPalette = module.default;
+			})
+			.catch(() => undefined);
+	});
 	const siteOrigin = new URL(siteConfig.url).origin;
 	const canonicalUrl = $derived(new URL(currentPath, siteOrigin).href);
 
@@ -179,5 +198,5 @@
 </svelte:head>
 
 <SiteIntro />
-<CommandPalette {searchConfig} />
+{#if CommandPalette}<CommandPalette {searchConfig} />{/if}
 {@render children()}

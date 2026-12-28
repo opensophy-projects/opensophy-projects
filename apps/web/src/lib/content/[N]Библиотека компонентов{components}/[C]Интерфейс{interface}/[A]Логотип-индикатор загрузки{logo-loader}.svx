@@ -8,7 +8,7 @@ keywords: 'Opensophy, LogoLoader, logo loader, WebGL, индикатор заг�
 <script lang="ts">
 	import { ComponentPreview } from '$lib';
 	import LogoLoader from '$lib/components/ui-registry/LogoLoader.svelte';
-	import { LogoLoaderSource } from '$lib/components/ui-registry/ui-demo-sources';
+	import LogoLoaderSource from '$lib/components/ui-registry/LogoLoader.svelte?raw';
 	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
 
 	const controls: ComponentPreviewControl[] = [

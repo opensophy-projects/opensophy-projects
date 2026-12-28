@@ -54,10 +54,10 @@
 
 <style>
   .neo-card {
-    --neo-base: #e9eaee;
-    --neo-shadow-color: #444e70;
-    --neo-light-color: #ffffff;
-    --neo-text: #303440;
+    --neo-base: var(--color-background-inset, #e9eaee);
+    --neo-shadow-color: var(--color-foreground-muted, #444e70);
+    --neo-light-color: var(--color-background, #ffffff);
+    --neo-text: var(--color-foreground, #303440);
     --neo-highlight-strength: calc(var(--neo-strength) * 2.8);
     --neo-shadow-strength: var(--neo-strength);
     --neo-bg: var(--neo-bg-override, var(--neo-base));
@@ -83,33 +83,13 @@
     background: linear-gradient(var(--neo-angle), color-mix(in srgb, var(--neo-bg) 96%, var(--neo-shadow-color)), color-mix(in srgb, var(--neo-bg) 92%, var(--neo-light-color)));
   }
   .neo-card[data-theme='dark'],
-  :global(.dark) .neo-card[data-theme='auto'],
-  :global([data-theme='dark']) .neo-card[data-theme='auto'] {
-    --neo-base: #24262d;
+  :global(.dark) .neo-card[data-theme='auto'] {
+    --neo-base: var(--color-background-inset, #24262d);
     --neo-shadow-color: #000000;
-    --neo-light-color: #24262d;
-    --neo-highlight-strength: 0%;
+    --neo-light-color: var(--color-foreground, #ffffff);
+    --neo-highlight-strength: calc(var(--neo-strength) * 1.6);
     --neo-shadow-strength: calc(var(--neo-strength) * 2.8);
-    --neo-text: #e8e9ee;
-  }
-  @media (prefers-color-scheme: dark) {
-    .neo-card[data-theme='auto'] {
-      --neo-base: #24262d;
-      --neo-shadow-color: #000000;
-      --neo-light-color: #24262d;
-      --neo-highlight-strength: 0%;
-      --neo-shadow-strength: calc(var(--neo-strength) * 2.8);
-      --neo-text: #e8e9ee;
-    }
-    :global(.light) .neo-card[data-theme='auto'],
-    :global([data-theme='light']) .neo-card[data-theme='auto'] {
-      --neo-base: #e9eaee;
-      --neo-shadow-color: #444e70;
-      --neo-light-color: #ffffff;
-      --neo-highlight-strength: calc(var(--neo-strength) * 2.8);
-      --neo-shadow-strength: var(--neo-strength);
-      --neo-text: #303440;
-    }
+    --neo-text: var(--color-foreground, #e8e9ee);
   }
   @media (prefers-reduced-motion: reduce) {
     .neo-card { transition: none; }

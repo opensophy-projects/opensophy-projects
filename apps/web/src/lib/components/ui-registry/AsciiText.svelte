@@ -201,7 +201,7 @@
     autoFit?: boolean;
     /** Пустые колонки между буквами. */
     letterSpacing?: number;
-    /** Любой CSS-цвет. По умолчанию наследуется цвет текста. */
+    /** Любой CSS-цвет. По умолчанию используется акцентный цвет темы. */
     color?: string;
     /** Мягкое свечение за глифами. */
     glow?: boolean;
@@ -216,7 +216,7 @@
     fontSize = 14,
     autoFit = true,
     letterSpacing = 2,
-    color,
+    color = "var(--color-accent, #f43f5e)",
     glow = false,
     ramp = DEFAULT_RAMP,
     class: className,
@@ -281,6 +281,6 @@
     aria-hidden="true"
     class="m-0 w-full text-center font-mono leading-none whitespace-pre select-none"
     style:font-size="{size}px"
-    style:color
+    style:color={color || undefined}
     style:text-shadow={glow ? "0 0 0.5em currentColor" : undefined}>{frame}</pre>
 </div>

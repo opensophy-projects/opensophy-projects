@@ -8,7 +8,7 @@ keywords: 'Opensophy, LaserFlow, WebGL, shader, laser, UI components, библи
 <script lang="ts">
 	import { ComponentPreview } from '$lib';
 	import LaserFlowDemo from '$lib/components/ui-registry/LaserFlowDemo.svelte';
-	import { LaserFlowSource } from '$lib/components/ui-registry/ui-demo-sources';
+	import LaserFlowSource from '$lib/components/ui-registry/LaserFlow.svelte?raw';
 	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
 
 	const controls: ComponentPreviewControl[] = [

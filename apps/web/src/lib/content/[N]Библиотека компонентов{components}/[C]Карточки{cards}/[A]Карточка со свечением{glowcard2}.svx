@@ -9,7 +9,7 @@ keywords: 'Opensophy, Карточка со свечением, glowcard, UI, б
 <script lang="ts">
 	import { ComponentPreview } from '$lib';
 	import GlowCard from '$lib/components/ui-registry/glowcard.svelte';
-	import { GlowCardSource } from '$lib/components/ui-registry/ui-demo-sources';
+	import GlowCardSource from '$lib/components/ui-registry/glowcard.svelte?raw';
 	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
 
 	const controls: ComponentPreviewControl[] = [

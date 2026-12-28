@@ -39,6 +39,8 @@ export interface LaserElements {
   content: HTMLElement;
   /** Canvas the WebGL effect renders to. */
   output: HTMLCanvasElement;
+  /** Enable the experimental Chrome HTML-in-canvas path. */
+  htmlInCanvas?: boolean;
 }
 
 export interface LaserInstance {
@@ -299,6 +301,7 @@ export function createLaser(
   const sourceCtx = source.getContext("2d") as ElementImageContext | null;
   const paintable = source as PaintableCanvas;
   const htmlInCanvas = Boolean(
+    elements.htmlInCanvas &&
     sourceCtx &&
     typeof sourceCtx.drawElementImage === "function" &&
     typeof paintable.requestPaint === "function",
@@ -660,9 +663,11 @@ export function createLaser(
   interface Props extends LaserOptions {
     class?: string;
     children?: import("svelte").Snippet;
+    /** Experimental Chrome HTML-in-canvas path. Disabled by default. */
+    htmlInCanvas?: boolean;
   }
 
-  let { class: className = "", children, ...options }: Props = $props();
+  let { class: className = "", children, htmlInCanvas = false, ...options }: Props = $props();
 
   let sourceEl = $state<HTMLCanvasElement>()!;
   let contentEl = $state<HTMLDivElement>()!;
@@ -671,14 +676,14 @@ export function createLaser(
   let instance: LaserInstance | null = null;
 
   onMount(() => {
-    native = supportsHtmlInCanvas();
+    native = htmlInCanvas && supportsHtmlInCanvas();
     let disposed = false;
     (async () => {
       await tick();
       if (disposed) return;
       if (!sourceEl || !contentEl || !outputEl) return;
       instance = createLaser(
-        { source: sourceEl, content: contentEl, output: outputEl },
+        { source: sourceEl, content: contentEl, output: outputEl, htmlInCanvas: native },
         options,
       );
       if (native && !instance) {
@@ -687,7 +692,7 @@ export function createLaser(
         if (disposed) return;
         if (!sourceEl || !contentEl || !outputEl) return;
         instance = createLaser(
-          { source: sourceEl, content: contentEl, output: outputEl },
+          { source: sourceEl, content: contentEl, output: outputEl, htmlInCanvas: native },
           options,
         );
       }

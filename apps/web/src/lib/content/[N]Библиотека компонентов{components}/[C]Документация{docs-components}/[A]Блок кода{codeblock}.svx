@@ -25,9 +25,16 @@ keywords: 'Opensophy, Блок кода, UI, UI components, библиотека
 	<Pre code="const greeting = 'Привет, мир!';
 console.log(greeting);
 export default greeting;">
-		<pre class="shiki github-light" style="background-color: transparent;"><code><span class="line"><span style="color:#D73A49;">const</span><span style="color:#24292E;"> greeting </span><span style="color:#D73A49;">=</span><span style="color:#032F62;"> 'Привет, мир!'</span><span style="color:#24292E;">;</span></span>
+		<div class="shiki-theme-light">
+			<pre class="shiki github-light" style="background-color: transparent;"><code><span class="line"><span style="color:#D73A49;">const</span><span style="color:#24292E;"> greeting </span><span style="color:#D73A49;">=</span><span style="color:#032F62;"> 'Привет, мир!'</span><span style="color:#24292E;">;</span></span>
 <span class="line"><span style="color:#24292E;">console.</span><span style="color:#6F42C1;">log</span><span style="color:#24292E;">(greeting);</span></span>
 <span class="line"><span style="color:#D73A49;">export</span><span style="color:#D73A49;"> default</span><span style="color:#24292E;"> greeting;</span></span></code></pre>
+		</div>
+		<div class="shiki-theme-dark">
+			<pre class="shiki github-dark" style="background-color: transparent;"><code><span class="line"><span style="color:#FF7B72;">const</span><span style="color:#E1E4E8;"> greeting </span><span style="color:#FF7B72;">=</span><span style="color:#A5D6FF;"> 'Привет, мир!'</span><span style="color:#E1E4E8;">;</span></span>
+<span class="line"><span style="color:#E1E4E8;">console.</span><span style="color:#D2A8FF;">log</span><span style="color:#E1E4E8;">(greeting);</span></span>
+<span class="line"><span style="color:#FF7B72;">export</span><span style="color:#FF7B72;"> default</span><span style="color:#E1E4E8;"> greeting;</span></span></code></pre>
+		</div>
 	</Pre>
 </ComponentPreview>
 

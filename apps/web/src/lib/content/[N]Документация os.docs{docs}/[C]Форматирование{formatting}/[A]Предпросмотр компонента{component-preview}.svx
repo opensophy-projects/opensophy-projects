@@ -9,7 +9,8 @@ keywords: 'Opensophy, Предпросмотр компонента, os.docs, д
 <script lang="ts">
 	import { ComponentPreview } from '$lib';
 	import ThemeToggle from '$lib/components/ui-registry/ThemeToggle.svelte';
-	import { themeToggleSource, themeStoreSource } from '$lib/components/ui-registry/ui-demo-sources';
+	import themeToggleSource from '$lib/components/ui-registry/ThemeToggle.svelte?raw';
+	import themeStoreSource from '$lib/stores/theme.svelte.ts?raw';
 	import Admonition from '$lib/components/docs/markdown/Admonition.svelte';
 </script>
 

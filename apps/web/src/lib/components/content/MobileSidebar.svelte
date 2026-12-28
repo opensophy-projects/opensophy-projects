@@ -3,11 +3,9 @@
 	import { resolve } from '$app/paths';
 	import { onDestroy } from 'svelte';
 	import ContentSidebar from '$lib/components/content/ContentSidebar.svelte';
-	import MobileToc from '$lib/components/content/MobileToc.svelte';
 	import ShellThemeToggle from '$lib/components/content/ShellThemeToggle.svelte';
 	import { brandingConfig } from '$lib/config/branding';
 	import { contentUiDefaults, type SectionUiConfig } from '$lib/config/content-ui';
-	import { getContentSectionLinks, type ContentTocHeading } from '$lib/content/sections';
 	import { siteConfig } from '$lib/config/site';
 	import { searchState } from '$lib/stores/search.svelte';
 	import Logo from '$lib/components/ui-registry/Logo.svelte';
@@ -16,8 +14,6 @@
 	import openPanelFilledLeftIcon from '@iconify-icons/solar/panel-left-bold-duotone';
 	import searchIcon from '@iconify-icons/solar/magnifer-bold-duotone';
 	import type { ContentItem, ContentSectionLink } from '$lib/config/navigation';
-
-	const defaultSectionLinks = getContentSectionLinks();
 
 	const {
 		navigation = [],
@@ -29,11 +25,7 @@
 		repositoryUrl = siteConfig.links.github,
 		repositoryAriaLabel = contentUiDefaults.sidebar.repositoryAriaLabel,
 		searchConfig = contentUiDefaults.search,
-		sectionLinks = defaultSectionLinks,
-		headings = [],
-		tocTitle,
-		tocSelector,
-		scrollContainerId
+		sectionLinks = []
 	}: {
 		navigation?: ContentItem[];
 		navigationLabel?: string;
@@ -45,10 +37,6 @@
 		repositoryAriaLabel?: string;
 		searchConfig?: SectionUiConfig['search'];
 		sectionLinks?: ContentSectionLink[];
-		headings?: ContentTocHeading[];
-		tocTitle?: string;
-		tocSelector?: string;
-		scrollContainerId?: string;
 	} = $props();
 
 	let isOpen = $state(false);
@@ -210,7 +198,7 @@
 <svelte:document onkeydown={handleDocumentKeydown} />
 
 <div
-	class="fixed inset-x-0 top-0 z-40 flex h-12 items-center gap-1.5 border-b border-border bg-background px-3 lg:hidden"
+	class="fixed inset-x-0 top-0 z-40 flex h-12 items-center gap-1.5 bg-background px-3 lg:hidden"
 >
 	<button
 		id={toggleButtonId}
@@ -227,15 +215,6 @@
 		<button type="button" onclick={openSearch} class={iconButtonClass} aria-label="Открыть поиск">
 			<SolarIcon icon={searchIcon} width={16} />
 		</button>
-	{/if}
-	{#if headings.length > 0}
-		<MobileToc
-			{headings}
-			title={tocTitle}
-			selector={tocSelector}
-			{scrollContainerId}
-			buttonClass={iconButtonClass}
-		/>
 	{/if}
 	{#if showThemeToggle}
 		<ShellThemeToggle class={iconButtonClass} />

@@ -213,10 +213,10 @@
 >
 	<div
 		{@attach attachSliderRef}
-		class="relative h-1.5 w-full overflow-hidden rounded-lg bg-fixed-light/10 backdrop-blur-md transition-[height]"
+		class="relative h-1.5 w-full overflow-hidden rounded-lg bg-white/10 backdrop-blur-md transition-[height]"
 	>
 		<div
-			class="absolute inset-0 h-full w-full origin-left bg-fixed-light/20 backdrop-blur-md"
+			class="absolute inset-0 h-full w-full origin-left bg-white/20 backdrop-blur-md"
 			style="transform: scaleX({progressPercent / 100})"
 		></div>
 	</div>
@@ -228,7 +228,7 @@
 
 	<div
 		{@attach attachHoverTimeRef}
-		class="pointer-events-none absolute -top-8 left-0 -translate-x-1/2 rounded bg-fixed-light/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-fixed-light opacity-0 shadow-sm backdrop-blur-md"
+		class="pointer-events-none absolute -top-8 left-0 -translate-x-1/2 rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] leading-none text-white opacity-0 shadow-sm backdrop-blur-md"
 	>
 		{formatTime(hoverTime)}
 	</div>

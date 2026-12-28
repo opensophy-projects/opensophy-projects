@@ -1,5 +1,7 @@
-import { readFile } from 'node:fs/promises';
-import type { Plugin } from 'vite';
+import { readdir, readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { join, relative, resolve, sep } from 'node:path';
+import type { Plugin, ViteDevServer } from 'vite';
 import { parseContentSource } from '../src/lib/content/frontmatter.ts';
 
 /**
@@ -18,9 +20,12 @@ export type ContentMeta = {
 	headings: [number, string][];
 };
 
-const META_QUERY = '?meta';
-const VIRTUAL_PREFIX = '\0content-meta:';
-const VIRTUAL_SUFFIX = '.meta.js';
+const VIRTUAL_ID = 'virtual:content-index';
+const RESOLVED_ID = `\0${VIRTUAL_ID}`;
+const CONTENT_DIR = 'src/lib/content';
+
+const require = createRequire(import.meta.url);
+const iconCache = new Map<string, { width?: number; height?: number; body: string }>();
 
 function extractHeadings(body: string): [number, string][] {
 	const headings: [number, string][] = [];
@@ -40,6 +45,32 @@ function extractHeadings(body: string): [number, string][] {
 	return headings;
 }
 
+async function collectSvxFiles(dir: string): Promise<string[]> {
+	const entries = await readdir(dir, { withFileTypes: true });
+	const files = await Promise.all(
+		entries.map(async (entry) => {
+			const full = join(dir, entry.name);
+			if (entry.isDirectory()) return collectSvxFiles(full);
+			return entry.isFile() && entry.name.endsWith('.svx') ? [full] : [];
+		})
+	);
+	return files.flat();
+}
+
+async function loadIcon(name: string) {
+	const cached = iconCache.get(name);
+	if (cached) return cached;
+
+	const iconPath = require.resolve(`@iconify-icons/solar/${name}`);
+	const source = await readFile(iconPath, 'utf8');
+	const match = /^const data = (\{[\s\S]*\});\s*export default data;?\s*$/.exec(source.trim());
+	if (!match) throw new Error(`Unsupported Solar icon module: ${iconPath}`);
+
+	const data = JSON.parse(match[1]) as { width?: number; height?: number; body: string };
+	iconCache.set(name, data);
+	return data;
+}
+
 export function buildContentMeta(rawSource: string): ContentMeta {
 	const { metadata, body } = parseContentSource(rawSource);
 	return {
@@ -55,38 +86,94 @@ export function buildContentMeta(rawSource: string): ContentMeta {
 }
 
 /**
- * `import.meta.glob('…/*.svx', { query: '?meta' })` отдаёт только frontmatter
- * и заголовки страницы. Навигации, SEO-тегам и оглавлению этого достаточно,
- * поэтому полный текст всех статей больше не едет в браузер на каждой странице.
+ * Собирает единый виртуальный индекс контента: frontmatter, заголовки и
+ * данные иконок только использованных страниц. Вместо сотен отдельных
+ * модулей `?meta` и `@iconify-icons/*` браузер получает один компактный модуль.
  */
 export function contentMeta(): Plugin {
+	let root = process.cwd();
+	let contentDir = resolve(root, CONTENT_DIR);
+
+	const invalidate = (server: ViteDevServer) => {
+		const mod = server.moduleGraph.getModuleById(RESOLVED_ID);
+		if (mod) server.moduleGraph.invalidateModule(mod);
+		server.ws.send({ type: 'full-reload' });
+	};
+
 	return {
 		name: 'opensophy:content-meta',
 		enforce: 'pre',
-		async resolveId(source, importer) {
-			if (!source.endsWith(`.svx${META_QUERY}`)) return null;
-			const resolved = await this.resolve(source.slice(0, -META_QUERY.length), importer, {
-				skipSelf: true
-			});
-			if (!resolved) return null;
-			return `${VIRTUAL_PREFIX}${resolved.id}${VIRTUAL_SUFFIX}`;
+		configResolved(config) {
+			root = config.root;
+			contentDir = resolve(root, CONTENT_DIR);
+		},
+		resolveId(source) {
+			if (source === VIRTUAL_ID) return RESOLVED_ID;
+			return null;
 		},
 		async load(id) {
-			if (!id.startsWith(VIRTUAL_PREFIX)) return null;
-			const file = id.slice(VIRTUAL_PREFIX.length, -VIRTUAL_SUFFIX.length);
-			this.addWatchFile(file);
-			const meta = buildContentMeta(await readFile(file, 'utf8'));
-			// Import only the Solar icons named by this page. Missing icons fail the build.
-			const imports: string[] = [];
-			const fields: string[] = [];
-			for (const key of ['icon', 'categoryIcon'] as const) {
-				const name = meta[key];
-				if (!name) continue;
-				if (!/^[a-z0-9-]+$/.test(name)) this.error(`Invalid Solar icon in ${file}: ${name}`);
-				imports.push(`import ${key} from '@iconify-icons/solar/${name}';`);
-				fields.push(`${key}Data: ${key}`);
+			if (id !== RESOLVED_ID) return null;
+
+			const files = (await collectSvxFiles(contentDir)).sort();
+			const icons = new Map<string, Awaited<ReturnType<typeof loadIcon>>>();
+			const entries: string[] = [];
+
+			for (const file of files) {
+				this.addWatchFile(file);
+				const source = await readFile(file, 'utf8');
+				const meta = buildContentMeta(source);
+
+				for (const key of ['icon', 'categoryIcon'] as const) {
+					const name = meta[key];
+					if (!name) continue;
+					if (!/^[a-z0-9-]+$/.test(name)) {
+						this.error(`Invalid Solar icon in ${file}: ${name}`);
+					}
+					if (!icons.has(name)) icons.set(name, await loadIcon(name));
+				}
+
+				const key = `/${relative(root, file).split(sep).join('/')}`;
+				const fields = Object.entries(meta)
+					.filter(([, value]) => value !== undefined)
+					.map(([name, value]) => `${JSON.stringify(name)}:${JSON.stringify(value)}`);
+				if (meta.icon) fields.push(`"iconData":__icons[${JSON.stringify(meta.icon)}]`);
+				if (meta.categoryIcon) {
+					fields.push(`"categoryIconData":__icons[${JSON.stringify(meta.categoryIcon)}]`);
+				}
+				entries.push(`${JSON.stringify(key)}:{${fields.join(',')}}`);
 			}
-			return `${imports.join('\n')}\nexport default { ...${JSON.stringify(meta)}, ${fields.join(', ')} };`;
+
+			const iconEntries = [...icons.entries()].map(
+				([name, data]) => `${JSON.stringify(name)}:${JSON.stringify(data)}`
+			);
+
+			return {
+				code: [
+					'const __icons = {',
+					iconEntries.join(',\n'),
+					'};',
+					'export const contentMeta = {',
+					entries.join(',\n'),
+					'};'
+				].join('\n'),
+				map: { mappings: '' }
+			};
+		},
+		configureServer(server) {
+			const onStructureChange = (file: string) => {
+				if (!file.endsWith('.svx')) return;
+				if (!file.startsWith(contentDir + sep)) return;
+				iconCache.clear();
+				invalidate(server);
+			};
+			server.watcher.on('add', onStructureChange);
+			server.watcher.on('unlink', onStructureChange);
+			server.watcher.on('change', (file) => {
+				if (!file.endsWith('.svx')) return;
+				if (!file.startsWith(contentDir + sep)) return;
+				iconCache.clear();
+				invalidate(server);
+			});
 		}
 	};
 }

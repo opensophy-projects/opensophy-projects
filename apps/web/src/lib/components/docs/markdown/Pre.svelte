@@ -64,4 +64,16 @@
 	:global(.shiki .line) {
 		color: var(--foreground) !important;
 	}
+
+	:global(.shiki-theme-dark) {
+		display: none;
+	}
+
+	:global(.dark) :global(.shiki-theme-light) {
+		display: none;
+	}
+
+	:global(.dark) :global(.shiki-theme-dark) {
+		display: block;
+	}
 </style>

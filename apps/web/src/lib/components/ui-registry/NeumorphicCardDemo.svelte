@@ -19,7 +19,12 @@
     { type: 'number', name: 'intensity', label: 'Интенсивность', defaultValue: 0.22, min: 0, max: 1, step: 0.01 },
     { type: 'number', name: 'angle', label: 'Угол', defaultValue: 45, min: 0, max: 360, step: 1, unit: '°' },
     { type: 'number', name: 'padding', label: 'Отступ', defaultValue: 24, min: 0, max: 48, step: 1, unit: 'px' },
-    { type: 'text', name: 'background', label: 'Фон (CSS)', defaultValue: '', placeholder: 'var(--accent)' }
+    { type: 'select', name: 'background', label: 'Фон', defaultValue: '', options: [
+      { label: 'Background inset', value: '' },
+      { label: 'Background', value: 'var(--color-background)' },
+      { label: 'Background muted', value: 'var(--color-background-muted)' },
+      { label: 'Accent', value: 'var(--color-accent)' }
+    ] }
   ];
 </script>
 

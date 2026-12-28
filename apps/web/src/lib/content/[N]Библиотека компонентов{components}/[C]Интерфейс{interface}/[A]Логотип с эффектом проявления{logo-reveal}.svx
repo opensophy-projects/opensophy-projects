@@ -8,7 +8,7 @@ keywords: 'Opensophy, LogoReveal, logo reveal, WebGL, интро, заставк
 <script lang="ts">
 	import { ComponentPreview } from '$lib';
 	import LogoReveal from '$lib/components/ui-registry/LogoReveal.svelte';
-	import { LogoRevealSource } from '$lib/components/ui-registry/ui-demo-sources';
+	import LogoRevealSource from '$lib/components/ui-registry/LogoReveal.svelte?raw';
 	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
 
 	const controls: ComponentPreviewControl[] = [
