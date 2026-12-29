@@ -4,7 +4,7 @@
   const id = $props.id();
 </script>
 
-<div aria-hidden="true">
+<div class="inset-shadow bg-background-inset" aria-hidden="true">
   <svg
     viewBox="0 0 260 260"
     stroke="currentColor"
@@ -162,26 +162,13 @@
 
 <style>
   div {
-    --paper: color-mix(in srgb, var(--accent) 4%, var(--background));
+    --paper: var(--background-inset);
     display: grid;
     place-items: center;
     aspect-ratio: 1;
     border-radius: 1.25rem;
-    background: var(--paper);
-    box-shadow:
-      inset 0 2px 3px rgb(52 15 25 / 30%),
-      inset 4px 7px 15px -3px rgb(52 15 25 / 29%),
-      inset 0 0 0 1px rgb(52 15 25 / 12%),
-      inset -3px -4px 7px rgb(255 255 255 / 90%);
     color: var(--foreground);
     overflow: hidden;
-  }
-  :global(.dark) div {
-    box-shadow:
-      inset 0 2px 3px rgb(0 0 0 / 45%),
-      inset 4px 6px 14px -3px rgb(0 0 0 / 62%),
-      inset -2px -3px 7px -2px rgb(255 255 255 / 15%),
-      inset 0 -1px 1px rgb(255 255 255 / 18%);
   }
   svg {
     width: 100%;
