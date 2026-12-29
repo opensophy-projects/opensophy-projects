@@ -115,20 +115,21 @@
 
 <style>
   section {
-    --tint: color-mix(in srgb, var(--accent) 19%, var(--background));
-    width: min(100% - 2rem, 78rem);
-    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
+    --tint: color-mix(in srgb, var(--accent) 19%, #090909);
+    --ink: #f5f5f6;
+    width: 100%;
+    padding-block: clamp(2rem, 5vw, 4.5rem);
+    padding-inline: max(1.5rem, 6vw, (100% - 68rem) / 2);
     margin-bottom: 6rem;
-    border-radius: clamp(1.5rem, 3.5vw, 3.5rem);
     background:
       radial-gradient(
         ellipse at 48% 35%,
-        color-mix(in srgb, var(--accent) 27%, var(--background)),
+        color-mix(in srgb, var(--accent) 27%, #090909),
         transparent 78%
       ),
       var(--tint);
     scroll-margin-top: 5rem;
-    color: var(--foreground);
+    color: var(--ink);
   }
   header,
   .controls {
@@ -148,7 +149,7 @@
     letter-spacing: -0.052em;
   }
   p {
-    color: color-mix(in srgb, var(--foreground) 78%, var(--tint));
+    color: color-mix(in srgb, var(--ink) 78%, var(--tint));
     line-height: 1.4;
     letter-spacing: -0.016em;
   }
@@ -217,7 +218,7 @@
     text-underline-offset: 0.2em;
   }
   li:focus-within {
-    outline: 2px solid var(--foreground);
+    outline: 2px solid var(--ink);
     outline-offset: 3px;
     border-radius: 12px;
   }
@@ -251,7 +252,7 @@
       padding: 0;
     }
     section {
-      width: calc(100% - 1rem);
+      padding-inline: 1.5rem;
       margin-bottom: 4rem;
     }
     ul {
