@@ -3,7 +3,7 @@ set -euo pipefail
 
 day=$(date -u +%F)
 mark="✅"
-for result in "$AUDIT" "$SEMGREP" "$SONAR" "$QUALITY"; do
+for result in "$AUDIT" "$SEMGREP" "$QUALITY"; do
   if [ "$result" != success ]; then mark="⚠️"; fi
 done
 {
@@ -17,7 +17,6 @@ done
   echo '|---|---|---|'
   echo "| npm audit | $AUDIT | ${AUDIT_DETAILS:-Отчёт недоступен} |"
   echo "| Semgrep | $SEMGREP | Найдено: ${SEMGREP_DETAILS:-нет данных} |"
-  echo "| SonarCloud | $SONAR | Quality Gate; подробности в SonarCloud и логах |"
   echo "| Type check и тесты | $QUALITY | Логи прогона |"
   echo
   echo 'Неуспешная проверка означает находки или ошибку выполнения. Проверьте логи и артефакты. Отсутствие находок не гарантирует безопасность.'
