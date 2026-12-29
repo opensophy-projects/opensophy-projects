@@ -162,13 +162,24 @@
 
 <style>
   div {
-    --paper: var(--background);
+    --paper: color-mix(in srgb, var(--accent) 4%, var(--background));
     display: grid;
     place-items: center;
     aspect-ratio: 1;
-    background: var(--paper);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    border-radius: 1.25rem;
+    background:
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--accent) 6%, transparent),
+        transparent 60%
+      ),
+      var(--paper);
+    box-shadow:
+      inset 1px 1px 1px rgb(255 255 255 / 16%),
+      inset -1px -2px 3px rgb(0 0 0 / 14%),
+      0 2px 1px rgb(0 0 0 / 12%),
+      3px 6px 9px -4px rgb(45 0 14 / 30%),
+      -3px -4px 8px -3px rgb(255 255 255 / 16%);
     color: var(--foreground);
     overflow: hidden;
   }

@@ -9,35 +9,30 @@
     {
       id: "ngfw",
       name: "Opensophy NGFW",
-      status: "Продукт",
       href: "/nginxions",
       text: "NginxionS развивается от WAF на машинном обучении до NGFW. В основе — обратный прокси, PKI и защита периметра.",
     },
     {
       id: "ui",
       name: "Opensophy UI",
-      status: "Open Source",
       href: "/components/overview",
       text: "Открытая библиотека компонентов Svelte с документацией, живыми примерами и исходным кодом.",
     },
     {
       id: "agents",
       name: "Opensophy Agents",
-      status: "В разработке",
       href: null,
       text: "Локальный ИИ-агент для задач DevOps, а также модели и данные для WAF и NGFW.",
     },
     {
       id: "docs",
       name: "Opensophy Docs",
-      status: "Продукт",
       href: "/docs/opensophy-docs",
       text: "Документация как код. Храните материалы в Git и собирайте из них базу знаний с поиском и навигацией.",
     },
     {
       id: "knowledge",
       name: "Opensophy Knowledge",
-      status: "Медиа",
       href: "/article/general",
       text: "Статьи, практические руководства и разборы инженерных задач по Linux, Docker и DevSecOps.",
     },
@@ -112,7 +107,6 @@
           {/if}
         </h3>
         <p>{product.text}</p>
-        <span class="status">{product.status}</span>
       </li>
     {/each}
   </ul>
@@ -121,8 +115,18 @@
 
 <style>
   section {
-    width: min(100% - 2rem, 67rem);
-    padding-block: 1.5rem 8rem;
+    --tint: color-mix(in srgb, var(--accent) 19%, var(--background));
+    width: min(100% - 2rem, 78rem);
+    padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 5vw, 5rem);
+    margin-bottom: 6rem;
+    border-radius: clamp(1.5rem, 3.5vw, 3.5rem);
+    background:
+      radial-gradient(
+        ellipse at 48% 35%,
+        color-mix(in srgb, var(--accent) 27%, var(--background)),
+        transparent 78%
+      ),
+      var(--tint);
     scroll-margin-top: 5rem;
     color: var(--foreground);
   }
@@ -135,7 +139,7 @@
   }
   header {
     align-items: flex-end;
-    margin-bottom: 3.75rem;
+    margin-bottom: 2.5rem;
   }
   h2 {
     font-size: clamp(2rem, 3.5vw, 2.65rem);
@@ -144,7 +148,7 @@
     letter-spacing: -0.052em;
   }
   p {
-    color: color-mix(in srgb, var(--foreground) 70%, var(--background));
+    color: color-mix(in srgb, var(--foreground) 78%, var(--tint));
     line-height: 1.4;
     letter-spacing: -0.016em;
   }
@@ -158,7 +162,11 @@
     gap: 0.25rem;
   }
   ul {
-    --gap: 30px;
+    --gap: 26px;
+    --edge: 10px;
+    margin: calc(-1 * var(--edge));
+    padding: var(--edge);
+    scroll-padding-inline: var(--edge);
     --count: 4;
     display: grid;
     grid-auto-flow: column;
@@ -196,22 +204,7 @@
   }
   li p {
     font-size: 0.96rem;
-    margin-bottom: 1rem;
-  }
-  .status {
-    font-size: 0.78rem;
-    color: var(--foreground-muted);
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-  .status::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
+    text-wrap: pretty;
   }
   a::after {
     content: "";
@@ -220,11 +213,12 @@
     z-index: 1;
   }
   a:hover {
-    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   li:focus-within {
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
+    outline: 2px solid var(--foreground);
+    outline-offset: 3px;
     border-radius: 12px;
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -257,10 +251,11 @@
       padding: 0;
     }
     section {
-      padding-block: 0 5rem;
+      width: calc(100% - 1rem);
+      margin-bottom: 4rem;
     }
     ul {
-      padding-right: calc(100% - min(86%, 21rem));
+      padding-right: calc(100% - min(90%, 21rem) + var(--edge));
       grid-auto-columns: 100%;
     }
   }
