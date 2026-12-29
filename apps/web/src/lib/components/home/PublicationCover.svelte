@@ -1,20 +1,31 @@
 <script lang="ts">
+  import FlameWrap from "../ui-registry/FlameWrap.svelte";
   import { brandingConfig } from "$lib/config/branding";
 
   let {
     title,
     motif,
     angle,
+    active = false,
+    symbol,
     image,
-  }: { image?: string; title: string; motif: number; angle: number } = $props();
+  }: {
+    active?: boolean;
+    symbol?: string;
+    image?: string;
+    title: string;
+    motif: number;
+    angle: number;
+  } = $props();
+  const pattern = $derived(motif % 10);
 </script>
 
 <div class="cover" aria-hidden="true">
   {#if image}
     <img class="photo" src={image} alt="" loading="lazy" />
   {:else}
-    <div class="art" data-motif={motif} style:--angle={`${angle}deg`}>
-      {#if [0, 3, 7, 8].includes(motif)}
+    <div class="art" data-motif={pattern} style:--angle={`${angle}deg`}>
+      {#if [0, 3, 7, 8].includes(pattern)}
         {#each [0, 1, 2, 3, 4, 5, 6] as i (i)}
           <i style:--i={i}></i>
         {/each}
@@ -22,8 +33,27 @@
         <i></i><i></i><i></i>
       {/if}
     </div>
+    {#if symbol}
+      <div class="security" style:--angle={`${angle}deg`}>
+        <div class="emblem" style:--symbol={`url("${symbol}")`}></div>
+      </div>
+    {/if}
   {/if}
-  <span>{title}</span>
+  <div class="label">
+    <span>{title}</span>
+    {#if active && symbol && !image}
+      <div class="flame">
+        <FlameWrap
+          class="label-fire"
+          height={36}
+          spread={4}
+          radius={5}
+          scorch={0}
+          smoke={0.25}
+        />
+      </div>
+    {/if}
+  </div>
   <img
     class="logo"
     src={brandingConfig.logo}
@@ -52,6 +82,53 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  .security {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at 63% 55%,
+      #120208ed 4%,
+      #18030aa6 35%,
+      transparent 76%
+    );
+  }
+  .emblem {
+    position: absolute;
+    top: 2%;
+    left: 38%;
+    width: 46%;
+    aspect-ratio: 1;
+    transform: perspective(95cqw) rotateY(-27deg)
+      rotateZ(calc(-14deg + var(--angle)));
+    filter: drop-shadow(-2cqw 2cqw 3cqw #110004a1);
+  }
+  .emblem::before,
+  .emblem::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    mask: var(--symbol) center/contain no-repeat;
+    background: linear-gradient(
+      125deg,
+      #fff 8%,
+      var(--red) 23%,
+      #480818 47%,
+      var(--red) 72%,
+      white
+    );
+    transform: translate(-2cqw, 0.8cqw);
+  }
+  .emblem::after {
+    transform: none;
+    background: linear-gradient(
+      150deg,
+      white 16%,
+      var(--pink) 28%,
+      var(--red) 48%,
+      var(--wine) 73%,
+      white 89%
+    );
   }
   .art {
     position: absolute;
@@ -391,15 +468,26 @@
     transform: scaleX(-1);
     background: linear-gradient(135deg, var(--red), var(--wine) 24%, black 49%);
   }
-  span,
+  .label,
   .logo {
     position: absolute;
     z-index: 1;
     bottom: 10%;
   }
-  span {
+  .label {
     left: 5%;
     max-width: 76%;
+  }
+  .flame {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .flame :global(.label-fire) {
+    height: 100%;
+  }
+  span {
+    display: block;
     padding: 0.55em 0.85em;
     border-radius: 0.38em;
     background: #0b0b0b;

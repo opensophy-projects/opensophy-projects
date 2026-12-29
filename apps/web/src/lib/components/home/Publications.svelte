@@ -9,6 +9,7 @@
 
   let { articles }: { articles: PageData["articles"] } = $props();
   let track = $state<HTMLUListElement>();
+  let hovered = $state<string>();
   let active = $state(0);
 
   function stride(track: HTMLUListElement) {
@@ -80,8 +81,21 @@
     <ul bind:this={track} onscroll={sync}>
       {#each articles as item (item.href)}
         <li>
-          <a class="post" href={item.href}>
+          <a
+            class="post"
+            href={item.href}
+            onpointerenter={(event) => {
+              if (
+                item.cover.symbol &&
+                event.pointerType === "mouse" &&
+                !matchMedia("(prefers-reduced-motion: reduce)").matches
+              )
+                hovered = item.href;
+            }}
+            onpointerleave={() => (hovered = undefined)}
+          >
             <PublicationCover
+              active={hovered === item.href}
               title={item.coverTitle}
               image={item.image}
               {...item.cover}
