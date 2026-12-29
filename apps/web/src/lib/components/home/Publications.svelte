@@ -39,9 +39,11 @@
     aria-roledescription="Карусель"
   >
     <header>
-      <Badge variant="accent" class="uppercase tracking-[0.14em]"
-        >База знаний</Badge
-      >
+      <div class="flex justify-center">
+        <Badge variant="accent" class="uppercase tracking-[0.14em]"
+          >База знаний</Badge
+        >
+      </div>
       <h2 id="publication-title">Последние публикации</h2>
       <a class="all" href="/article/general"
         >Все статьи <SolarIcon icon={right} width={18} /></a
