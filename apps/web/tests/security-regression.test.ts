@@ -236,7 +236,7 @@ describe('public content endpoints', () => {
 		const rendered = await res.text();
 		expect(rendered).not.toContain('<title>Opensophy</title>');
 		expect(rendered).toContain('<title>Article</title>');
-		expect(rendered).toContain('logo-ascii-wide.webp');
+		expect(rendered).toContain('logo-electric.webp');
 	});
 	it('falls back to a real ISO date when git history has no file', () => {
 		expect(Number.isFinite(Date.parse(getLastModified('/no/such/file')))).toBe(

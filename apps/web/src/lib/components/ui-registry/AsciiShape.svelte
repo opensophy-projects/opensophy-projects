@@ -392,7 +392,7 @@
     lightAngle = -45,
     shadow = 0.6,
     rim = 0.7,
-    glow = 0.6,
+    glow = 0,
     shine = 1,
     hoverLight = true,
     draggable = true,
@@ -550,13 +550,15 @@
         : target;
     const sun = light;
     ctx.clearRect(0, 0, W, H);
-    const hx = cx + sun[0] * R * 0.45,
-      hy = cy - sun[1] * R * 0.45;
-    const haze = ctx.createRadialGradient(hx, hy, R * 0.5, hx, hy, R * 1.15);
-    haze.addColorStop(0, "rgba(" + palette[1].join(",") + ",0.06)");
-    haze.addColorStop(1, "transparent");
-    ctx.fillStyle = haze;
-    ctx.fillRect(0, 0, W, H);
+    if (glow > 0) {
+      const hx = cx + sun[0] * R * 0.45,
+        hy = cy - sun[1] * R * 0.45;
+      const haze = ctx.createRadialGradient(hx, hy, R * 0.5, hx, hy, R * 1.15);
+      haze.addColorStop(0, "rgba(" + palette[1].join(",") + "," + String(0.1 * clamp(glow)) + ")");
+      haze.addColorStop(1, "transparent");
+      ctx.fillStyle = haze;
+      ctx.fillRect(0, 0, W, H);
+    }
     const ch = Math.max(3, glyphSize),
       cw = ch * 0.6 * Math.max(0.5, spacing);
     ctx.font =

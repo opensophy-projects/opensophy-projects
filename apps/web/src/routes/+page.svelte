@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { onMount, type Component } from "svelte";
-  import PointerEffect from "$lib/components/home/PointerEffect.svelte";
+  import { onMount } from "svelte";
+  import ElectricLogo from "$lib/components/ui-registry/Electriclogo.svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
@@ -10,12 +10,7 @@
   import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
-  // ─── Порядок загрузки hero ────────────────────────────────────
-  type LazyComponent = Component | null;
-  let AsciiObject = $state<LazyComponent>(null);
-
-  let logoLive = $state(false);
-
+  let animateLogo = $state(false);
   type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
   function shouldLoadEffects() {
@@ -23,12 +18,6 @@
     if (!window.WebGL2RenderingContext || connection?.saveData) return false;
     if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
-  function loadEffects() {
-    void import("$lib/components/ui-registry/AsciiObject.svelte")
-      .then((m) => (AsciiObject = m.default))
-      .catch(() => undefined);
   }
 
   // ─── Партнёры проекта ─────────────────────────────────────────
@@ -52,12 +41,9 @@
   ];
 
   let isMobile = $state(false);
-  let isPhone = $state(false);
   let fits = $state(true);
   let sponsorsEl = $state<HTMLElement | undefined>();
   let measureEl = $state<HTMLElement | undefined>();
-  let logoEl = $state<HTMLElement | undefined>();
-  let ghostOpacity = $state(1);
   let arcEl = $state<HTMLElement | undefined>();
 
   const useCarousel = $derived(isMobile || !fits);
@@ -68,61 +54,21 @@
     fits = measureEl.offsetWidth <= sponsorsEl.clientWidth;
   }
 
-  function smoothstep(edge0: number, edge1: number, x: number) {
-    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-    return t * t * (3 - 2 * t);
-  }
-
-  let rafId = 0;
-  function onPointerMove(e: PointerEvent) {
-    if (rafId) return;
-    rafId = requestAnimationFrame(() => {
-      rafId = 0;
-      if (!logoEl) return;
-      const l = logoEl.getBoundingClientRect();
-      if (!l.width || !l.height) return;
-      const cx = l.left + l.width / 2;
-      const cy = l.top + l.height / 2;
-      const dx = (e.clientX - cx) / (l.width / 2);
-      const dy = (e.clientY - cy) / (l.height / 2);
-      ghostOpacity = smoothstep(0.6, 1.5, Math.hypot(dx, dy));
-    });
-  }
-
   onMount(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
     isMobile = mq.matches;
     const onChange = (e: MediaQueryListEvent) => (isMobile = e.matches);
     mq.addEventListener("change", onChange);
 
-    const phoneMq = window.matchMedia("(max-width: 767px)");
-    isPhone = phoneMq.matches;
-    const onPhoneChange = (e: MediaQueryListEvent) => (isPhone = e.matches);
-    phoneMq.addEventListener("change", onPhoneChange);
-
+    animateLogo = shouldLoadEffects();
     const ro = new ResizeObserver(measureSponsors);
     if (sponsorsEl) ro.observe(sponsorsEl);
     if (measureEl) ro.observe(measureEl);
     measureSponsors();
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-
-    let effectsTimer = 0;
-    const scheduleEffects = () => {
-      if (!shouldLoadEffects()) return;
-      effectsTimer = window.setTimeout(loadEffects, 200);
-    };
-    if (document.readyState === "complete") scheduleEffects();
-    else window.addEventListener("load", scheduleEffects, { once: true });
-
     return () => {
-      window.clearTimeout(effectsTimer);
-      window.removeEventListener("load", scheduleEffects);
       mq.removeEventListener("change", onChange);
-      phoneMq.removeEventListener("change", onPhoneChange);
       ro.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
-      if (rafId) cancelAnimationFrame(rafId);
     };
   });
 
@@ -222,7 +168,7 @@
 <main id="main-content" tabindex="-1" class="relative flex flex-col w-full min-h-dvh items-center bg-background">
   <SiteMenu />
 
-  <section class="hero-section relative flex w-full items-center justify-center" style="--ghost-opacity: {ghostOpacity};">
+  <section class="hero-section relative flex w-full items-center justify-center">
     <div class="hero-card" aria-hidden="true">
       <div class="hero-halo"></div>
       <div class="hero-arc" bind:this={arcEl}></div>
@@ -239,40 +185,21 @@
       />
     </div>
 
-    {#if !isPhone}
-      <PointerEffect color="#f43f5e" zIndex={1} class="hero-ghost" />
-    {/if}
-
-    <div class="hero-inner">
-      <div class="hero-logo" bind:this={logoEl}>
-        <picture class="hero-poster" class:hero-poster-hidden={logoLive}>
-          <source media="(max-width: 1023px)" srcset="/logo-ascii-narrow.webp" />
-          <img src="/logo-ascii-wide.webp" alt="Логотип Opensophy, собранный из ASCII-символов" decoding="async" fetchpriority="high" draggable="false" />
-        </picture>
-        {#if AsciiObject}
-          <AsciiObject
-            src="/logo-intro.webp"
-            ascii={true}
-            colored={false}
-            color="#f43f5e"
-            highlight="#f43f5e"
-            background=""
-            cellSize={isMobile ? 8 : 9}
-            contrast={1.5}
-            exposure={1}
-            scale={isMobile ? 5 : 4}
-            orbit={false}
-            autoRotate={false}
-            rotationIntensity={0.5}
-            floatIntensity={isMobile ? 1.5 : 2.5}
-            floatSpeed={1.6}
-            class="hero-logo-canvas {logoLive ? '' : 'hero-logo-canvas-pending'}"
-            onLoad={() => requestAnimationFrame(() => requestAnimationFrame(() => (logoLive = true)))}
-          />
-        {/if}
-      </div>
-
-    </div>
+    <ElectricLogo
+      class="hero-electric"
+      posterSrc="/logo-electric.webp"
+      staticOnly={!animateLogo}
+      atmosphere
+      color="#f43f5e"
+      glowColor="#f43f5e"
+      speed={0.7}
+      intensity={1}
+      glow={0}
+      strands={4}
+      arcs={2}
+      interactive={false}
+      theme="dark"
+    />
   </section>
 
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
@@ -403,7 +330,7 @@
     --arc-rx: 82.5%;
     --arc-ry: 21rem;
     --arc-cy: calc(100% + 17rem);
-    --ghost-opacity: 1;
+    --electric-mask: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, black 100%);
   }
 
   .hero-card {
@@ -445,65 +372,13 @@
 
   :global(.dark) .hero-halo { opacity: .9; }
 
-  .hero-inner {
-    position: relative;
-    z-index: 10;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
-    align-items: center;
-    column-gap: clamp(1rem, 3vw, 3rem);
-    row-gap: 0;
-    width: calc(100% - 2rem);
-    max-width: 90rem;
-    margin: 0 auto;
-    padding: 0 1.25rem;
+  .hero-section :global(.hero-electric) {
+    flex: none;
+    width: min(calc(100% - 2rem), clamp(22rem, 34vw, 36rem));
+    height: auto;
+    aspect-ratio: 1;
+    z-index: 2;
   }
-
-  :global(.hero-ghost) {
-    opacity: var(--ghost-opacity, 1);
-    transition: opacity 250ms ease-out;
-    -webkit-mask-image: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, #000 100%);
-    mask-image: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, #000 100%);
-  }
-
-  .hero-logo {
-    position: relative;
-    width: 100%;
-    justify-self: center;
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    height: clamp(22rem, 34vw, 36rem);
-    color: var(--accent);
-  }
-
-  :global(.hero-logo-canvas) {
-    position: absolute !important;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    transition: opacity 500ms ease-out;
-  }
-
-  :global(.hero-logo-canvas-pending) { opacity: 0; }
-
-  .hero-poster {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: opacity 500ms ease-out;
-  }
-
-  .hero-poster img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    user-select: none;
-  }
-
-  .hero-poster-hidden { opacity: 0; }
 
   @media (max-width: 1023px) {
     .hero-section {
@@ -515,18 +390,8 @@
       --arc-cy: calc(100% + 10rem);
     }
     .hero-arc { top: calc(100% - 7rem); width: 220%; height: 26rem; }
-    .hero-inner {
-      grid-template-columns: 1fr;
-      width: 100%;
-      padding: 0 1rem;
-      row-gap: .5rem;
-    }
-    .hero-logo {
-      grid-column: 1;
-      grid-row: auto;
-      align-self: auto;
-      justify-self: center;
-      height: clamp(18rem, 88vw, 26rem);
+    .hero-section :global(.hero-electric) {
+      width: min(calc(100% - 2rem), 26rem);
     }
   }
 

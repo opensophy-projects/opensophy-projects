@@ -10,7 +10,7 @@
     <div class="card-inner">
       <div class="visual-area">
         <AsciiShape shape={s.visual} glyphSize={5} size={s.visual === 'pipeline' ? 1.65 : 1.08}
-          glow={0.28} shine={0.35} shadow={0.35} spin={0.65} draggable={false} clickStorm={false} />
+          shine={0.35} shadow={0.35} spin={0.65} draggable={false} clickStorm={false} />
       </div>
       <div class="card-body">
         <div class="card-meta">

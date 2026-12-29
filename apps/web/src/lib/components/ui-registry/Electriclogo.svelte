@@ -30,12 +30,15 @@
     cursorIntensity?: number;
     cursorRadius?: number;
     theme?: 'dark' | 'light';
+    atmosphere?: boolean;
+    posterSrc?: string;
+    staticOnly?: boolean;
     onRender?: (canvas: HTMLCanvasElement) => void;
     class?: string;
     style?: string;
   };
 
-  type Settings = Required<Omit<ElectricLogoProps, 'src' | 'class' | 'style' | 'onRender'>> &
+  type Settings = Required<Omit<ElectricLogoProps, 'src' | 'class' | 'style' | 'atmosphere' | 'posterSrc' | 'staticOnly' | 'onRender'>> &
     Pick<ElectricLogoProps, 'onRender'>;
 
   type Shape = {
@@ -671,12 +674,16 @@ void main() {
     cursorIntensity = 0.75,
     cursorRadius = 100,
     theme = 'dark',
+    atmosphere = false,
+    posterSrc,
+    staticOnly = false,
     onRender,
     class: className = '',
     style
   }: ElectricLogoProps = $props();
 
   let container: HTMLDivElement;
+  let stageWidth = $state(0);
   let ready = $state(false);
   let generation = $state(0);
 
@@ -709,7 +716,7 @@ void main() {
   let poster = $state<HTMLImageElement>();
   $effect(() => {
     const image = poster;
-    if (!image) return;
+    if (!image || staticOnly) return;
     function trace() {
       if (!image?.naturalWidth) return;
       try {
@@ -727,6 +734,7 @@ void main() {
   $effect(() => {
     const currentGeneration = generation;
     ready = false;
+    if (staticOnly) return;
     return untrack(() => {
     let renderer: Renderer;
     try {
@@ -838,7 +846,7 @@ void main() {
     let pending: Shape | null = null;
     let morph = 1;
     let burst: Point | null = null;
-    let progress = 0;
+    let progress = posterSrc ? 1 : 0;
     let ink = 0;
     const hues = [
       [1, 1, 1],
@@ -890,6 +898,7 @@ void main() {
 
     const resize = () => {
       width = Math.max(1, container.clientWidth);
+      stageWidth = width;
       height = Math.max(1, container.clientHeight);
       renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
       renderer.setSize(width, height);
@@ -1117,11 +1126,40 @@ void main() {
   });
 </script>
 
+{#if atmosphere && ready}
+  {#await import('./LaserFlow.svelte') then flow}
+    {@const Flow = flow.default}
+    <div class="electric-atmosphere" aria-hidden="true">
+      <Flow atmosphereOnly {color} {theme} revealRadius={stageWidth * scale * 0.6}
+        fog={0.06} intensity={1} intro={false} dpr={1} />
+    </div>
+  {:catch}
+    <!-- The logo remains usable offline without the optional fog module. -->
+  {/await}
+{/if}
 <div bind:this={container} class="electric-logo {className}" {style}>
-  <img bind:this={poster} loading="lazy" crossorigin="anonymous" class="electric-poster" class:poster-hidden={ready} src={src || PROJECT_LOGO} alt="" decoding="async" draggable="false" />
+  {#if posterSrc}
+    <img class="electric-poster electric-frame" class:poster-hidden={ready} src={posterSrc}
+      alt="Логотип Opensophy" fetchpriority="high" draggable="false" />
+  {/if}
+  {#if !staticOnly || !posterSrc}
+    <img bind:this={poster} loading="lazy" crossorigin="anonymous" class="electric-poster"
+      class:poster-hidden={ready || !!posterSrc} src={src || PROJECT_LOGO} alt="" decoding="async" draggable="false" />
+  {/if}
 </div>
 
 <style>
+  .electric-atmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask-image: var(--electric-mask, none);
+  }
+  .electric-poster.electric-frame {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
   .electric-poster {
     position: absolute;
     inset: 18%;

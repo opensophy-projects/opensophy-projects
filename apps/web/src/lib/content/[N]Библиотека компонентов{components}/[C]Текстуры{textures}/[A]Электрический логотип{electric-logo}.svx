@@ -8,6 +8,7 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
 <script lang="ts">
   import { ComponentPreview } from '$lib';
   import ElectricLogo from '$lib/components/ui-registry/Electriclogo.svelte';
+  import LaserFlowSource from '$lib/components/ui-registry/LaserFlow.svelte?raw';
   import ElectriclogoSource from '$lib/components/ui-registry/Electriclogo.svelte?raw';
   import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
 
@@ -19,6 +20,7 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
     { type: 'number', name: 'glow', label: 'Свечение', defaultValue: 1, min: 0, max: 3, step: 0.1 },
     { type: 'number', name: 'strands', label: 'Количество нитей', defaultValue: 4, min: 1, max: 6, step: 1 },
     { type: 'number', name: 'arcs', label: 'Частота дуг', defaultValue: 1, min: 0, max: 5, step: 1 },
+    { type: 'boolean', name: 'atmosphere', label: 'Туман и частицы', defaultValue: false },
     { type: 'boolean', name: 'interactive', label: 'Реакция на курсор', defaultValue: true },
     { type: 'select', name: 'theme', label: 'Тема', defaultValue: 'dark', options: [{ label: 'Тёмная', value: 'dark' }, { label: 'Светлая', value: 'light' }] }
   ];
@@ -30,9 +32,9 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
 
 ## Интерактивное демо
 
-<ComponentPreview controls={controls} refreshOnControlChange={true} sources={[{ name: 'Electriclogo.svelte', code: ElectriclogoSource, language: 'svelte' }]}>
+<ComponentPreview controls={controls} refreshOnControlChange={true} sources={[{ name: 'Electriclogo.svelte', code: ElectriclogoSource, language: 'svelte' }, { name: 'LaserFlow.svelte', code: LaserFlowSource, language: 'svelte' }]}>
   {#snippet children(values)}
-    <div class="flex h-[360px] w-full items-center justify-center overflow-hidden rounded-lg bg-[#09090b] p-8">
+    <div class="relative flex h-[360px] w-full items-center justify-center overflow-hidden rounded-lg bg-[#09090b] p-8">
       <ElectricLogo
         class="h-full w-full"
         src="/logo.png"
@@ -43,6 +45,7 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
         glow={values.glow as number}
         strands={values.strands as number}
         arcs={values.arcs as number}
+        atmosphere={values.atmosphere as boolean}
         interactive={values.interactive as boolean}
         theme={values.theme as 'dark' | 'light'}
       />
@@ -95,6 +98,9 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
 | `flicker` | `number` | `0.6` | Сила мерцания |
 | `fill` | `number` | `0` | Заполнение внутренней области свечением |
 | `speed` | `number` | `2.5` | Скорость анимации |
+| `posterSrc` | `string` | — | Кадр с разрядами до запуска анимации |
+| `staticOnly` | `boolean` | `false` | Показывать только постер без WebGL |
+| `atmosphere` | `boolean` | `false` | Туман LaserFlow на всю область родителя с position relative и искры рядом с логотипом |
 | `interactive` | `boolean` | `true` | Реакция на перемещение указателя и клики |
 | `cursorIntensity` | `number` | `0.75` | Сила усиления эффекта у курсора |
 | `cursorRadius` | `number` | `100` | Радиус реакции курсора в пикселях |
