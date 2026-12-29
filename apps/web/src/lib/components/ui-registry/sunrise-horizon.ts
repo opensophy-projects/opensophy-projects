@@ -176,16 +176,16 @@ export function createHorizon(canvas: HTMLCanvasElement, options: HorizonOptions
 				o = { ...o, ...p };
 				canvas.style.background = o.backgroundColor;
 			},
-			bloom() {},
-			replay() {},
-			destroy() {}
+			bloom() { /* No WebGL renderer is available. */ },
+			replay() { /* No WebGL renderer is available. */ },
+			destroy() { /* No WebGL renderer is available. */ }
 		};
 	}
 
 	const g = gl;
 	const prog = g.createProgram();
 	if (!prog) {
-		return { update() {}, bloom() {}, replay() {}, destroy() {} };
+		return { update() { /* No WebGL renderer is available. */ }, bloom() { /* No WebGL renderer is available. */ }, replay() { /* No WebGL renderer is available. */ }, destroy() { /* No WebGL renderer is available. */ } };
 	}
 	for (const [type, src] of [
 		[g.VERTEX_SHADER, VERT],
