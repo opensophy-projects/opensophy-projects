@@ -1,26 +1,7 @@
 <script lang="ts">
-  import { DRAGON_PATH, DRAGON_TRANSFORM } from "./dragon-path";
-
   const { kind }: { kind: "ngfw" | "ui" | "agents" | "docs" | "knowledge" } =
     $props();
   const id = $props.id();
-  const cursor = [
-    "1100000",
-    "1110000",
-    "1111000",
-    "1111100",
-    "1111110",
-    "1011000",
-    "0001100",
-  ];
-  const satellites = [
-    [0, -75],
-    [-70, -34],
-    [70, -34],
-    [-70, 34],
-    [70, 34],
-    [0, 75],
-  ];
 </script>
 
 <div aria-hidden="true">
@@ -35,114 +16,95 @@
       <defs>
         <path
           {id}
-          d="M0 -93 Q36 -70 79 -71 V-6 Q79 57 0 98 Q-79 57 -79 -6 V-71 Q-36 -70 0 -93Z"
+          d="M0 94C-56 94 -91 43 -62 -18Q-61 7 -44 16C-59 -40 8 -49 -12 -101Q36 -83 33 -21Q51 -31 51 -56C104 23 72 94 0 94Z"
         />
       </defs>
-      <g transform="translate(137 133) matrix(.86 -.29 0 .94 0 0)">
-        {#each [18, 12, 6, 0] as depth (depth)}
+      <g transform="translate(144 135) matrix(.94 -.24 0 .91 0 0)">
+        {#each [30, 24, 18, 12, 6, 0] as depth (depth)}
           <use
+            class="solid"
             href={"#" + id}
             transform="translate({-depth} {-depth * 0.62})"
-            class="solid"
           />
         {/each}
-        <use href={"#" + id} transform="scale(.89)" opacity=".42" />
-        <g class="dragon">
-          <g transform="translate(-65 -59) scale(.065)">
-            <path transform={DRAGON_TRANSFORM} d={DRAGON_PATH} class="lit" />
-          </g>
-        </g>
         <use
           href={"#" + id}
-          class="trace"
-          stroke="var(--accent)"
-          stroke-width="2.4"
-          stroke-dasharray="82 440"
+          transform="translate(0 6) scale(.83)"
+          opacity=".42"
         />
+        <g class="fire">
+          <path
+            class="lit"
+            d="M0 73C-33 73 -48 42 -35 15Q-34 27 -23 33C-28 1 11 -3 1 -47Q29 -26 22 17Q32 13 36 -3C56 44 31 73 0 73Z"
+          />
+          <path
+            fill="var(--paper)"
+            stroke="none"
+            d="M0 65C-25 55 5 31 4 16Q17 32 11 44L18 39Q23 58 0 65Z"
+          />
+        </g>
       </g>
     {:else if kind === "ui"}
       <defs>
-        <rect
+        <path
           {id}
-          x="-62"
-          y="-62"
-          width="124"
-          height="124"
-          rx="9"
-          transform="matrix(.78 .41 -.78 .41 0 0)"
-        />
-      </defs>
-      <g transform="translate(130 109)">
-        {#each [48, 42, 36] as offset (offset)}
-          <use class="solid" href={"#" + id} y={offset} />
-        {/each}
-        <use
-          href={"#" + id}
-          y="36"
-          transform="translate(0 3.6) scale(.90)"
-          opacity=".32"
+          d="M-74 -62H-50C-39 -62 -59 -90 -38 -90S-36 -62 -25 -62H0V-15C0 -2 -32 -27 -32 0S0 2 0 15V62H-74V15C-74 3 -44 26 -44 0S-74 -3 -74 -15Z"
         />
         <path
-          opacity=".6"
-          stroke-dasharray="2 4"
-          d="M-89 0v36M89 0v36M0 47v36"
+          id={id + "-join"}
+          d="M0 -62H74V-15C74 -3 46 -26 46 0S74 3 74 15V62H50C39 62 59 90 38 90S36 62 25 62H0V15C0 2 -32 27 -32 0S0 -2 0 -15Z"
         />
-        <g class="tile">
-          {#each [11, 7, 3, 0] as offset (offset)}
-            <use class="solid" href={"#" + id} y={offset} />
-          {/each}
-          <g transform="matrix(.78 .41 -.78 .41 0 0)">
-            {#each cursor as row, y (y)}
-              {#each Array.from(row) as pixel, x (x)}
-                <circle
-                  cx={(x - 3) * 15}
-                  cy={(y - 3) * 15}
-                  r="5.6"
-                  class:lit={pixel === "1"}
-                  class:dim={pixel === "0"}
-                />
-              {/each}
+      </defs>
+      <g transform="translate(123 136) matrix(.92 -.4 0 .94 0 0)">
+        {#each [16, 12, 8, 4, 0] as depth (depth)}
+          <use
+            class="solid"
+            href={"#" + id}
+            transform="translate({-depth} {-depth * 0.8})"
+          />
+        {/each}
+        <g transform="translate(22 -7)" class="core">
+          <g class="join">
+            {#each [16, 12, 8, 4, 0] as depth (depth)}
+              <use
+                class="solid"
+                href={"#" + id + "-join"}
+                transform="translate({-depth} {-depth * 0.8})"
+              />
             {/each}
+            <use
+              href={"#" + id + "-join"}
+              fill="var(--accent)"
+              fill-opacity=".19"
+            />
+            <path d="M16 -33H40M28 -45V-21" stroke-width="4" />
           </g>
         </g>
       </g>
     {:else if kind === "agents"}
-      <defs>
-        <g {id}>
-          <path class="solid" d="M0 -22L21 -11V11L0 22L-21 11V-11Z" />
-          <path d="M-21 -11L0 0L21 -11M0 0V22" />
-          <path d="M-16 -4L-5 2M-16 0L-5 6M-16 4L-5 10" opacity=".45" />
-          <circle cx="10" cy="5" r="2.4" class="lit" />
-        </g>
-      </defs>
       <g transform="translate(130 130)">
-        <path
-          opacity=".34"
-          stroke-dasharray="3 4"
-          d="M0 -75L70 -34V34L0 75L-70 34V-34Z"
-        />
-        {#each satellites as [x, y], i (i)}
-          <path d="M0 0L{x} {y}" opacity=".55" />
-          <path
-            d="M0 0L{x} {y}"
-            pathLength="80"
-            stroke="var(--accent)"
-            stroke-width="3"
-            stroke-dasharray="7 73"
-            stroke-dashoffset="-44"
-            class="signal"
-            style:animation-delay={`${-i * 0.23}s`}
-          />
-          <use href={"#" + id} transform="translate({x} {y})" />
-        {/each}
-        <g class="core">
-          <path d="M0 -35L32 -18V18L0 35L-32 18V-18Z" fill="var(--paper)" />
-          {#each [-17, -9, -1, 7, 15] as y (y)}
-            <path d="M-32 {y}l32 17 32 -17" />
+        <g class="swarm">
+          {#each [0, 60, 120] as angle (angle)}
+            <g transform="rotate({angle + 16})">
+              {#each [0, 1, 2, 3] as i (i)}
+                <ellipse
+                  rx={102 - i * 4}
+                  ry={31 + i * 3}
+                  opacity={1 - i * 0.19}
+                  transform="rotate({i * 4})"
+                />
+              {/each}
+              {#each [-102, 102] as cx (cx)}
+                <circle r="9" {cx} class="solid" />
+                <circle r="5" {cx} class="lit" />
+              {/each}
+            </g>
           {/each}
-          <path d="M0 0V35M-20 -17L0 -28L20 -17L0 -6Z" />
-          <path class="lit" d="M-11 -17L0 -23L11 -17L0 -11Z" />
         </g>
+        <path
+          class="lit core"
+          d="M0 -26C3 -7 7 -3 26 0C7 3 3 7 0 26C-3 7 -7 3 -26 0C-7 -3 -3 -7 0 -26Z"
+        />
       </g>
     {:else if kind === "docs"}
       <g transform="translate(130 137) scale(1 .93)">
@@ -169,7 +131,6 @@
           </g>
         {/each}
         <path class="lit" d="M-27 -54Q-20 -48 -11 -37V57L-19 41L-27 43Z" />
-        <path class="lit" d="M26 -53Q37 -65 48 -70V7L37 4L26 21Z" />
       </g>
     {:else}
       <g transform="translate(130 130) rotate(-25)">
@@ -223,16 +184,12 @@
     fill: var(--accent);
     stroke: none;
   }
-  .dim {
-    fill: currentColor;
-    opacity: 0.22;
-    stroke: none;
-  }
   .core {
     stroke: var(--accent);
     stroke-width: 1.5;
   }
-  .dragon,
+
+  .fire,
   .core,
   .orbit {
     filter: drop-shadow(
@@ -240,39 +197,39 @@
     );
   }
   @media (prefers-reduced-motion: no-preference) {
-    .tile,
+    .join,
     .page,
-    .dragon,
     .orbit {
       transition: transform 0.5s ease;
     }
-    :global(li:is(:hover, :focus-within)) .tile {
-      transform: translateY(-13px);
+    :global(li:is(:hover, :focus-within)) .join {
+      transform: translate(-22px, 7px);
     }
     :global(li:is(:hover, :focus-within)) .page {
       transform: skewY(-7deg);
     }
-    :global(li:is(:hover, :focus-within)) .dragon {
-      transform: scale(1.09);
+    :global(li:is(:hover, :focus-within)) .swarm {
+      animation: spin 12s linear infinite;
     }
     :global(li:is(:hover, :focus-within)) .orbit {
       transform: translate(-94px, 0);
     }
-    :global(li:is(:hover, :focus-within)) .trace {
-      animation: scan 2s linear infinite;
-    }
-    :global(li:is(:hover, :focus-within)) .signal {
-      animation: pulse 1.6s linear infinite;
+    :global(li:is(:hover, :focus-within)) .fire {
+      transform-origin: 0 73px;
+      animation: flicker 0.72s ease-in-out infinite alternate;
     }
   }
-  @keyframes pulse {
+  @keyframes flicker {
+    from {
+      transform: scale(1.02, 0.96) skewX(2deg);
+    }
     to {
-      stroke-dashoffset: -124;
+      transform: scale(0.97, 1.06) skewX(-3deg);
     }
   }
-  @keyframes scan {
+  @keyframes spin {
     to {
-      stroke-dashoffset: -522;
+      transform: rotate(360deg);
     }
   }
 </style>

@@ -169,6 +169,14 @@
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }
+  :global(html:not(.dark)) .controls {
+    --color-foreground-muted: var(--foreground);
+  }
+  @media (max-width: 767px) {
+    .controls {
+      --color-foreground-muted: var(--foreground);
+    }
+  }
   ul::-webkit-scrollbar {
     display: none;
   }
