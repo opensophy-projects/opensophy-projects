@@ -70,7 +70,7 @@
   aria-roledescription="Карусель"
 >
   <div class="section-badge">
-    <Badge class="bg-black/40 uppercase tracking-[0.14em] text-white">Что мы делаем</Badge>
+    <Badge class="bg-black/40 uppercase tracking-[0.14em] text-white">Что я делаю</Badge>
   </div>
   <header>
     <div>
@@ -130,6 +130,9 @@
     background: var(--tint);
     scroll-margin-top: 5rem;
     color: var(--ink);
+  }
+  :global(html.dark) section {
+    --ink: #ffffff;
   }
   .section-badge {
     display: flex;
