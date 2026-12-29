@@ -8,7 +8,18 @@ const tabIcon = 'data:image/png;base64,' + readFileSync('static/logo-96.png').to
 // Постер электрического логотипа — главный визуальный элемент первого экрана.
 // Его предзагрузка ставится в самое начало <head>, до скриптов и стилей,
 // чтобы на медленной сети картинка не ждала в очереди за JS.
-const HOME_PRELOAD = '<link rel="preload" as="image" href="/logo-electric.webp" type="image/webp" fetchpriority="high" />';
+const HOME_PRELOAD = `<script>
+(() => {
+  let dark = false;
+  try { dark = localStorage.getItem('docs-theme') === 'dark'; } catch {}
+  const link = document.createElement('link');
+  link.rel = 'preload';
+  link.as = 'image';
+  link.fetchPriority = 'high';
+  link.href = dark ? '/logo-electric.webp' : '/logo-electric-light.webp';
+  document.head.append(link);
+})();
+</script>`;
 
 export const handle: Handle = async ({ event, resolve }) => {
 	return resolve(event, {

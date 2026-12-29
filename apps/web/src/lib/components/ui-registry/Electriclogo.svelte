@@ -19,6 +19,7 @@
     intensity?: number;
     glow?: number;
     thickness?: number;
+    outline?: number;
     strands?: number;
     bend?: number;
     crackle?: number;
@@ -206,7 +207,7 @@
     return top + (bottom - top) * ty + Math.hypot(x - cx, y - cy);
   };
 
-  const traceShape = (image: HTMLImageElement): Shape | null => {
+  const traceShape = (image: HTMLImageElement, outlined: boolean): Shape | null => {
     const iw = image.naturalWidth || image.width;
     const ih = image.naturalHeight || image.height;
     if (!iw || !ih) return null;
@@ -249,10 +250,11 @@
         const sy = y - pad + top;
         const a = sx >= 0 && sy >= 0 && sx < w && sy < h ? coverage[sy * w + sx] : 0;
         const i = y * width + x;
-        if (a >= 1) {
+        // Nearly opaque pixels inside PNGs must not become false outlines.
+        if (a >= (outlined ? 0.95 : 1)) {
           outer[i] = 0;
           inner[i] = FAR;
-        } else if (a <= 0) {
+        } else if (a <= (outlined ? 0.05 : 0)) {
           outer[i] = FAR;
           inner[i] = 0;
         } else {
@@ -415,6 +417,7 @@ uniform float uCrackle;
 uniform float uFlicker;
 uniform float uFill;
 uniform float uInk;
+uniform float uOutline;
 uniform vec4 uArcEnds[${ARCS}];
 uniform vec4 uArcShape[${ARCS}];
 
@@ -645,6 +648,15 @@ void main() {
   float tint = (1.0 - exp(-body * gain * 1.2)) * grow * grow * (1.0 - ink * 0.82);
   color += uGlowColor * tint * (1.0 - alpha);
   alpha += tint * (1.0 - alpha);
+  if (uOutline > 0.0) {
+    // Composite the ink and the accent fill in premultiplied space.
+    float inside = (1.0 - smoothstep(-0.6, 0.6, base)) * grow;
+    float line = (1.0 - smoothstep(-0.5, 0.5, edge - 0.5 * uOutline)) * grow * 0.48;
+    color += uColor * inside * (1.0 - alpha);
+    alpha += inside * (1.0 - alpha);
+    color *= 1.0 - line;
+    alpha += line * (1.0 - alpha);
+  }
   float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
   alpha = clamp(alpha + grain, 0.0, 1.0);
   fragColor = vec4(clamp(color + grain, 0.0, alpha), alpha);
@@ -663,6 +675,7 @@ void main() {
     intensity = 1,
     glow = 1,
     thickness = 1.5,
+    outline = 0,
     strands = 4,
     bend = 0.6,
     crackle = 1.5,
@@ -698,6 +711,7 @@ void main() {
     intensity,
     glow,
     thickness,
+    outline,
     strands,
     bend,
     crackle,
@@ -717,10 +731,11 @@ void main() {
   $effect(() => {
     const image = poster;
     if (!image || staticOnly) return;
+    const outlined = outline > 0;
     function trace() {
       if (!image?.naturalWidth) return;
       try {
-        tracedShape = traceShape(image);
+        tracedShape = traceShape(image, outlined);
       } catch {
         // Cross-origin posters may not allow canvas reads.
         tracedShape = null;
@@ -829,6 +844,7 @@ void main() {
       uFlicker: { value: 0.4 },
       uFill: { value: 0.5 },
       uInk: { value: 0 },
+      uOutline: { value: 0 },
       uArcEnds: { value: arcEnds },
       uArcShape: { value: arcShape }
     };
@@ -847,7 +863,7 @@ void main() {
     let morph = 1;
     let burst: Point | null = null;
     let progress = posterSrc ? 1 : 0;
-    let ink = 0;
+    let ink = theme === 'light' ? 1 : 0;
     const hues = [
       [1, 1, 1],
       [1, 1, 1]
@@ -1053,6 +1069,7 @@ void main() {
         ink += ((s.theme === 'light' ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
         uniforms.uInk.value = ink;
+        uniforms.uOutline.value = s.outline;
         try {
           renderer.render({ scene: mesh });
         } catch {
@@ -1139,8 +1156,9 @@ void main() {
 {/if}
 <div bind:this={container} class="electric-logo {className}" {style}>
   {#if posterSrc}
-    <img class="electric-poster electric-frame" class:poster-hidden={ready} src={posterSrc}
-      alt="Логотип Opensophy" fetchpriority="high" draggable="false" />
+    <div class="electric-poster electric-frame" class:poster-hidden={ready}
+      role="img" aria-label="Логотип Opensophy"
+      style:background-image={`var(--electric-poster, url("${posterSrc}"))`}></div>
   {/if}
   {#if !staticOnly || !posterSrc}
     <img bind:this={poster} loading="lazy" crossorigin="anonymous" class="electric-poster"
@@ -1156,6 +1174,7 @@ void main() {
     mask-image: var(--electric-mask, none);
   }
   .electric-poster.electric-frame {
+    background: center / contain no-repeat;
     inset: 0;
     width: 100%;
     height: 100%;

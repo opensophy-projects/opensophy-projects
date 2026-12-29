@@ -8,6 +8,7 @@
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
   import CaseCards from "$lib/components/ui-registry/CaseCards.svelte";
   import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
+  import { themeStore } from "$lib/stores/theme.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
 
   let animateLogo = $state(false);
@@ -185,21 +186,25 @@
       />
     </div>
 
-    <ElectricLogo
-      class="hero-electric"
-      posterSrc="/logo-electric.webp"
-      staticOnly={!animateLogo}
-      atmosphere
-      color="#f43f5e"
-      glowColor="#f43f5e"
-      speed={0.7}
-      intensity={1}
-      glow={0}
-      strands={4}
-      arcs={2}
-      interactive={false}
-      theme="dark"
-    />
+    {#key themeStore.isDark}
+      <ElectricLogo
+        class="hero-electric"
+        posterSrc="/logo-electric.webp"
+        staticOnly={!animateLogo}
+        atmosphere
+        color="#f43f5e"
+        glowColor="#f43f5e"
+        speed={0.7}
+        intensity={themeStore.isDark ? 1 : 0.48}
+        outline={themeStore.isDark ? 0 : 0.85}
+        thickness={themeStore.isDark ? 1.5 : 1}
+        glow={0}
+        strands={4}
+        arcs={2}
+        interactive={false}
+        theme={themeStore.isDark ? "dark" : "light"}
+      />
+    {/key}
   </section>
 
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
@@ -389,9 +394,16 @@
 
   :global(.dark) .hero-halo { opacity: .9; }
 
-  .hero-section :global(.hero-electric) {
+  :global(html:not(.dark)) .hero-section :global(.hero-electric) {
+    --electric-poster: url("/logo-electric-light.webp");
+  }
+
+  :global(.dark) .hero-section :global(.hero-electric) {
     /* Compensate for Electriclogo tone mapping on both the poster and live canvas. */
     filter: brightness(0.76) hue-rotate(8deg) saturate(2.2);
+  }
+
+  .hero-section :global(.hero-electric) {
     flex: none;
     width: min(calc(100% - 2rem), clamp(22rem, 34vw, 36rem));
     height: auto;

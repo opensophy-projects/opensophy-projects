@@ -90,6 +90,7 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
 | `scale` | `number` | `0.7` | Масштаб логотипа внутри контейнера |
 | `intensity` | `number` | `1` | Общая яркость эффекта |
 | `glow` | `number` | `1` | Интенсивность ореола |
+| `outline` | `number` | `0` | Толщина чёрного контура в пикселях. При значении больше нуля силуэт заполняется цветом разрядов |
 | `thickness` | `number` | `1.5` | Толщина электрических линий |
 | `strands` | `number` | `4` | Количество электрических нитей |
 | `bend` | `number` | `0.6` | Изгиб и отклонение нитей |
