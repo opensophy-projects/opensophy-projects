@@ -2,7 +2,8 @@
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
   import shield from "@iconify-icons/solar/shield-check-bold-duotone";
   import branch from "@iconify-icons/solar/git-branch-bold-duotone";
-  import bot from "@iconify-icons/solar/chat-round-bold-duotone";
+  import cpu from "@iconify-icons/solar/cpu-bolt-bold-duotone";
+  import chevron from "@iconify-icons/solar/alt-arrow-down-bold-duotone";
   import search from "@iconify-icons/solar/magnifer-bold-duotone";
   import book from "@iconify-icons/solar/book-bold-duotone";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
@@ -24,7 +25,7 @@
     },
     {
       topic: "ИИ-агенты",
-      icon: bot,
+      icon: cpu,
       metric: "−75%",
       label: "ручной работы",
       text: "Создал ИИ-бота для сбора и обработки новостей кибербезопасности. Подготовка выпуска занимает 30 минут вместо 120. Другой мой агент помогает управлять инфраструктурой.",
@@ -41,7 +42,7 @@
       icon: book,
       metric: "50 000",
       label: "читателей в месяц",
-      text: "Пишу о Linux, Docker и безопасности. Разбираю задачи на практике и открыто делюсь решениями, чтобы другим не приходилось собирать информацию по крупицам.",
+      text: "Пишу на темы DevSecOps.",
     },
   ];
 </script>
@@ -49,20 +50,21 @@
 <section id="cases" aria-labelledby="cases-title">
   <Badge variant="accent" class="uppercase tracking-[0.14em]">Кейсы</Badge>
   <h2 id="cases-title">Результаты в цифрах</h2>
-  <ul>
-    {#each cases as item (item.topic)}
-      <li>
-        <div class="topic">
-          <span aria-hidden="true"
-            ><SolarIcon icon={item.icon} width={40} /></span
-          >
-          {item.topic}
-        </div>
-        <h3><strong>{item.metric}</strong> {item.label}</h3>
-        <p>{item.text}</p>
-      </li>
-    {/each}
-  </ul>
+  {#each cases as item (item.topic)}
+    <details>
+      <summary>
+        <span class="icon" aria-hidden="true"
+          ><SolarIcon icon={item.icon} width={34} /></span
+        >
+        <span class="topic">{item.topic}</span>
+        <span class="result"><strong>{item.metric}</strong> {item.label}</span>
+        <span class="arrow" aria-hidden="true"
+          ><SolarIcon icon={chevron} width={22} /></span
+        >
+      </summary>
+      <p>{item.text}</p>
+    </details>
+  {/each}
 </section>
 
 <style>
@@ -81,70 +83,99 @@
     letter-spacing: -0.052em;
     text-wrap: balance;
   }
-  ul {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: clamp(2.75rem, 5vw, 4.5rem) clamp(1.5rem, 3.5vw, 3rem);
+
+  details {
+    --icon: 2.25rem;
+    --gap: 1.1rem;
+    --rule: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+    border-bottom: var(--rule);
   }
-  li {
-    grid-column: span 2;
-    display: grid;
-    grid-row: span 3;
-    grid-template-rows: subgrid;
-    row-gap: 1rem;
+  details:first-of-type {
+    border-top: var(--rule);
   }
-  li:nth-child(-n + 2) {
-    grid-column: span 3;
+  summary {
+    display: grid;
+    grid-template-columns: var(--icon) 1fr 1.6fr auto;
+    gap: var(--gap);
+    align-items: center;
+    padding-block: 1.55rem;
+    cursor: pointer;
+    list-style: none;
+    letter-spacing: -0.03em;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .icon,
+  .arrow {
+    display: grid;
+    place-items: center;
+  }
+  .icon,
+  summary:hover .arrow,
+  details[open] .arrow {
+    color: var(--accent);
+  }
+  .arrow {
+    color: var(--foreground-muted);
+  }
+  details[open] .arrow {
+    transform: rotate(180deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .arrow {
+      transition: transform 0.2s ease;
+    }
   }
   .topic {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-weight: 500;
-    font-size: 0.95rem;
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    font-weight: 550;
   }
-  .topic span {
-    color: var(--accent);
-    filter: drop-shadow(
-      0 0 14px color-mix(in srgb, var(--accent) 25%, transparent)
-    );
-  }
-  h3 {
-    font-size: clamp(1.25rem, 2vw, 1.55rem);
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
+  .result {
+    color: color-mix(in srgb, var(--foreground) 75%, var(--background));
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
   }
   strong {
-    display: block;
-    font-size: clamp(2.45rem, 4vw, 3.25rem);
-    letter-spacing: -0.055em;
+    color: var(--foreground);
+    font-size: 1.22em;
     font-weight: 600;
-    margin-bottom: 0.3rem;
+    letter-spacing: -0.035em;
   }
   p {
-    color: color-mix(in srgb, var(--foreground) 70%, var(--background));
-    line-height: 1.5;
+    margin: -0.25rem 2rem 1.75rem calc(var(--icon) + var(--gap));
+    max-width: 46rem;
+    line-height: 1.6;
+    color: color-mix(in srgb, var(--foreground) 76%, var(--background));
     text-wrap: pretty;
   }
-  @media (max-width: 900px) {
-    li {
-      grid-column: span 3;
+  @media (max-width: 800px) {
+    details {
+      --gap: 0.75rem;
     }
-    li:last-child {
-      grid-column: 1/-1;
-      max-width: 32rem;
+    summary {
+      grid-template-columns: var(--icon) 1fr auto;
+      row-gap: 0.25rem;
+      padding-block: 1.25rem;
     }
-  }
-  @media (max-width: 640px) {
-    ul {
-      grid-template-columns: 1fr;
+    .icon,
+    .arrow {
+      grid-row: 1 / 3;
     }
-    li,
-    li:nth-child(-n + 2) {
-      grid-column: 1;
-      row-gap: 0.75rem;
+    .arrow {
+      grid-column: 3;
+    }
+    .result {
+      grid-column: 2;
+      font-size: 0.95rem;
+      line-height: 1.35;
+    }
+    p {
+      margin-inline: 0;
+      font-size: 0.95rem;
     }
   }
 </style>
