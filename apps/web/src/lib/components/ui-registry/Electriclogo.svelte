@@ -19,7 +19,7 @@
     intensity?: number;
     glow?: number;
     thickness?: number;
-    outline?: number;
+    solidFill?: boolean;
     strands?: number;
     bend?: number;
     crackle?: number;
@@ -32,6 +32,7 @@
     cursorRadius?: number;
     theme?: 'dark' | 'light';
     atmosphere?: boolean;
+    fog?: number;
     posterSrc?: string;
     staticOnly?: boolean;
     onRender?: (canvas: HTMLCanvasElement) => void;
@@ -39,7 +40,7 @@
     style?: string;
   };
 
-  type Settings = Required<Omit<ElectricLogoProps, 'src' | 'class' | 'style' | 'atmosphere' | 'posterSrc' | 'staticOnly' | 'onRender'>> &
+  type Settings = Required<Omit<ElectricLogoProps, 'src' | 'class' | 'style' | 'atmosphere' | 'fog' | 'posterSrc' | 'staticOnly' | 'onRender'>> &
     Pick<ElectricLogoProps, 'onRender'>;
 
   type Shape = {
@@ -207,7 +208,7 @@
     return top + (bottom - top) * ty + Math.hypot(x - cx, y - cy);
   };
 
-  const traceShape = (image: HTMLImageElement, outlined: boolean): Shape | null => {
+  const traceShape = (image: HTMLImageElement, solid: boolean): Shape | null => {
     const iw = image.naturalWidth || image.width;
     const ih = image.naturalHeight || image.height;
     if (!iw || !ih) return null;
@@ -251,10 +252,10 @@
         const a = sx >= 0 && sy >= 0 && sx < w && sy < h ? coverage[sy * w + sx] : 0;
         const i = y * width + x;
         // Nearly opaque pixels inside PNGs must not become false outlines.
-        if (a >= (outlined ? 0.95 : 1)) {
+        if (a >= (solid ? 0.95 : 1)) {
           outer[i] = 0;
           inner[i] = FAR;
-        } else if (a <= (outlined ? 0.05 : 0)) {
+        } else if (a <= (solid ? 0.05 : 0)) {
           outer[i] = FAR;
           inner[i] = 0;
         } else {
@@ -417,7 +418,7 @@ uniform float uCrackle;
 uniform float uFlicker;
 uniform float uFill;
 uniform float uInk;
-uniform float uOutline;
+uniform float uSolidFill;
 uniform vec4 uArcEnds[${ARCS}];
 uniform vec4 uArcShape[${ARCS}];
 
@@ -639,6 +640,7 @@ void main() {
     energy *= grow;
   }
 
+  float strandEnergy = energy;
   for (int i = 0; i < ${ARCS}; i++) addArc(pr, uArcEnds[i], uArcShape[i], t, light, energy, hot);
 
   float gain = uIntensity * breath * (1.0 + heat * 0.45) * (1.0 + uFlash * 0.3) * 1.4;
@@ -648,14 +650,20 @@ void main() {
   float tint = (1.0 - exp(-body * gain * 1.2)) * grow * grow * (1.0 - ink * 0.82);
   color += uGlowColor * tint * (1.0 - alpha);
   alpha += tint * (1.0 - alpha);
-  if (uOutline > 0.0) {
-    // Composite the ink and the accent fill in premultiplied space.
+  if (uSolidFill > 0.0) {
+    // White cores stay visible on the fill. Outside the silhouette the
+    // same discharge needs a saturated stroke to read against white.
     float inside = (1.0 - smoothstep(-0.6, 0.6, base)) * grow;
-    float line = (1.0 - smoothstep(-0.5, 0.5, edge - 0.5 * uOutline)) * grow * 0.48;
-    color += uColor * inside * (1.0 - alpha);
-    alpha += inside * (1.0 - alpha);
-    color *= 1.0 - line;
-    alpha += line * (1.0 - alpha);
+    float arc = max(energy - strandEnergy, 0.0);
+    float core = 1.0 - exp(-hot * gain * 1.55);
+    float field = 1.0 - exp(-strandEnergy * gain * 0.38);
+    vec3 fill = uColor * mix(0.84, 1.0, field);
+    fill = mix(fill, vec3(1.0, 0.87, 0.90), core * 0.90);
+    float discharge = 1.0 - exp(-arc * gain * 2.4);
+    float outside = max(field, max(discharge, core * 0.87));
+    vec3 corona = mix(uGlowColor, uColor * vec3(0.88, 0.28, 0.5), max(discharge, core));
+    color = mix(corona * outside, fill, inside);
+    alpha = mix(outside, 1.0, inside);
   }
   float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
   alpha = clamp(alpha + grain, 0.0, 1.0);
@@ -675,7 +683,7 @@ void main() {
     intensity = 1,
     glow = 1,
     thickness = 1.5,
-    outline = 0,
+    solidFill = false,
     strands = 4,
     bend = 0.6,
     crackle = 1.5,
@@ -688,6 +696,7 @@ void main() {
     cursorRadius = 100,
     theme = 'dark',
     atmosphere = false,
+    fog = 0.06,
     posterSrc,
     staticOnly = false,
     onRender,
@@ -711,7 +720,7 @@ void main() {
     intensity,
     glow,
     thickness,
-    outline,
+    solidFill,
     strands,
     bend,
     crackle,
@@ -731,11 +740,11 @@ void main() {
   $effect(() => {
     const image = poster;
     if (!image || staticOnly) return;
-    const outlined = outline > 0;
+    const solid = solidFill;
     function trace() {
       if (!image?.naturalWidth) return;
       try {
-        tracedShape = traceShape(image, outlined);
+        tracedShape = traceShape(image, solid);
       } catch {
         // Cross-origin posters may not allow canvas reads.
         tracedShape = null;
@@ -844,7 +853,7 @@ void main() {
       uFlicker: { value: 0.4 },
       uFill: { value: 0.5 },
       uInk: { value: 0 },
-      uOutline: { value: 0 },
+      uSolidFill: { value: 0 },
       uArcEnds: { value: arcEnds },
       uArcShape: { value: arcShape }
     };
@@ -985,7 +994,14 @@ void main() {
         burst = null;
         if (!reducedMotion && presence > 0.8 && morph >= 1 && sparks.length < ARCS) {
           const chance = dt * s.speed * s.arcs;
-          if (Math.random() < chance * 6 * hover.power * s.cursorIntensity) {
+          if (s.solidFill && chance > 0 && sparks.length < 2) {
+            // Stagger the initial pair so there is no blank interval between arcs.
+            const spark = spawnArc(to, time, null);
+            if (spark) {
+              if (!sparks.length) spark.born -= spark.life * 0.4;
+              sparks.push(spark);
+            }
+          } else if (Math.random() < chance * 6 * hover.power * s.cursorIntensity) {
             const spark = spawnArc(to, time, focus(hover));
             if (spark) sparks.push(spark);
           } else if (Math.random() < chance * 2.2) {
@@ -1069,7 +1085,7 @@ void main() {
         ink += ((s.theme === 'light' ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
         uniforms.uInk.value = ink;
-        uniforms.uOutline.value = s.outline;
+        uniforms.uSolidFill.value = s.solidFill ? 1 : 0;
         try {
           renderer.render({ scene: mesh });
         } catch {
@@ -1148,7 +1164,7 @@ void main() {
     {@const Flow = flow.default}
     <div class="electric-atmosphere" aria-hidden="true">
       <Flow atmosphereOnly {color} {theme} revealRadius={stageWidth * scale * 0.6}
-        fog={0.06} intensity={1} intro={false} dpr={1} />
+        {fog} intensity={1} intro={false} dpr={1} />
     </div>
   {:catch}
     <!-- The logo remains usable offline without the optional fog module. -->

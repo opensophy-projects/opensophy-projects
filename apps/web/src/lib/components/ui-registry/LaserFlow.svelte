@@ -232,7 +232,7 @@ void main() {
     vec2 offset = frag - uResolution * 0.5;
     float dx = offset.x / uScale;
     float h = (uResolution.y - frag.y) / uScale;
-    float cloud = flowCloud(dx, h, t);
+    float cloud = uAmount.y > 0.0 ? flowCloud(dx, h, t) : 0.0;
     float density = smoothstep(0.5, 0.78, cloud);
     float lit = exp(-abs(offset.x) / (0.32 * uResolution.x));
     float envelope = 0.38 + 0.62 * lit;
@@ -241,7 +241,9 @@ void main() {
     float lens = exp(-dot(delta, delta) / sq(uLens.z)) * uLens.w * proximity;
     vec3 fog = (HAZE * 0.45 + BEAM * 6.0 * lit) * density * envelope;
     vec3 col = fog * uAmount.y * (1.0 + 1.2 * lens) * mix(1.0, 0.45, uTheme);
-    col += pointerSparks(frag, t, lens, 0.45 + density);
+    // White particles disappear in the light theme's chroma-based tone map.
+    vec3 sparks = pointerSparks(frag, t, lens, 0.45 + density);
+    col += mix(sparks, BEAM * max(sparks.r, max(sparks.g, sparks.b)) * 3.0, uTheme);
     outColor = tonemap(col * uAmount.x);
     return;
   }
@@ -938,7 +940,10 @@ void main() {
       if (introducing) state.introTime = Math.min(INTRO_END, state.introTime + dt);
 
       const { pointer, lens } = state;
-      const active = s.mouseInteraction && pointer.inside && !reduce;
+      const sparksOnly = s.atmosphereOnly && s.fog === 0;
+      const nearby = !sparksOnly ||
+        Math.hypot(pointer.x - state.width / 2, pointer.y - state.height / 2) < 1.45 * s.revealRadius;
+      const active = nearby && s.mouseInteraction && pointer.inside && !reduce;
       if (active && !lens.placed) {
         lens.x = pointer.x;
         lens.y = pointer.y;
@@ -959,9 +964,8 @@ void main() {
 
       render();
       const settling =
-        Math.abs(state.lens.strength - (s.mouseInteraction && state.pointer.inside ? 1 : 0)) >
-          0.002 || Math.hypot(state.lens.vx, state.lens.vy) > 0.5;
-      if (moving || introducing || settling) raf = requestAnimationFrame(frame);
+        Math.abs(lens.strength - goal) > 0.001 || (active && Math.hypot(lens.vx, lens.vy) > 0.5);
+      if ((moving && (!sparksOnly || active)) || introducing || settling) raf = requestAnimationFrame(frame);
       else last = 0;
     };
 

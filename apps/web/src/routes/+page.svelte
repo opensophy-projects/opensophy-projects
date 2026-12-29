@@ -192,15 +192,16 @@
         posterSrc="/logo-electric.webp"
         staticOnly={!animateLogo}
         atmosphere
+        fog={0}
         color="#f43f5e"
         glowColor="#f43f5e"
         speed={0.7}
-        intensity={themeStore.isDark ? 1 : 0.48}
-        outline={themeStore.isDark ? 0 : 0.85}
-        thickness={themeStore.isDark ? 1.5 : 1}
-        glow={0}
+        intensity={themeStore.isDark ? 1 : 0.95}
+        solidFill={!themeStore.isDark}
+        thickness={themeStore.isDark ? 1.5 : 1.35}
+        glow={themeStore.isDark ? 0 : 0.22}
         strands={4}
-        arcs={2}
+        arcs={themeStore.isDark ? 2 : 3.5}
         interactive={false}
         theme={themeStore.isDark ? "dark" : "light"}
       />

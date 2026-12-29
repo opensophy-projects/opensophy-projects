@@ -90,7 +90,7 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
 | `scale` | `number` | `0.7` | Масштаб логотипа внутри контейнера |
 | `intensity` | `number` | `1` | Общая яркость эффекта |
 | `glow` | `number` | `1` | Интенсивность ореола |
-| `outline` | `number` | `0` | Толщина чёрного контура в пикселях. При значении больше нуля силуэт заполняется цветом разрядов |
+| `solidFill` | `boolean` | `false` | Плотная заливка со светлыми нитями внутри и цветными дугами снаружи для светлого фона |
 | `thickness` | `number` | `1.5` | Толщина электрических линий |
 | `strands` | `number` | `4` | Количество электрических нитей |
 | `bend` | `number` | `0.6` | Изгиб и отклонение нитей |
@@ -101,6 +101,7 @@ keywords: 'Opensophy, ElectricLogo, logo animation, WebGL, branding, UI componen
 | `speed` | `number` | `2.5` | Скорость анимации |
 | `posterSrc` | `string` | — | Кадр с разрядами до запуска анимации |
 | `staticOnly` | `boolean` | `false` | Показывать только постер без WebGL |
+| `fog` | `number` | `0.06` | Плотность тумана при включённом atmosphere. Ноль оставляет только искры |
 | `atmosphere` | `boolean` | `false` | Туман LaserFlow на всю область родителя с position relative и искры рядом с логотипом |
 | `interactive` | `boolean` | `true` | Реакция на перемещение указателя и клики |
 | `cursorIntensity` | `number` | `0.75` | Сила усиления эффекта у курсора |
