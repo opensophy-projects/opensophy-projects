@@ -169,12 +169,19 @@
     border-radius: 1.25rem;
     background: var(--paper);
     box-shadow:
-      inset 0 1px 2px rgb(0 0 0 / 24%),
-      inset 3px 5px 12px -4px rgb(0 0 0 / 32%),
-      inset -2px -3px 6px -2px rgb(255 255 255 / 12%),
-      inset 0 -1px 1px rgb(255 255 255 / 14%);
+      inset 0 2px 3px rgb(52 15 25 / 30%),
+      inset 4px 7px 15px -3px rgb(52 15 25 / 29%),
+      inset 0 0 0 1px rgb(52 15 25 / 12%),
+      inset -3px -4px 7px rgb(255 255 255 / 90%);
     color: var(--foreground);
     overflow: hidden;
+  }
+  :global(.dark) div {
+    box-shadow:
+      inset 0 2px 3px rgb(0 0 0 / 45%),
+      inset 4px 6px 14px -3px rgb(0 0 0 / 62%),
+      inset -2px -3px 7px -2px rgb(255 255 255 / 15%),
+      inset 0 -1px 1px rgb(255 255 255 / 18%);
   }
   svg {
     width: 100%;
