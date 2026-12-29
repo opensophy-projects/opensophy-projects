@@ -4,7 +4,7 @@
 	type Easing = 'smooth' | 'linear' | 'snappy';
 	type Trigger = 'loop' | 'hover' | 'view';
 
-	export interface ShinyTextProps {
+	export type ShinyTextProps = {
 		text?: string;
 		children?: Snippet;
 		color?: string;
@@ -25,7 +25,7 @@
 		disabled?: boolean;
 		class?: string;
 		style?: string;
-	}
+	};
 
 	const EASINGS: Record<Easing, (t: number) => number> = {
 		linear: (t) => t,
@@ -46,7 +46,7 @@
 		if (!paint) return null;
 		paint.fillStyle = '#000000';
 		paint.fillStyle = value;
-		const resolved = String(paint.fillStyle);
+		const resolved = paint.fillStyle;
 		if (resolved.startsWith('#')) {
 			return [1, 3, 5]
 				.map((i) => parseInt(resolved.slice(i, i + 2), 16))
@@ -166,7 +166,7 @@
 		const exit = () => (settings.sign > 0 ? 100 + extent() : -extent());
 		const nearest = () => (anim.target < 50 ? -extent() : 100 + extent());
 
-		const gradient = (pos: number, fill: number[]) => {
+		const gradient = (pos: number, fill: number[], highlight: number[]) => {
 			const s = settings;
 			const half = s.shineWidth / 2;
 			const core = half * (1 - s.softness);
@@ -186,9 +186,9 @@
 			}
 			stops.sort((a, b) => a[0] - b[0]);
 			const list = stops.map(
-				([at, amount]) => `${blend(fill, shine!, amount)} ${at.toFixed(2)}%`
+				([at, amount]) => `${blend(fill, highlight, amount)} ${at.toFixed(2)}%`
 			);
-			const edge = blend(fill, shine!, 0);
+			const edge = blend(fill, highlight, 0);
 			return `linear-gradient(${s.angle}deg, ${edge} 0%, ${list.join(', ')}, ${edge} 100%)`;
 		};
 
@@ -211,9 +211,9 @@
 				if (glowEl) glowEl.style.backgroundImage = 'none';
 				return;
 			}
-			root.style.backgroundImage = gradient(anim.pos, base);
-			if (glowEl) {
-				glowEl.style.backgroundImage = gradient(anim.pos, clear!);
+			root.style.backgroundImage = gradient(anim.pos, base, shine);
+			if (glowEl && clear) {
+				glowEl.style.backgroundImage = gradient(anim.pos, clear, shine);
 				glowEl.style.opacity = String(s.glow);
 			}
 		};
@@ -383,7 +383,8 @@
 
 	// Перерисовка при изменении пропсов
 	$effect(() => {
-		void [settings, style, className, glowEl];
+		// Read reactive dependencies before syncing the animation.
+		[settings, style, className, glowEl].forEach(() => undefined);
 		sync?.();
 	});
 </script>
