@@ -191,17 +191,15 @@
         class="hero-electric"
         posterSrc="/logo-electric.webp"
         staticOnly={!animateLogo}
-        atmosphere
-        fog={0}
         color="#f43f5e"
         glowColor="#f43f5e"
         speed={0.7}
-        intensity={themeStore.isDark ? 1 : 0.95}
+        intensity={0.5}
         solidFill={!themeStore.isDark}
         thickness={themeStore.isDark ? 1.5 : 1.35}
-        glow={themeStore.isDark ? 0 : 0.22}
-        strands={4}
-        arcs={themeStore.isDark ? 2 : 3.5}
+        glow={0.3}
+        strands={1}
+        arcs={3}
         interactive={false}
         theme={themeStore.isDark ? "dark" : "light"}
       />
@@ -334,10 +332,6 @@
     position: relative;
     min-height: 40rem;
     padding: 6rem 0 5rem;
-    --arc-rx: 82.5%;
-    --arc-ry: 21rem;
-    --arc-cy: calc(100% + 17rem);
-    --electric-mask: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, black 100%);
   }
 
   /* Keep the header legible over the moving layers. */
@@ -417,9 +411,6 @@
       min-height: 0;
       padding-top: 5rem;
       padding-bottom: 5rem;
-      --arc-rx: 110%;
-      --arc-ry: 13rem;
-      --arc-cy: calc(100% + 10rem);
     }
     .hero-arc { top: calc(100% - 7rem); width: 220%; height: 26rem; }
     .hero-section :global(.hero-electric) {
