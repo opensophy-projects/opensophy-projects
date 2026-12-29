@@ -699,8 +699,8 @@
         );
       }
       if (rightShade > 0) {
-        const nx = clamp((project(p, 0) * S) / R, -1, 1);
-        const side = clamp(nx * 0.5 + 0.5, 0, 1);
+        const nx = clamp((project(p, 0) * S) / R);
+        const side = clamp(nx * 0.5 + 0.5);
         lum *= 1 - clamp(rightShade) * 0.62 * Math.pow(side, 1.5);
       }
       glyph(

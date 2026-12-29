@@ -2,6 +2,7 @@
   import { onMount } from "svelte";
   import ElectricLogo from "$lib/components/ui-registry/Electriclogo.svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
+  import Products from "$lib/components/home/Products.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
@@ -281,6 +282,7 @@
     </div>
   </section>
 
+  <Products />
 </main>
 
 {#snippet sponsorFace(s: Sponsor)}
@@ -587,20 +589,4 @@
     color: var(--foreground-muted);
     margin-bottom: 1rem;
   }
-  .services-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding: .7rem 1rem;
-    border-radius: var(--radius-sm, .55rem);
-    border: 1px solid var(--border);
-    background: var(--background-inset);
-    color: var(--foreground);
-    font-size: .9rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .services-action-primary { border-color: transparent; background: var(--accent); color: #fff; }
 </style>
