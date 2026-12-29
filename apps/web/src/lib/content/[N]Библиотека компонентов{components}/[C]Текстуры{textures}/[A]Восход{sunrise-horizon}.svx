@@ -1,0 +1,180 @@
+---
+icon: sun-fog-bold-duotone
+title: Восход
+description: WebGL-горизонт с планетой, атмосферой, звёздами, сиянием и интерактивным солнцем.
+keywords: 'Opensophy, SunriseHorizon, WebGL, shader, horizon, sunrise, UI components, библиотека компонентов'
+---
+
+<script lang="ts">
+	import { ComponentPreview } from '$lib';
+	import SunriseHorizon from '$lib/components/ui-registry/SunriseHorizon.svelte';
+	import SunriseHorizonSource from '$lib/components/ui-registry/SunriseHorizon.svelte?raw';
+	import HorizonEngineSource from '$lib/components/ui-registry/sunrise-horizon.ts?raw';
+	import type { ComponentPreviewControl } from '$lib/components/docs/component-preview/types';
+
+	let scene: { replay: () => void } | undefined = undefined;
+
+	const controls: ComponentPreviewControl[] = [
+		{
+			type: 'select',
+			name: 'variant',
+			label: 'Режим',
+			defaultValue: 'full',
+			options: [
+				{ label: 'Полная сцена', value: 'full' },
+				{ label: 'Только свечение', value: 'glow' }
+			]
+		},
+		{ type: 'boolean', name: 'revealOnHover', label: 'Свечение при наведении', defaultValue: false },
+		{ type: 'number', name: 'horizon', label: 'Линия горизонта', defaultValue: 0.72, min: 0.1, max: 0.95, step: 0.01 },
+		{ type: 'number', name: 'curvature', label: 'Кривизна', defaultValue: 1, min: 0.1, max: 3, step: 0.05 },
+		{ type: 'number', name: 'sunPosition', label: 'Позиция солнца', defaultValue: 0.15, min: -1, max: 1, step: 0.05 },
+		{ type: 'number', name: 'sunrise', label: 'Сияние восхода', defaultValue: 1, min: 0, max: 2, step: 0.05 },
+		{ type: 'number', name: 'spread', label: 'Ширина солнца', defaultValue: 0.4, min: 0.05, max: 1.5, step: 0.05 },
+		{ type: 'number', name: 'atmosphere', label: 'Атмосфера', defaultValue: 1, min: 0, max: 2, step: 0.05 },
+		{ type: 'number', name: 'rim', label: 'Кромка планеты', defaultValue: 1, min: 0, max: 3, step: 0.05 },
+		{ type: 'number', name: 'flare', label: 'Блик солнца', defaultValue: 1, min: 0, max: 3, step: 0.05 },
+		{ type: 'number', name: 'airglow', label: 'Свечение атмосферы', defaultValue: 0.5, min: 0, max: 2, step: 0.05 },
+		{ type: 'number', name: 'clouds', label: 'Облака', defaultValue: 0.5, min: 0, max: 2, step: 0.05 },
+		{ type: 'number', name: 'stars', label: 'Звёзды', defaultValue: 0.5, min: 0, max: 2, step: 0.05 },
+		{ type: 'number', name: 'aurora', label: 'Сияние', defaultValue: 1, min: 0, max: 2, step: 0.05 },
+		{ type: 'number', name: 'speed', label: 'Скорость', defaultValue: 0.5, min: 0, max: 2, step: 0.05 },
+		{ type: 'number', name: 'drift', label: 'Дрейф солнца', defaultValue: 0.5, min: 0, max: 2, step: 0.05 },
+		{ type: 'boolean', name: 'interactive', label: 'Реакция на курсор', defaultValue: true }
+	];
+</script>
+
+# Восход
+
+`SunriseHorizon` — полноэкранный WebGL-горизонт: изогнутая поверхность планеты, атмосферная дымка, звёзды, блик солнца и световые завесы. Подходит для hero-секций, обложек и декоративных фонов. Компонент растягивается по размеру родителя, поддерживает слот для контента и учитывает `prefers-reduced-motion`.
+
+## Интерактивное демо
+
+<ComponentPreview
+	controls={controls}
+	refreshOnControlChange={true}
+	sources={[
+		{ name: 'SunriseHorizon.svelte', code: SunriseHorizonSource, language: 'svelte' },
+		{ name: 'sunrise-horizon.ts', code: HorizonEngineSource, language: 'ts' }
+	]}
+>
+	{#snippet children(values)}
+		<div class="relative h-[460px] w-full overflow-hidden rounded-lg bg-[#07060a]">
+			<SunriseHorizon
+				bind:this={scene}
+				variant={values.variant as 'full' | 'glow'}
+				revealOnHover={values.revealOnHover as boolean}
+				horizon={values.horizon as number}
+				curvature={values.curvature as number}
+				sunPosition={values.sunPosition as number}
+				sunrise={values.sunrise as number}
+				spread={values.spread as number}
+				atmosphere={values.atmosphere as number}
+				rim={values.rim as number}
+				flare={values.flare as number}
+				airglow={values.airglow as number}
+				clouds={values.clouds as number}
+				stars={values.stars as number}
+				aurora={values.aurora as number}
+				speed={values.speed as number}
+				drift={values.drift as number}
+				interactive={values.interactive as boolean}
+				intro={false}
+			/>
+			<div class="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center">
+				<button
+					type="button"
+					class="pointer-events-auto rounded-md border border-white/15 bg-black/40 px-3 py-1.5 text-xs text-white/80 backdrop-blur transition hover:bg-black/60"
+					onclick={() => scene?.replay()}
+				>
+					Повторить восход
+				</button>
+			</div>
+		</div>
+	{/snippet}
+</ComponentPreview>
+
+## Использование
+
+```svelte
+<script lang="ts">
+	import SunriseHorizon from '$lib/components/ui-registry/SunriseHorizon.svelte';
+</script>
+
+<section class="relative h-[520px] overflow-hidden bg-[#090909]">
+	<SunriseHorizon class="absolute inset-0" colors={['#fda4af', '#f43f5e']} backgroundColor="#090909" />
+</section>
+```
+
+### Контент поверх горизонта
+
+Компонент принимает дочерний сниппет и отделяет его от WebGL-слоя:
+
+```svelte
+<SunriseHorizon colors={['#fda4af', '#f43f5e']} backgroundColor="#090909">
+	<div class="flex h-full items-center justify-center text-3xl font-semibold text-white">
+		Новый рассвет
+	</div>
+</SunriseHorizon>
+```
+
+### Методы
+
+Через `bind:this` доступны два метода:
+
+```svelte
+<script lang="ts">
+	let scene: { replay: () => void; bloom: (x?: number, strength?: number) => void } | undefined = $state();
+</script>
+
+<SunriseHorizon bind:this={scene} />
+<button onclick={() => scene?.replay()}>Повторить восход</button>
+<button onclick={() => scene?.bloom(0.5, 1)}>Вспышка сияния</button>
+```
+
+## Режим «только свечение»
+
+```svelte
+<SunriseHorizon variant="glow" revealOnHover colors={['#fda4af', '#f43f5e']} />
+```
+
+В этом режиме рисуется только светящаяся линия горизонта с мягким ореолом над ней: без звёзд, планеты, облаков, сияний и нижнего тумана. Фон остаётся прозрачным, поэтому эффект одинаково читается в светлой и тёмной теме. С `revealOnHover` свечение плавно появляется при наведении курсора на область компонента.
+
+## Пропсы
+
+| Пропс | Тип | По умолчанию | Описание |
+| --- | --- | --- | --- |
+| `variant` | `'full' \| 'glow'` | `'full'` | Полная сцена или только светящаяся линия горизонта без звёзд, планеты и тумана |
+| `revealOnHover` | `boolean` | `false` | Показывать свечение только при наведении курсора (в режиме `glow`) |
+| `colors` | `[string, string]` | `['#ff9ffc', '#5227ff']` | Тёплый и холодный цвета атмосферы и сияния |
+| `backgroundColor` | `string` | `'#07060a'` | Цвет фона и поверхности планеты |
+| `horizon` | `number` | `0.72` | Положение линии горизонта (доля высоты контейнера) |
+| `curvature` | `number` | `1` | Кривизна планеты |
+| `sunPosition` | `number` | `0.15` | Горизонтальная позиция солнца |
+| `sunrise` | `number` | `1` | Яркость сияния восхода |
+| `spread` | `number` | `0.4` | Ширина солнечного пятна |
+| `atmosphere` | `number` | `1` | Интенсивность атмосферной дымки |
+| `thickness` | `number` | `1` | Толщина слоёв атмосферы |
+| `rim` | `number` | `1` | Яркость кромки планеты |
+| `flare` | `number` | `1` | Сила блика солнца |
+| `airglow` | `number` | `0.5` | Свечение над горизонтом |
+| `clouds` | `number` | `0.5` | Облака на поверхности планеты |
+| `stars` | `number` | `0.5` | Яркость звёзд |
+| `aurora` | `number` | `1` | Сила световых завес |
+| `autoAurora` | `boolean` | `false` | Автоматические вспышки сияния |
+| `speed` | `number` | `0.5` | Скорость анимации |
+| `drift` | `number` | `0.5` | Плавный дрейф солнца |
+| `parallax` | `number` | `0.5` | Сила реакции на курсор |
+| `grain` | `number` | `0.25` | Зернистость изображения |
+| `interactive` | `boolean` | `true` | Реакция на курсор и клик |
+| `intro` | `boolean` | `true` | Плавное появление при загрузке |
+| `paused` | `boolean` | `false` | Остановить анимацию |
+| `dpr` | `number` | `2` | Максимальный pixel ratio рендера |
+| `class` | `string` | `''` | Дополнительные CSS-классы |
+| `style` | `string` | `''` | Дополнительные инлайн-стили |
+
+## Доступность
+
+- Canvas помечен `aria-hidden="true"` и не попадает в дерево доступности
+- При `prefers-reduced-motion: reduce` анимация останавливается на статичном кадре
+- Контент в слоте остаётся интерактивным, декоративный слой не перехватывает события

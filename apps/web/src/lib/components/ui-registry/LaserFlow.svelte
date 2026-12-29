@@ -12,6 +12,8 @@
     flare?: number;
     spread?: number;
     spill?: number;
+    /** Render the drifting fog and the pointer sparks without the beam or surface. */
+    atmosphereOnly?: boolean;
     fog?: number;
     dust?: number;
     streaks?: number;
@@ -39,6 +41,7 @@
     flare: number;
     spread: number;
     spill: number;
+    atmosphereOnly: boolean;
     fog: number;
     dust: number;
     streaks: number;
@@ -89,6 +92,7 @@ uniform sampler2D uReveal;
 uniform vec4 uRevealMap;
 uniform vec2 uRevealInfo;
 uniform float uAtmosphere;
+uniform bool uFogOnly;
 uniform vec4 uAmount;
 uniform vec4 uShape;
 uniform vec4 uExtra;
@@ -185,11 +189,64 @@ vec3 easeLight(vec3 light, float amount) {
   return -log(max(1.0 - amount * (1.0 - exp(-light)), vec3(0.0001)));
 }
 
+float flowCloud(float dx, float h, float t) {
+    vec2 fq = vec2(dx / 1.7, h) / 85.0 + vec2(t * 0.012, -t * 0.03) + uExtra.zw;
+    vec2 fw = vec2(fbm(fq * 1.3 + vec2(1.7, 9.2) + t * 0.03), fbm(fq * 1.3 + vec2(8.3, 2.8) - t * 0.025));
+    return fbm(fq + 1.4 * fw);
+}
+
+vec3 pointerSparks(vec2 frag, float t, float lens, float haze) {
+  if (lens > 0.002) {
+    vec2 drift = frag - vec2(0.0, t * 14.0);
+    vec2 sparkCell = floor(drift / 7.0);
+    vec2 sparkPos = (sparkCell + 0.2 + 0.6 * vec2(hash(sparkCell + 5.1), hash(sparkCell + 2.3))) * 7.0;
+    float sparkDist = length(drift - sparkPos);
+    float sparkOn = step(0.8, hash(sparkCell + 8.8));
+    float sparkTwinkle = 0.5 + 0.5 * sin(t * 5.0 + hash(sparkCell + 3.7) * 6.283);
+    return WHITE * exp(-sparkDist * sparkDist / 0.35) * sparkOn * sparkTwinkle * lens * clamp(haze * 1.5, 0.0, 1.0) * 1.6 * uAmount.z;
+  }
+  return vec3(0.0);
+}
+
+vec4 tonemap(vec3 col) {
+  vec3 emit = 1.0 - exp(-col * mix(1.0, 0.6, uTheme));
+  float peak = max(emit.r, max(emit.g, emit.b));
+  if (uTheme > 0.5) {
+    float low = min(emit.r, min(emit.g, emit.b));
+    float chroma = peak - low;
+    vec3 hue = (emit - low) / max(chroma, 0.0001);
+    float alpha = clamp(pow(chroma, 1.35) * 1.3, 0.0, 1.0) * 0.9;
+    return vec4((hue * 0.82 + 0.06) * alpha, alpha);
+  } else {
+    return vec4(emit, peak);
+  }
+}
+
 void main() {
   vec2 frag = vec2(gl_FragCoord.x, uResolution.y * uDpr - gl_FragCoord.y) / uDpr;
   vec2 p = frag / uScale;
   float t = uTime;
   float bx = uBeamX / uScale;
+  if (uFogOnly) {
+    // Stretch the beam's fog envelope across the whole stage.
+    vec2 offset = frag - uResolution * 0.5;
+    float dx = offset.x / uScale;
+    float h = (uResolution.y - frag.y) / uScale;
+    float cloud = uAmount.y > 0.0 ? flowCloud(dx, h, t) : 0.0;
+    float density = smoothstep(0.5, 0.78, cloud);
+    float lit = exp(-abs(offset.x) / (0.32 * uResolution.x));
+    float envelope = 0.38 + 0.62 * lit;
+    vec2 delta = frag - uLens.xy;
+    float proximity = 1.0 - smoothstep(0.75, 1.45, length(uLens.xy - uResolution * 0.5) / uRadius);
+    float lens = exp(-dot(delta, delta) / sq(uLens.z)) * uLens.w * proximity;
+    vec3 fog = (HAZE * 0.45 + BEAM * 6.0 * lit) * density * envelope;
+    vec3 col = fog * uAmount.y * (1.0 + 1.2 * lens) * mix(1.0, 0.45, uTheme);
+    // White particles disappear in the light theme's chroma-based tone map.
+    vec3 sparks = pointerSparks(frag, t, lens, 0.45 + density);
+    col += mix(sparks, BEAM * max(sparks.r, max(sparks.g, sparks.b)) * 3.0, uTheme);
+    outColor = tonemap(col * uAmount.x);
+    return;
+  }
   float sl = uSurface.x / uScale;
   float sy = uSurface.y / uScale;
   float sr = uSurface.z / uScale;
@@ -299,9 +356,7 @@ void main() {
   float near = exp(-adx / 150.0);
   float envelope = near * (0.3 + 0.4 * exp(-hp / 50.0) + 1.2 * exp(-p.y / 120.0));
   if (fogAmount > 0.001 && h > -2.0 && envelope * max(0.25, 6.0 * exp(-adx / 50.0)) > 0.002) {
-    vec2 fq = vec2(dx / 1.7, h) / 85.0 + vec2(t * 0.012, -t * 0.03) + uExtra.zw;
-    vec2 fw = vec2(fbm(fq * 1.3 + vec2(1.7, 9.2) + t * 0.03), fbm(fq * 1.3 + vec2(8.3, 2.8) - t * 0.025));
-    float cloud = fbm(fq + 1.4 * fw);
+    float cloud = flowCloud(dx, h, t);
     float density = smoothstep(0.5, 0.78, cloud);
     float lit = exp(-adx / 50.0);
     float fogMask = smoothstep(-2.0, 20.0, h);
@@ -329,15 +384,7 @@ void main() {
   float haze = col.b;
   float dotGrid = 1.0 - smoothstep(0.16, 0.32, length(fract(frag / 3.0) - 0.5));
   col += BEAM * dotGrid * clamp(haze, 0.0, 1.5) * (1.0 - smoothstep(1.5, 4.0, haze)) * (0.18 + 0.3 * lens) * uExtra.y;
-  if (lens > 0.002) {
-    vec2 drift = frag - vec2(0.0, t * 14.0);
-    vec2 sparkCell = floor(drift / 7.0);
-    vec2 sparkPos = (sparkCell + 0.2 + 0.6 * vec2(hash(sparkCell + 5.1), hash(sparkCell + 2.3))) * 7.0;
-    float sparkDist = length(drift - sparkPos);
-    float sparkOn = step(0.8, hash(sparkCell + 8.8));
-    float sparkTwinkle = 0.5 + 0.5 * sin(t * 5.0 + hash(sparkCell + 3.7) * 6.283);
-    col += WHITE * exp(-sparkDist * sparkDist / 0.35) * sparkOn * sparkTwinkle * lens * clamp(haze * 1.5, 0.0, 1.0) * 1.6 * uAmount.z;
-  }
+  col += pointerSparks(frag, t, lens, haze);
 
   float dustAmount = uAmount.z;
   if (dustAmount > 0.001) {
@@ -370,17 +417,7 @@ void main() {
   col *= uAmount.x * (1.0 + uIntro.z * 0.9 * exp(-length(vec2(dx, h * 1.6)) / 70.0));
   col *= smoothstep(-0.75, 0.25, sd * uScale);
 
-  vec3 emit = 1.0 - exp(-col * mix(1.0, 0.6, uTheme));
-  float peak = max(emit.r, max(emit.g, emit.b));
-  if (uTheme > 0.5) {
-    float low = min(emit.r, min(emit.g, emit.b));
-    float chroma = peak - low;
-    vec3 hue = (emit - low) / max(chroma, 0.0001);
-    float alpha = clamp(pow(chroma, 1.35) * 1.3, 0.0, 1.0) * 0.9;
-    outColor = vec4((hue * 0.82 + 0.06) * alpha, alpha);
-  } else {
-    outColor = vec4(emit, peak);
-  }
+  outColor = tonemap(col);
 }`;
 
   const TINTS = [
@@ -510,6 +547,7 @@ void main() {
     flare = 1.5,
     spread = 1.5,
     spill = 1,
+    atmosphereOnly = false,
     fog = 0.2,
     dust = 1.6,
     streaks = 1.5,
@@ -544,6 +582,7 @@ void main() {
     flare: clamp(flare, 0.2, 4),
     spread: clamp(spread, 0.1, 4),
     spill: Math.max(0, spill),
+    atmosphereOnly,
     fog: Math.max(0, fog),
     dust: Math.max(0, dust),
     streaks: Math.max(0, streaks),
@@ -605,6 +644,7 @@ void main() {
       'uRevealMap',
       'uRevealInfo',
       'uAtmosphere',
+      'uFogOnly',
       'uAmount',
       'uShape',
       'uExtra',
@@ -848,7 +888,7 @@ void main() {
         surfaceBox.right,
         surfaceBox.bottom
       );
-      gl.uniform1f(uniforms.uRadius, surfaceBox.radius);
+      gl.uniform1f(uniforms.uRadius, s.atmosphereOnly ? Math.max(1, s.revealRadius) : surfaceBox.radius);
       gl.uniform3f(uniforms.uIntro, front, bloom, flash);
       gl.uniform4f(uniforms.uPour, frontL, frontR, fillL, fillR);
       gl.uniform2f(uniforms.uRun, runFront, beadStrength);
@@ -870,6 +910,7 @@ void main() {
       );
       gl.uniform2f(uniforms.uRevealInfo, s.revealRadius, reveal.ready ? s.revealOpacity : 0);
       gl.uniform1f(uniforms.uAtmosphere, atmosphere);
+      gl.uniform1i(uniforms.uFogOnly, s.atmosphereOnly ? 1 : 0);
       gl.uniform4f(uniforms.uAmount, s.intensity, s.fog, s.dust, s.streaks);
       gl.uniform4f(uniforms.uShape, s.beamWidth, s.flare, s.spread, s.spill);
       gl.uniform4f(
@@ -899,7 +940,10 @@ void main() {
       if (introducing) state.introTime = Math.min(INTRO_END, state.introTime + dt);
 
       const { pointer, lens } = state;
-      const active = s.mouseInteraction && pointer.inside && !reduce;
+      const sparksOnly = s.atmosphereOnly && s.fog === 0;
+      const nearby = !sparksOnly ||
+        Math.hypot(pointer.x - state.width / 2, pointer.y - state.height / 2) < 1.45 * s.revealRadius;
+      const active = nearby && s.mouseInteraction && pointer.inside && !reduce;
       if (active && !lens.placed) {
         lens.x = pointer.x;
         lens.y = pointer.y;
@@ -920,9 +964,8 @@ void main() {
 
       render();
       const settling =
-        Math.abs(state.lens.strength - (s.mouseInteraction && state.pointer.inside ? 1 : 0)) >
-          0.002 || Math.hypot(state.lens.vx, state.lens.vy) > 0.5;
-      if (moving || introducing || settling) raf = requestAnimationFrame(frame);
+        Math.abs(lens.strength - goal) > 0.001 || (active && Math.hypot(lens.vx, lens.vy) > 0.5);
+      if ((moving && (!sparksOnly || active)) || introducing || settling) raf = requestAnimationFrame(frame);
       else last = 0;
     };
 

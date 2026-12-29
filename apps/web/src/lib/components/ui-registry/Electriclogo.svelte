@@ -19,23 +19,29 @@
     intensity?: number;
     glow?: number;
     thickness?: number;
+    solidFill?: boolean;
     strands?: number;
     bend?: number;
     crackle?: number;
     arcs?: number;
     flicker?: number;
     fill?: number;
+    drift?: number;
     speed?: number;
     interactive?: boolean;
     cursorIntensity?: number;
     cursorRadius?: number;
     theme?: 'dark' | 'light';
+    atmosphere?: boolean;
+    fog?: number;
+    posterSrc?: string;
+    staticOnly?: boolean;
     onRender?: (canvas: HTMLCanvasElement) => void;
     class?: string;
     style?: string;
   };
 
-  type Settings = Required<Omit<ElectricLogoProps, 'src' | 'class' | 'style' | 'onRender'>> &
+  type Settings = Required<Omit<ElectricLogoProps, 'src' | 'class' | 'style' | 'atmosphere' | 'fog' | 'posterSrc' | 'staticOnly' | 'onRender'>> &
     Pick<ElectricLogoProps, 'onRender'>;
 
   type Shape = {
@@ -203,7 +209,7 @@
     return top + (bottom - top) * ty + Math.hypot(x - cx, y - cy);
   };
 
-  const traceShape = (image: HTMLImageElement): Shape | null => {
+  const traceShape = (image: HTMLImageElement, solid: boolean): Shape | null => {
     const iw = image.naturalWidth || image.width;
     const ih = image.naturalHeight || image.height;
     if (!iw || !ih) return null;
@@ -246,10 +252,11 @@
         const sy = y - pad + top;
         const a = sx >= 0 && sy >= 0 && sx < w && sy < h ? coverage[sy * w + sx] : 0;
         const i = y * width + x;
-        if (a >= 1) {
+        // Nearly opaque pixels inside PNGs must not become false outlines.
+        if (a >= (solid ? 0.95 : 1)) {
           outer[i] = 0;
           inner[i] = FAR;
-        } else if (a <= 0) {
+        } else if (a <= (solid ? 0.05 : 0)) {
           outer[i] = FAR;
           inner[i] = 0;
         } else {
@@ -411,7 +418,9 @@ uniform float uBend;
 uniform float uCrackle;
 uniform float uFlicker;
 uniform float uFill;
+uniform float uDrift;
 uniform float uInk;
+uniform float uSolidFill;
 uniform vec4 uArcEnds[${ARCS}];
 uniform vec4 uArcShape[${ARCS}];
 
@@ -518,7 +527,7 @@ vec2 wander(vec2 p, float t, uint seed, float reachScale, out mat2 jac, out vec2
   float crinkleAmp = uCrackle * 1.5 * reachScale;
   jac = ja * (0.028 * bendAmp) + jb * (0.085 * rippleAmp) + jc * (crinkleAmp / 9.0) + jd * (crinkleAmp * 0.35 / 4.1);
   sway = (a * bendAmp + b * rippleAmp) * uUnit;
-  return sway + (c + d * 0.35) * crinkleAmp;
+  return (sway + (c + d * 0.35) * crinkleAmp) * uDrift;
 }
 
 vec2 glowShape(float line, float spread, float w) {
@@ -576,7 +585,7 @@ void main() {
   float hot = 0.0;
 
   float surge;
-  vec2 pr = p - ripple(p, surge);
+  vec2 pr = p - ripple(p, surge) * uDrift;
   float k = uMorph >= 1.0 ? 1.0 : smoothstep(0.0, 1.0, clamp(uMorph * 1.7 - 0.35 + 0.35 * wobble(p / uUnit * 0.018, 41u), 0.0, 1.0));
   float transit = uMorph >= 1.0 ? 0.0 : sin(3.14159265 * uMorph);
   float base = shape(pr, k);
@@ -633,15 +642,31 @@ void main() {
     energy *= grow;
   }
 
+  float strandEnergy = energy;
   for (int i = 0; i < ${ARCS}; i++) addArc(pr, uArcEnds[i], uArcShape[i], t, light, energy, hot);
 
   float gain = uIntensity * breath * (1.0 + heat * 0.45) * (1.0 + uFlash * 0.3) * 1.4;
   float alpha = 1.0 - exp(-energy * gain);
-  vec3 color = mix(1.0 - exp(-light * gain), alpha * light / max(energy, 1e-4), ink);
+  vec3 color = alpha * light / max(energy, 1e-4);
   color = mix(color, vec3(alpha), clamp(hot * grow, 0.0, 1.0) * ink * 0.85);
   float tint = (1.0 - exp(-body * gain * 1.2)) * grow * grow * (1.0 - ink * 0.82);
   color += uGlowColor * tint * (1.0 - alpha);
   alpha += tint * (1.0 - alpha);
+  if (uSolidFill > 0.0) {
+    // White cores stay visible on the fill. Outside the silhouette the
+    // same discharge needs a saturated stroke to read against white.
+    float inside = (1.0 - smoothstep(-0.6, 0.6, base)) * grow;
+    float arc = max(energy - strandEnergy, 0.0);
+    float core = 1.0 - exp(-hot * gain * 1.55);
+    float field = 1.0 - exp(-strandEnergy * gain * 0.38);
+    vec3 fill = uColor * mix(0.84, 1.0, field);
+    fill = mix(fill, vec3(1.0, 0.87, 0.90), core * 0.90);
+    float discharge = 1.0 - exp(-arc * gain * 2.4);
+    float outside = max(field, max(discharge, core * 0.87));
+    vec3 corona = mix(uGlowColor, uColor * vec3(0.88, 0.28, 0.5), max(discharge, core));
+    color = mix(corona * outside, fill, inside);
+    alpha = mix(outside, 1.0, inside);
+  }
   float grain = (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
   alpha = clamp(alpha + grain, 0.0, 1.0);
   fragColor = vec4(clamp(color + grain, 0.0, alpha), alpha);
@@ -660,23 +685,30 @@ void main() {
     intensity = 1,
     glow = 1,
     thickness = 1.5,
+    solidFill = false,
     strands = 4,
     bend = 0.6,
     crackle = 1.5,
     arcs = 1,
     flicker = 0.6,
     fill = 0,
+    drift = 1,
     speed = 2.5,
     interactive = true,
     cursorIntensity = 0.75,
     cursorRadius = 100,
     theme = 'dark',
+    atmosphere = false,
+    fog = 0.06,
+    posterSrc,
+    staticOnly = false,
     onRender,
     class: className = '',
     style
   }: ElectricLogoProps = $props();
 
   let container: HTMLDivElement;
+  let stageWidth = $state(0);
   let ready = $state(false);
   let generation = $state(0);
 
@@ -691,12 +723,14 @@ void main() {
     intensity,
     glow,
     thickness,
+    solidFill,
     strands,
     bend,
     crackle,
     arcs,
     flicker,
     fill,
+    drift,
     speed,
     interactive,
     cursorIntensity,
@@ -709,11 +743,12 @@ void main() {
   let poster = $state<HTMLImageElement>();
   $effect(() => {
     const image = poster;
-    if (!image) return;
+    if (!image || staticOnly) return;
+    const solid = solidFill;
     function trace() {
       if (!image?.naturalWidth) return;
       try {
-        tracedShape = traceShape(image);
+        tracedShape = traceShape(image, solid);
       } catch {
         // Cross-origin posters may not allow canvas reads.
         tracedShape = null;
@@ -727,6 +762,7 @@ void main() {
   $effect(() => {
     const currentGeneration = generation;
     ready = false;
+    if (staticOnly) return;
     return untrack(() => {
     let renderer: Renderer;
     try {
@@ -820,7 +856,9 @@ void main() {
       uCrackle: { value: 1 },
       uFlicker: { value: 0.4 },
       uFill: { value: 0.5 },
+      uDrift: { value: 1 },
       uInk: { value: 0 },
+      uSolidFill: { value: 0 },
       uArcEnds: { value: arcEnds },
       uArcShape: { value: arcShape }
     };
@@ -838,8 +876,8 @@ void main() {
     let pending: Shape | null = null;
     let morph = 1;
     let burst: Point | null = null;
-    let progress = 0;
-    let ink = 0;
+    let progress = posterSrc ? 1 : 0;
+    let ink = theme === 'light' ? 1 : 0;
     const hues = [
       [1, 1, 1],
       [1, 1, 1]
@@ -890,6 +928,7 @@ void main() {
 
     const resize = () => {
       width = Math.max(1, container.clientWidth);
+      stageWidth = width;
       height = Math.max(1, container.clientHeight);
       renderer.dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
       renderer.setSize(width, height);
@@ -960,7 +999,14 @@ void main() {
         burst = null;
         if (!reducedMotion && presence > 0.8 && morph >= 1 && sparks.length < ARCS) {
           const chance = dt * s.speed * s.arcs;
-          if (Math.random() < chance * 6 * hover.power * s.cursorIntensity) {
+          if (s.solidFill && chance > 0 && sparks.length < 2) {
+            // Stagger the initial pair so there is no blank interval between arcs.
+            const spark = spawnArc(to, time, null);
+            if (spark) {
+              if (!sparks.length) spark.born -= spark.life * 0.4;
+              sparks.push(spark);
+            }
+          } else if (Math.random() < chance * 6 * hover.power * s.cursorIntensity) {
             const spark = spawnArc(to, time, focus(hover));
             if (spark) sparks.push(spark);
           } else if (Math.random() < chance * 2.2) {
@@ -1043,7 +1089,9 @@ void main() {
         uniforms.uFlicker.value = reducedMotion ? 0 : s.flicker;
         ink += ((s.theme === 'light' ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
+        uniforms.uDrift.value = Math.max(0, s.drift);
         uniforms.uInk.value = ink;
+        uniforms.uSolidFill.value = s.solidFill ? 1 : 0;
         try {
           renderer.render({ scene: mesh });
         } catch {
@@ -1117,11 +1165,42 @@ void main() {
   });
 </script>
 
+{#if atmosphere && ready}
+  {#await import('./LaserFlow.svelte') then flow}
+    {@const Flow = flow.default}
+    <div class="electric-atmosphere" aria-hidden="true">
+      <Flow atmosphereOnly {color} {theme} revealRadius={stageWidth * scale * 0.6}
+        {fog} intensity={1} intro={false} dpr={1} />
+    </div>
+  {:catch}
+    <!-- The logo remains usable offline without the optional fog module. -->
+  {/await}
+{/if}
 <div bind:this={container} class="electric-logo {className}" {style}>
-  <img bind:this={poster} loading="lazy" crossorigin="anonymous" class="electric-poster" class:poster-hidden={ready} src={src || PROJECT_LOGO} alt="" decoding="async" draggable="false" />
+  {#if posterSrc}
+    <div class="electric-poster electric-frame" class:poster-hidden={ready}
+      role="img" aria-label="Логотип Opensophy"
+      style:background-image={`var(--electric-poster, url("${posterSrc}"))`}></div>
+  {/if}
+  {#if !staticOnly || !posterSrc}
+    <img bind:this={poster} loading="lazy" crossorigin="anonymous" class="electric-poster"
+      class:poster-hidden={ready || !!posterSrc} src={src || PROJECT_LOGO} alt="" decoding="async" draggable="false" />
+  {/if}
 </div>
 
 <style>
+  .electric-atmosphere {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    mask-image: var(--electric-mask, none);
+  }
+  .electric-poster.electric-frame {
+    background: center / contain no-repeat;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
   .electric-poster {
     position: absolute;
     inset: 18%;
@@ -1138,5 +1217,6 @@ void main() {
     width: 100%;
     height: 100%;
     overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
   }
 </style>

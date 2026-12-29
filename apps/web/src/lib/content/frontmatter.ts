@@ -1,5 +1,6 @@
 export type ContentFrontmatter = {
 	title?: string;
+	published?: string;
 	icon?: string;
 	categoryIcon?: string;
 	name?: string;
@@ -51,6 +52,7 @@ export function parseContentSource(rawSource: string): {
 	return {
 		metadata: {
 			title: parsed.title,
+			published: parsed.published,
 			icon: parsed.icon,
 			categoryIcon: parsed.categoryIcon,
 			name: parsed.name,

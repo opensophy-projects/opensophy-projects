@@ -28,8 +28,10 @@ keywords: 'Opensophy, AsciiShape, ASCII, Svelte, Canvas, DevSecOps'
   {"type": "number", "name": "lightAngle", "label": "Угол света", "defaultValue": -45, "min": -180, "max": 180, "step": 1},
   {"type": "number", "name": "shadow", "label": "Затенение", "defaultValue": 0.6, "min": 0, "max": 1, "step": 0.05},
   {"type": "number", "name": "rim", "label": "Контур", "defaultValue": 0.7, "min": 0, "max": 1, "step": 0.05},
-  {"type": "number", "name": "glow", "label": "Свечение", "defaultValue": 0.6, "min": 0, "max": 1, "step": 0.05},
+  {"type": "number", "name": "glow", "label": "Свечение", "defaultValue": 0, "min": 0, "max": 1, "step": 0.05},
   {"type": "number", "name": "shine", "label": "Блики", "defaultValue": 1, "min": 0, "max": 1, "step": 0.05},
+  {"type": "number", "name": "rightShade", "label": "Затемнение справа", "defaultValue": 0, "min": 0, "max": 1, "step": 0.05},
+  {"type": "number", "name": "ambient", "label": "Базовая яркость", "defaultValue": 0.32, "min": 0, "max": 1, "step": 0.02},
   {"type": "boolean", "name": "hoverLight", "label": "Свет за курсором", "defaultValue": true},
   {"type": "boolean", "name": "draggable", "label": "Вращение мышью", "defaultValue": true},
   {"type": "boolean", "name": "clickStorm", "label": "Вихри на планете", "defaultValue": true},
@@ -60,6 +62,8 @@ keywords: 'Opensophy, AsciiShape, ASCII, Svelte, Canvas, DevSecOps'
     rim={values.rim as number}
     glow={values.glow as number}
     shine={values.shine as number}
+    rightShade={values.rightShade as number}
+    ambient={values.ambient as number}
     hoverLight={values.hoverLight as boolean}
     draggable={values.draggable as boolean}
     clickStorm={values.clickStorm as boolean}
@@ -109,8 +113,10 @@ keywords: 'Opensophy, AsciiShape, ASCII, Svelte, Canvas, DevSecOps'
 | lightAngle | number | -45 | Направление света в градусах |
 | shadow | number | 0.6 | Доля тени от 0 до 1 |
 | rim | number | 0.7 | Подсветка края |
-| glow | number | 0.6 | Свечение символов |
+| glow | number | 0 | Свечение символов и фона |
 | shine | number | 1 | Интенсивность белых бликов |
+| rightShade | number | 0 | Затемнение фигуры справа (0–1) |
+| ambient | number | 0.32 | Базовая яркость затенённых участков (0–1) |
 | hoverLight | boolean | true | Перемещение света за указателем |
 | draggable | boolean | true | Вращение перетаскиванием |
 | clickStorm | boolean | true | Вихрь при нажатии на планету |

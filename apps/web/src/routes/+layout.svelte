@@ -7,7 +7,7 @@
 	import { siteConfig } from '$lib/config/site';
 	import { flagshipProducts } from '$lib/config/products';
 	import type { SectionUiConfig } from '$lib/config/content-ui';
-	import { onMount, type Component, type Snippet } from 'svelte';
+	import { onMount, untrack, type Component, type Snippet } from 'svelte';
 	import { searchState } from '$lib/stores/search.svelte';
 
 	const { children }: { children: Snippet } = $props();
@@ -19,6 +19,7 @@
 	const currentUrl = $derived(currentPage.url);
 	const currentPath = $derived(currentUrl.pathname);
 	const isHomeRoute = $derived(isHomePath(currentPath));
+	const showIntro = untrack(() => !isHomeRoute);
 	const searchConfig: SectionUiConfig['search'] = contentUiDefaults.search;
 
 	let CommandPalette = $state<Component | null>(null);
@@ -90,7 +91,7 @@
 	});
 
 	const navigationLinks = [
-		['NginxionS', '/nginxions'],
+		[flagshipProducts.nginxions.name, flagshipProducts.nginxions.href],
 		['Услуги', '/solutions'],
 		['Библиотека UI-компонентов', '/components/overview'],
 		['База знаний', '/article/general'],
@@ -198,6 +199,6 @@
 	{/if}
 </svelte:head>
 
-<SiteIntro />
+{#if showIntro}<SiteIntro />{/if}
 {#if CommandPalette}<CommandPalette {searchConfig} />{/if}
 {@render children()}

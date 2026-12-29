@@ -9,7 +9,7 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 
 [Ссылка на проект](https://github.com/opensophy-projects/opensophy-projects/tree/main/apps/web/src/lib/components/ui-registry)
 
-В каталоге 71 компонент и 2 руководства — по токенам дизайна и настройке графиков. Откройте карточку компонента, чтобы посмотреть демо и скопировать исходный код.
+В каталоге 74 компонента и 2 руководства — по токенам дизайна и настройке графиков. Откройте карточку компонента, чтобы посмотреть демо и скопировать исходный код.
 
 ## Стек
 
@@ -80,6 +80,7 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 <Card eyebrow="34" title="ASCII-текст" href="/components/ascii-text">Блочная ASCII-типографика с волной, сканированием, глитчем, печатью, пульсацией и статичным режимом.</Card>
 <Card eyebrow="35" title="Диагональный текст" href="/components/dia-text">Световая полоса проходит по тексту с поддержкой циклической смены строк.</Card>
 <Card eyebrow="36" title="Желейный текст" href="/components/gooey-text">«Желейный» морфинг между словами на SVG-фильтре порога и блюре.</Card>
+<Card eyebrow="37" title="Блестящий текст" href="/components/shiny-text">Бегущий блик по тексту с настройкой цветов, свечения и триггеров по циклу, наведению или появлению.</Card>
 </Cards>
 
 ### Медиа
@@ -87,12 +88,12 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 Компоненты для изображений, галерей и видео:
 
 <Cards>
-<Card eyebrow="37" title="Бесконечная физическая галерея" href="/components/infinite-physics-gallery">Галерея с физикой инерции, drag-прокруткой и бесконечным повторением контента.</Card>
-<Card eyebrow="38" title="Аккордеонная галерея" href="/components/accordion-gallery">Галерея с аккордеонным раскрытием панелей при наведении.</Card>
-<Card eyebrow="39" title="Карусель с глубиной" href="/components/depth-carousel">3D-карусель с перспективным смещением и параллаксом.</Card>
-<Card eyebrow="40" title="Дрейфующая стена" href="/components/drift-wall">Стена изображений с плавным дрейфом и параллакс-эффектом.</Card>
-<Card eyebrow="41" title="Видеоплеер" href="/components/video-player">Кастомизируемый видеоплеер с управлением и поддержкой плакатов.</Card>
-<Card eyebrow="42" title="Карусель логотипов" href="/components/logo-carousel">Групповая карусель с плавной сменой логотипов и настраиваемым количеством элементов.</Card>
+<Card eyebrow="38" title="Бесконечная физическая галерея" href="/components/infinite-physics-gallery">Галерея с физикой инерции, drag-прокруткой и бесконечным повторением контента.</Card>
+<Card eyebrow="39" title="Аккордеонная галерея" href="/components/accordion-gallery">Галерея с аккордеонным раскрытием панелей при наведении.</Card>
+<Card eyebrow="40" title="Карусель с глубиной" href="/components/depth-carousel">3D-карусель с перспективным смещением и параллаксом.</Card>
+<Card eyebrow="41" title="Дрейфующая стена" href="/components/drift-wall">Стена изображений с плавным дрейфом и параллакс-эффектом.</Card>
+<Card eyebrow="42" title="Видеоплеер" href="/components/video-player">Кастомизируемый видеоплеер с управлением и поддержкой плакатов.</Card>
+<Card eyebrow="43" title="Карусель логотипов" href="/components/logo-carousel">Групповая карусель с плавной сменой логотипов и настраиваемым количеством элементов.</Card>
 </Cards>
 
 ### Иллюстрации
@@ -100,15 +101,15 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 Интерактивные SVG-иллюстрации для hero-секций, лендингов и декоративных блоков:
 
 <Cards>
-<Card eyebrow="43" title="Терминал" href="/components/terminal">Изометрическое терминальное окно с интерактивными строками и пружинной анимацией.</Card>
-<Card eyebrow="44" title="Щит бесконечности" href="/components/shield-infinity">Анимированный изометрический щит с объёмным символом бесконечности.</Card>
-<Card eyebrow="45" title="Радар" href="/components/radar">Параболическая антенна, которая следует за курсором и управляется с клавиатуры.</Card>
-<Card eyebrow="46" title="Фосфор" href="/components/phosphor">Изометрическая матрица светящихся точек с рябью и послесвечением.</Card>
-<Card eyebrow="47" title="Сервер" href="/components/server">Изометрическая иллюстрация серверной стойки с настраиваемым количеством блоков и состоянием индикаторов.</Card>
-<Card eyebrow="48" title="Ветвление" href="/components/branches-illustration">Интерактивная изометрическая схема веток разработки: узлы коммитов приподнимаются при наведении, а радиус взаимодействия настраивается.</Card>
-<Card eyebrow="49" title="S-символ" href="/components/svelosophy">Иллюстрация ленты-змейки с орбитами и узлами, реагирующая на курсор.</Card>
-<Card eyebrow="50" title="Аналитика" href="/components/analytics-illustr">Панель аналитики под лупой: столбцы нагрузки вытягиваются за курсором.</Card>
-<Card eyebrow="Canvas" title="ASCII-фигуры" href="/components/ascii-shape">18 объёмных фигур из символов с управлением светом, вращением и палитрой.</Card>
+<Card eyebrow="44" title="Терминал" href="/components/terminal">Изометрическое терминальное окно с интерактивными строками и пружинной анимацией.</Card>
+<Card eyebrow="45" title="Щит бесконечности" href="/components/shield-infinity">Анимированный изометрический щит с объёмным символом бесконечности.</Card>
+<Card eyebrow="46" title="Радар" href="/components/radar">Параболическая антенна, которая следует за курсором и управляется с клавиатуры.</Card>
+<Card eyebrow="47" title="Фосфор" href="/components/phosphor">Изометрическая матрица светящихся точек с рябью и послесвечением.</Card>
+<Card eyebrow="48" title="Сервер" href="/components/server">Изометрическая иллюстрация серверной стойки с настраиваемым количеством блоков и состоянием индикаторов.</Card>
+<Card eyebrow="49" title="Ветвление" href="/components/branches-illustration">Интерактивная изометрическая схема веток разработки: узлы коммитов приподнимаются при наведении, а радиус взаимодействия настраивается.</Card>
+<Card eyebrow="50" title="S-символ" href="/components/svelosophy">Иллюстрация ленты-змейки с орбитами и узлами, реагирующая на курсор.</Card>
+<Card eyebrow="51" title="Аналитика" href="/components/analytics-illustr">Панель аналитики под лупой: столбцы нагрузки вытягиваются за курсором.</Card>
+<Card eyebrow="52" title="ASCII-фигуры" href="/components/ascii-shape">18 объёмных фигур из символов с управлением светом, вращением и палитрой.</Card>
 </Cards>
 
 ### Текстуры
@@ -116,15 +117,16 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 Декоративные фоны и текстуры:
 
 <Cards>
-<Card eyebrow="51" title="Текстуры фона" href="/components/texture-panel">Шесть CSS-текстур: штриховка, сетка, точки, линии — на основе токена border.</Card>
-<Card eyebrow="52" title="Свечение" href="/components/glow-horizon">Розовое радиальное свечение как в hero-секции. Четыре стороны, настройка прозрачности.</Card>
-<Card eyebrow="53" title="Лазер" href="/components/laser">WebGL-текстура с акцентным лазерным лучом, тепловым свечением и реакцией на прокрутку.</Card>
-<Card eyebrow="54" title="Жидкость" href="/components/liquid">Интерактивная WebGL-текстура с акцентным жидкостным следом от движения курсора.</Card>
-<Card eyebrow="55" title="Лазерный поток" href="/components/laser-flow">Интерактивный WebGL-фон с лазерными лучами, туманом и световыми нитями.</Card>
-<Card eyebrow="56" title="ASCII-объект" href="/components/ascii-object">3D-объект и изображения, отрисованные ASCII-символами через WebGL.</Card>
-<Card eyebrow="57" title="Градиентный ASCII" href="/components/gradient-ascii">Анимированная WebGL ASCII-текстура с четырьмя формами градиента, палитрой и интерактивными эффектами.</Card>
-<Card eyebrow="58" title="Электрический логотип" href="/components/electric-logo">Логотип Opensophy с электрическими разрядами, свечением и реакцией на курсор.</Card>
-<Card eyebrow="59" title="ASCII-свайп" href="/components/ascii-sweep">Переход между двумя панелями с WebGL-эффектом ASCII-символов и настраиваемым акцентным цветом.</Card>
+<Card eyebrow="53" title="Текстуры фона" href="/components/texture-panel">Шесть CSS-текстур: штриховка, сетка, точки, линии — на основе токена border.</Card>
+<Card eyebrow="54" title="Свечение" href="/components/glow-horizon">Розовое радиальное свечение как в hero-секции. Четыре стороны, настройка прозрачности.</Card>
+<Card eyebrow="55" title="Лазер" href="/components/laser">WebGL-текстура с акцентным лазерным лучом, тепловым свечением и реакцией на прокрутку.</Card>
+<Card eyebrow="56" title="Жидкость" href="/components/liquid">Интерактивная WebGL-текстура с акцентным жидкостным следом от движения курсора.</Card>
+<Card eyebrow="57" title="Лазерный поток" href="/components/laser-flow">Интерактивный WebGL-фон с лазерными лучами, туманом и световыми нитями.</Card>
+<Card eyebrow="58" title="ASCII-объект" href="/components/ascii-object">3D-объект и изображения, отрисованные ASCII-символами через WebGL.</Card>
+<Card eyebrow="59" title="Градиентный ASCII" href="/components/gradient-ascii">Анимированная WebGL ASCII-текстура с четырьмя формами градиента, палитрой и интерактивными эффектами.</Card>
+<Card eyebrow="60" title="Электрический логотип" href="/components/electric-logo">Логотип Opensophy с электрическими разрядами, свечением и реакцией на курсор.</Card>
+<Card eyebrow="61" title="ASCII-свайп" href="/components/ascii-sweep">Переход между двумя панелями с WebGL-эффектом ASCII-символов и настраиваемым акцентным цветом.</Card>
+<Card eyebrow="62" title="Восход" href="/components/sunrise-horizon">Изогнутый горизонт планеты с атмосферой, звёздами, солнцем и сиянием.</Card>
 </Cards>
 
 ### Графики
@@ -133,14 +135,14 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 
 <Cards>
 <Card eyebrow="Руководство" title="Основы и markdown" href="/components/charts">ChartConfig и цвета для светлой и тёмной темы, общие части и синтаксис блока <code>:::chart</code>.</Card>
-<Card eyebrow="60" title="Площадная диаграмма" href="/components/area-chart">Градиентные, точечные и штрихованные заливки, стеки и стек 100%.</Card>
-<Card eyebrow="61" title="Линейный график" href="/components/line-chart">Свечение, пунктир, буферный последний отрезок и фоновые паттерны.</Card>
-<Card eyebrow="62" title="Столбчатая диаграмма" href="/components/bar-chart">Шесть заливок, стеки, горизонтальная раскладка и подсветка наведения.</Card>
-<Card eyebrow="63" title="Комбинированный график" href="/components/composed-chart">Столбцы и линии на общей оси с независимыми стилями.</Card>
-<Card eyebrow="64" title="Круговая диаграмма" href="/components/pie-chart">Круг и кольцо со скруглением, отступами, подписями и свечением.</Card>
-<Card eyebrow="65" title="Радарная диаграмма" href="/components/radar-chart">Заливка или контур, полигональная или круговая сетка.</Card>
-<Card eyebrow="66" title="Радиальная диаграмма" href="/components/radial-chart">Концентрические дуги в полном круге или полукруге.</Card>
-<Card eyebrow="67" title="Диаграмма Санки" href="/components/sankey-chart">Потоки между узлами с подписями и подсветкой связей.</Card>
+<Card eyebrow="63" title="Площадная диаграмма" href="/components/area-chart">Градиентные, точечные и штрихованные заливки, стеки и стек 100%.</Card>
+<Card eyebrow="64" title="Линейный график" href="/components/line-chart">Свечение, пунктир, буферный последний отрезок и фоновые паттерны.</Card>
+<Card eyebrow="65" title="Столбчатая диаграмма" href="/components/bar-chart">Шесть заливок, стеки, горизонтальная раскладка и подсветка наведения.</Card>
+<Card eyebrow="66" title="Комбинированный график" href="/components/composed-chart">Столбцы и линии на общей оси с независимыми стилями.</Card>
+<Card eyebrow="67" title="Круговая диаграмма" href="/components/pie-chart">Круг и кольцо со скруглением, отступами, подписями и свечением.</Card>
+<Card eyebrow="68" title="Радарная диаграмма" href="/components/radar-chart">Заливка или контур, полигональная или круговая сетка.</Card>
+<Card eyebrow="69" title="Радиальная диаграмма" href="/components/radial-chart">Концентрические дуги в полном круге или полукруге.</Card>
+<Card eyebrow="70" title="Диаграмма Санки" href="/components/sankey-chart">Потоки между узлами с подписями и подсветкой связей.</Card>
 </Cards>
 
 ### Документация
@@ -148,8 +150,8 @@ keywords: 'Svelosophy, Opensophy, Библиотека компонентов, U
 Компоненты для разметки и структурирования документации:
 
 <Cards>
-<Card eyebrow="68" title="Блоки уведомления" href="/components/admonition">Пять вариантов callout-блоков: note, tip, important, warning, caution.</Card>
-<Card eyebrow="69" title="Шаги со статусами" href="/components/steps">Нумерованные шаги с индикаторами: todo, active, done, warning.</Card>
-<Card eyebrow="70" title="Блок кода" href="/components/codeblock">Блоки кода с подсветкой Shiki, копированием и встроенным поиском.</Card>
-<Card eyebrow="71" title="TOC индикатор" href="/components/toc-indicator">Оглавление с активным индикатором, SVG-линиями и pulse-анимацией.</Card>
+<Card eyebrow="71" title="Блоки уведомления" href="/components/admonition">Пять вариантов callout-блоков: note, tip, important, warning, caution.</Card>
+<Card eyebrow="72" title="Шаги со статусами" href="/components/steps">Нумерованные шаги с индикаторами: todo, active, done, warning.</Card>
+<Card eyebrow="73" title="Блок кода" href="/components/codeblock">Блоки кода с подсветкой Shiki, копированием и встроенным поиском.</Card>
+<Card eyebrow="74" title="TOC индикатор" href="/components/toc-indicator">Оглавление с активным индикатором, SVG-линиями и pulse-анимацией.</Card>
 </Cards>

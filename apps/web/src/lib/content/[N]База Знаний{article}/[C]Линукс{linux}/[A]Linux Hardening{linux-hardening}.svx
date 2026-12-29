@@ -1,4 +1,5 @@
 ---
+published: "2026-11-10"
 icon: shield-keyhole-bold-duotone
 categoryIcon: command-bold-duotone
 title: 'Linux: Hardening — обзор инструментов для быстрой проверки на соответствие compliance-требованиям'

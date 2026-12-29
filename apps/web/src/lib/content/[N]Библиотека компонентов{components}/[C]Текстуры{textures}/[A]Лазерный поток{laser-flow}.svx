@@ -158,6 +158,7 @@ keywords: 'Opensophy, LaserFlow, WebGL, shader, laser, UI components, библи
 
 | Пропс | Тип | По умолчанию | Описание |
 | --- | --- | --- | --- |
+| `atmosphereOnly` | `boolean` | `false` | Только туман и искры вокруг центра сцены. Радиус реакции задаёт revealRadius |
 | `fog` | `number` | `0.2` | Плотность тумана вокруг луча |
 | `dust` | `number` | `1.6` | Количество мерцающих пылинок и искр |
 | `streaks` | `number` | `1.5` | Яркость световых нитей на поверхности |

@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { flagshipProducts } from "$lib/config/products";
+  import { iconButtonClass } from "$lib/components/ui-registry/icon-button";
   import { brandingConfig } from "$lib/config/branding";
   import FloatingMenu from "$lib/components/ui-registry/FloatingMenu.svelte";
   import FlameWrap from "$lib/components/ui-registry/FlameWrap.svelte";
@@ -34,9 +36,9 @@
       title: "Платформы",
       links: [
         {
-          label: "NginxionS",
+          label: flagshipProducts.nginxions.name,
           description: "Обратный прокси с ML-WAF, CrowdSec, своим PKI и mTLS.",
-          href: "/nginxions",
+          href: flagshipProducts.nginxions.href,
           icon: shieldIcon,
           flame: true,
         },
@@ -113,10 +115,6 @@
       icon: bookIcon,
     },
   ];
-
-  // Квадратные кнопки шапки — тот же вид, что в шапке документации
-  const headerButtonClass =
-    "inset-shadow relative inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-sm bg-background-inset text-foreground-muted transition-[color,scale] duration-150 ease-out hover:text-foreground active:scale-[0.95]";
 
   let acceptedPolicies = $state(false);
 
@@ -307,7 +305,7 @@
     <!-- Кнопки как в шапке документации: поиск, затем смена темы -->
     <button
       type="button"
-      class={headerButtonClass}
+      class={iconButtonClass}
       onclick={() => {
         searchState.open();
       }}
@@ -315,7 +313,7 @@
     >
       <SolarIcon icon={searchIcon} width={16} />
     </button>
-    <ShellThemeToggle class={headerButtonClass} />
+    <ShellThemeToggle class={iconButtonClass} />
   {/snippet}
   {#snippet mobileFooter()}
     <div class="mobile-footer-btn w-full">

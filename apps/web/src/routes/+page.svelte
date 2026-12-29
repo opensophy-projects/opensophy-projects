@@ -1,21 +1,22 @@
 <script lang="ts">
-  import { onMount, type Component } from "svelte";
-  import PointerEffect from "$lib/components/home/PointerEffect.svelte";
+  import { onMount } from "svelte";
+  import ElectricLogo from "$lib/components/ui-registry/Electriclogo.svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
+  import Products from "$lib/components/home/Products.svelte";
+  import type { PageProps } from "./$types";
+  import Publications from "$lib/components/home/Publications.svelte";
+  import Cases from "$lib/components/home/Cases.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
-  import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import CaseCards from "$lib/components/ui-registry/CaseCards.svelte";
-  import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
-  import { contactsState } from "$lib/stores/contacts.svelte";
+  import ShinyText from "$lib/components/ui-registry/ShinyText.svelte";
+  import CardProject from "$lib/components/ui-registry/CardProject.svelte";
+  import FlameWrap from "$lib/components/ui-registry/FlameWrap.svelte";
+  import AsciiShape, { type Shape } from "$lib/components/ui-registry/AsciiShape.svelte";
+  import { themeStore } from "$lib/stores/theme.svelte";
 
-  // ─── Порядок загрузки hero ────────────────────────────────────
-  type LazyComponent = Component | null;
-  let AsciiObject = $state<LazyComponent>(null);
-
-  let logoLive = $state(false);
-
+  let { data }: PageProps = $props();
+  let animateLogo = $state(false);
   type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
   function shouldLoadEffects() {
@@ -23,12 +24,6 @@
     if (!window.WebGL2RenderingContext || connection?.saveData) return false;
     if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) return false;
     return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-
-  function loadEffects() {
-    void import("$lib/components/ui-registry/AsciiObject.svelte")
-      .then((m) => (AsciiObject = m.default))
-      .catch(() => undefined);
   }
 
   // ─── Партнёры проекта ─────────────────────────────────────────
@@ -51,13 +46,48 @@
     },
   ];
 
+  type FocusArea = {
+    title: string;
+    description: string;
+    shape: Shape;
+    rightShade?: number;
+    size?: number;
+  };
+
+  const focusAreas: FocusArea[] = [
+    {
+      title: "Разработка",
+      description:
+        "Создаём NGFW, современные интерфейсы и LLM-помощника для DevOps. Инструменты, которые делают управление инфраструктурой быстрым и удобным.",
+      shape: "planet",
+    },
+    {
+      title: "Безопасность",
+      description:
+        "Встраиваем защиту в каждый этап — от кода до деплоя и эксплуатации. Автоматизируем проверки и внедряем безопасность по максимуму.",
+      shape: "infinity",
+      rightShade: 0.9,
+    },
+    {
+      title: "Эксплуатация",
+      description:
+        "Поддерживаем инфраструктуру: мониторинг, логирование, обновления, бэкапы и реакция на инциденты. Автоматизируем рутину для стабильной работы сервисов.",
+      shape: "cube",
+      rightShade: 0.9,
+      size: 1.18,
+    },
+  ];
+
+  const shapeColorsDark: [string, string, string] = ["#901639", "#f43f5e", "#fda4af"];
+  const shapeColorsLight: [string, string, string] = ["#4c0519", "#be123c", "#f43f5e"];
+  const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
+
+  let hoveredCard = $state<string | null>(null);
+
   let isMobile = $state(false);
-  let isPhone = $state(false);
   let fits = $state(true);
   let sponsorsEl = $state<HTMLElement | undefined>();
   let measureEl = $state<HTMLElement | undefined>();
-  let logoEl = $state<HTMLElement | undefined>();
-  let ghostOpacity = $state(1);
   let arcEl = $state<HTMLElement | undefined>();
 
   const useCarousel = $derived(isMobile || !fits);
@@ -68,148 +98,24 @@
     fits = measureEl.offsetWidth <= sponsorsEl.clientWidth;
   }
 
-  function smoothstep(edge0: number, edge1: number, x: number) {
-    const t = Math.min(1, Math.max(0, (x - edge0) / (edge1 - edge0)));
-    return t * t * (3 - 2 * t);
-  }
-
-  let rafId = 0;
-  function onPointerMove(e: PointerEvent) {
-    if (rafId) return;
-    rafId = requestAnimationFrame(() => {
-      rafId = 0;
-      if (!logoEl) return;
-      const l = logoEl.getBoundingClientRect();
-      if (!l.width || !l.height) return;
-      const cx = l.left + l.width / 2;
-      const cy = l.top + l.height / 2;
-      const dx = (e.clientX - cx) / (l.width / 2);
-      const dy = (e.clientY - cy) / (l.height / 2);
-      ghostOpacity = smoothstep(0.6, 1.5, Math.hypot(dx, dy));
-    });
-  }
-
   onMount(() => {
     const mq = window.matchMedia("(max-width: 1023px)");
     isMobile = mq.matches;
     const onChange = (e: MediaQueryListEvent) => (isMobile = e.matches);
     mq.addEventListener("change", onChange);
 
-    const phoneMq = window.matchMedia("(max-width: 767px)");
-    isPhone = phoneMq.matches;
-    const onPhoneChange = (e: MediaQueryListEvent) => (isPhone = e.matches);
-    phoneMq.addEventListener("change", onPhoneChange);
-
+    animateLogo = shouldLoadEffects();
     const ro = new ResizeObserver(measureSponsors);
     if (sponsorsEl) ro.observe(sponsorsEl);
     if (measureEl) ro.observe(measureEl);
     measureSponsors();
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-
-    let effectsTimer = 0;
-    const scheduleEffects = () => {
-      if (!shouldLoadEffects()) return;
-      effectsTimer = window.setTimeout(loadEffects, 200);
-    };
-    if (document.readyState === "complete") scheduleEffects();
-    else window.addEventListener("load", scheduleEffects, { once: true });
-
     return () => {
-      window.clearTimeout(effectsTimer);
-      window.removeEventListener("load", scheduleEffects);
       mq.removeEventListener("change", onChange);
-      phoneMq.removeEventListener("change", onPhoneChange);
       ro.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
-      if (rafId) cancelAnimationFrame(rafId);
     };
   });
 
-  const workSteps = [
-    {
-      icon: "chat" as const,
-      title: "Подбираю решение",
-      description: "Обсуждаю ваши задачи и подбираю услуги, которые действительно нужны вашему проекту.",
-    },
-    {
-      icon: "document" as const,
-      title: "Согласовываю условия",
-      description: "Заключаю договор, определяю точные границы работ, сроки и стоимость.",
-    },
-    {
-      icon: "processing" as const,
-      title: "Передаю результат",
-      description: "Выполняю согласованные работы и передаю готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
-    },
-  ];
-
-  const workBenefits = [
-    {
-      title: "Win-win подход",
-      icon: "contracts" as const,
-      description: "Подбираю решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
-    },
-    {
-      title: "Чёткие договорённости",
-      icon: "document" as const,
-      description: "Заранее фиксирую объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
-    },
-    {
-      title: "Прозрачная стоимость",
-      icon: "triage" as const,
-      description: "Согласовываю стоимость до начала работ, а дополнительные расходы обсуждаю отдельно.",
-    },
-  ];
-
-  // ─── Переключаемые карточки в кейсах ──────────────────────────
-  type SweepItem = { title: string; description: string };
-  type SweepCard = {
-    label: string;
-    items: SweepItem[];
-    slots: [number, number];
-    side: 0 | 1;
-    busy: boolean;
-    last: number;
-  };
-
-  const sweeps = $state<SweepCard[]>([
-    { label: "Как я работаю", items: workSteps, slots: [0, 1], side: 0, busy: false, last: 0 },
-    { label: "Почему выбирают Opensophy", items: workBenefits, slots: [0, 1], side: 0, busy: false, last: 0 },
-  ]);
-
-  function swipe(card: SweepCard, step: 1 | -1) {
-    if (card.busy) return;
-
-    const hiddenSide = (1 - card.side) as 0 | 1;
-    const nextIndex = (card.slots[card.side] + step + card.items.length) % card.items.length;
-
-    card.busy = true;
-    card.last = Date.now();
-    card.slots[hiddenSide] = nextIndex;
-
-    // Сначала скрытая панель получает новое содержимое, затем запускается свайп
-    window.setTimeout(() => {
-      card.side = hiddenSide;
-    }, 650);
-
-    window.setTimeout(() => {
-      card.busy = false;
-      card.last = Date.now();
-    }, 1900);
-  }
-
-  onMount(() => {
-    for (const card of sweeps) card.last = Date.now();
-    const timer = window.setInterval(() => {
-      for (const card of sweeps) {
-        if (!card.busy && Date.now() - card.last >= 6000) swipe(card, 1);
-      }
-    }, 500);
-    return () => window.clearInterval(timer);
-  });
-
-  const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
 </script>
 
 <a
@@ -222,9 +128,8 @@
 <main id="main-content" tabindex="-1" class="relative flex flex-col w-full min-h-dvh items-center bg-background">
   <SiteMenu />
 
-  <section class="hero-section relative flex w-full items-center justify-center" style="--ghost-opacity: {ghostOpacity};">
+  <section class="hero-section relative flex w-full items-center justify-center">
     <div class="hero-card" aria-hidden="true">
-      <div class="hero-halo"></div>
       <div class="hero-arc" bind:this={arcEl}></div>
       <ArcFlame
         arc={arcEl}
@@ -239,44 +144,27 @@
       />
     </div>
 
-    {#if !isPhone}
-      <PointerEffect color="#f43f5e" zIndex={1} class="hero-ghost" />
-    {/if}
-
-    <div class="hero-inner">
-      <div class="hero-logo" bind:this={logoEl}>
-        <picture class="hero-poster" class:hero-poster-hidden={logoLive}>
-          <source media="(max-width: 1023px)" srcset="/logo-ascii-narrow.webp" />
-          <img src="/logo-ascii-wide.webp" alt="Логотип Opensophy, собранный из ASCII-символов" decoding="async" fetchpriority="high" draggable="false" />
-        </picture>
-        {#if AsciiObject}
-          <AsciiObject
-            src="/logo-intro.webp"
-            ascii={true}
-            colored={false}
-            color="#f43f5e"
-            highlight="#f43f5e"
-            background=""
-            cellSize={isMobile ? 8 : 9}
-            contrast={1.5}
-            exposure={1}
-            scale={isMobile ? 5 : 4}
-            orbit={false}
-            autoRotate={false}
-            rotationIntensity={0.5}
-            floatIntensity={isMobile ? 1.5 : 2.5}
-            floatSpeed={1.6}
-            class="hero-logo-canvas {logoLive ? '' : 'hero-logo-canvas-pending'}"
-            onLoad={() => requestAnimationFrame(() => requestAnimationFrame(() => (logoLive = true)))}
-          />
-        {/if}
-      </div>
-
-    </div>
+    <ElectricLogo
+      class="hero-electric"
+      posterSrc="/logo-electric.webp"
+      staticOnly={!animateLogo}
+      color="#f43f5e"
+      glowColor="#f43f5e"
+      speed={0.7}
+      intensity={1.1}
+      solidFill={false}
+      thickness={1.5}
+      glow={0}
+      strands={1}
+      drift={0}
+      arcs={3}
+      interactive={false}
+      theme="dark"
+    />
   </section>
 
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
-    <p class="section-overline"><Badge variant="default">Мне доверяют</Badge></p>
+    <p class="section-overline"><Badge variant="accent">Мне доверяют</Badge></p>
     <div class="sponsors-wrap" bind:this={sponsorsEl}>
       <div class="sponsors-measure" bind:this={measureEl} aria-hidden="true" inert>
         {#each sponsors as s (s.name)}
@@ -299,84 +187,109 @@
     </div>
   </section>
 
-  <section class="cases-section" aria-labelledby="cases-heading">
-    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">О Opensophy</Badge></h2>
-    <div class="cases-layout">
-      <div class="cases-center"><CaseCards /></div>
+  <section id="about" class="about-section w-full max-w-7xl mx-auto px-4" aria-labelledby="about-heading">
+    <p class="section-overline about-overline"><Badge variant="accent">Обо мне</Badge></p>
 
-      <div class="cases-side cases-left">
-        <article class="case-card">
-          <div class="case-inner">
-            <div class="case-art"><Phosphor accent="#f43f5e" width="100%" showControls={false} /></div>
-            <p class="case-overline">DevSecOps</p>
-            <h3>Автоматизирую защиту и рутину</h3>
-            <p>Настраиваю автоматическую проверку кода и конфигураций на каждом этапе разработки и поставки, а машинное обучение помогает выявлять новые угрозы и реагировать на них. Отчёты, уведомления и проверки данных запускаю по расписанию.</p>
-          </div>
-        </article>
+    <div class="about-intro">
+      <h2 id="about-heading" class="about-title">
+        <span class="about-swap">
+          <span class="about-swap-face about-swap-front">
+            <ShinyText
+              text="Мастерская DevSecOps"
+              color={themeStore.isDark ? "#ffffff" : "#18181b"}
+              shineColor="#f43f5e"
+              speed={2.4}
+              delay={4}
+              shineWidth={42}
+              softness={0.75}
+              class="about-shiny"
+            />
+          </span>
+          <span class="about-swap-face about-swap-back" aria-hidden="true">
+            <ShinyText
+              text="opensophy — открытая философия DevSecOps культуры."
+              color={themeStore.isDark ? "#ffffff" : "#18181b"}
+              shineColor="#f43f5e"
+              speed={2.4}
+              delay={4.8}
+              shineWidth={42}
+              softness={0.8}
+              class="about-tagline"
+            />
+          </span>
+        </span>
+      </h2>
+    </div>
 
-        <article class="case-card">
-          <div class="case-inner case-stack">
-            <section>
-              <p class="case-overline">Стоимость услуг</p>
-              <h3>Индивидуальная оценка</h3>
-              <p>Все услуги оцениваются индивидуально: стоимость зависит от задачи, объёма работ и сроков. Напишите мне — подготовлю оценку под ваш проект.</p>
-            </section>
-
-            {#each sweeps as card (card.label)}
-              <section class="case-swipe" aria-label={card.label}>
-                <div class="case-head">
-                  <p class="case-overline">{card.label}</p>
-                  <button
-                    type="button"
-                    class="case-arrow"
-                    aria-label="{card.label}: назад"
-                    aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
-                    onclick={() => swipe(card, -1)}
-                  >‹</button>
-                  <button
-                    type="button"
-                    class="case-arrow"
-                    aria-label="{card.label}: вперёд"
-                    aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
-                    onclick={() => swipe(card, 1)}
-                  >›</button>
-                </div>
-                <div class="case-stage" id="sweep-{card.label}">
-                  <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
-                    {@render sweepPanel(card.items[card.slots[0]])}
-                    {#snippet alternate()}
-                      {@render sweepPanel(card.items[card.slots[1]])}
-                    {/snippet}
-                  </AsciiSweep>
-                </div>
-              </section>
-            {/each}
-          </div>
-        </article>
-      </div>
-
-      <div class="cases-side cases-right">
-        <nav class="case-nav" aria-label="Контакты, услуги и политики">
-          <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>Контакты</button>
-          <a class="services-action case-btn-services" href="/solutions">Посмотреть услуги</a>
-          <a class="services-action case-btn-articles" href="/article">Посмотреть статьи</a>
-          <a class="services-action case-btn-ui" href="/components/overview">Посмотреть UI-компоненты</a>
-          <a class="services-action case-btn-terms" href="/service-policy">Политика услуг</a>
-          <a class="services-action case-btn-privacy" href="/data-policy">Политика конфиденциальности</a>
-        </nav>
-      </div>
+    <div class="about-grid">
+      {#each focusAreas as area (area.title)}
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div
+          class="about-card-host"
+          onmouseenter={() => (hoveredCard = area.title)}
+          onmouseleave={() => {
+            if (hoveredCard === area.title) hoveredCard = null;
+          }}
+        >
+          <CardProject
+            className="about-card"
+            colors={["#f43f5e", "#fb7185", "#fda4af"]}
+            glowColor="350 85 60"
+            glowRadius={26}
+            glowIntensity={0.85}
+            borderRadius={18}
+            edgeSensitivity={18}
+            coneSpread={30}
+            fillOpacity={0.45}
+          >
+            <div class="about-card-inner">
+              <div class="about-card-art" aria-hidden="true">
+                <AsciiShape
+                  shape={area.shape}
+                  colors={themeStore.isDark ? shapeColorsDark : shapeColorsLight}
+                  paused={true}
+                  spin={0}
+                  hoverLight={false}
+                  draggable={false}
+                  clickStorm={false}
+                  glyphSize={6}
+                  spacing={1.05}
+                  size={area.size ?? 1.32}
+                  tilt={-22}
+                  glow={0}
+                  rightShade={area.rightShade ?? 0}
+                />
+              </div>
+              <h3 class="about-card-title">{area.title}</h3>
+              <p class="about-card-text">{area.description}</p>
+            </div>
+          </CardProject>
+          {#if hoveredCard === area.title}
+            <div class="about-flame-layer" aria-hidden="true">
+              <FlameWrap
+                class="about-flame"
+                color={flameColor}
+                radius={18}
+                height={72}
+                spread={9}
+                intensity={0.65}
+                sparks={1.1}
+                smoke={0.7}
+                scorch={0}
+              >
+                <div class="about-flame-box"></div>
+              </FlameWrap>
+            </div>
+          {/if}
+        </div>
+      {/each}
     </div>
   </section>
-</main>
 
-{#snippet sweepPanel(item: SweepItem)}
-  <div class="case-panel">
-    <h3>{item.title}</h3>
-    <p>{item.description}</p>
-  </div>
-{/snippet}
+  <Products />
+  <Cases />
+  <Publications articles={data.articles} />
+</main>
 
 {#snippet sponsorFace(s: Sponsor)}
   {#if s.logo}
@@ -397,13 +310,26 @@
 <style>
   /* ─── Hero ─────────────────────────────────────────────────── */
   .hero-section {
+    isolation: isolate;
     position: relative;
     min-height: 40rem;
     padding: 6rem 0 5rem;
-    --arc-rx: 82.5%;
-    --arc-ry: 21rem;
-    --arc-cy: calc(100% + 17rem);
-    --ghost-opacity: 1;
+  }
+
+  /* Keep the header legible over the moving layers. */
+  :global(html:not(.dark)) main :global([data-slot="header"]) {
+    --color-foreground-muted: var(--foreground);
+  }
+
+  @media (max-width: 767px) {
+    main :global([data-slot="header"]) {
+      gap: 0.5rem;
+      --color-foreground-muted: var(--foreground);
+    }
+    main :global([data-slot="logo"] span) {
+      font-weight: 600;
+      letter-spacing: normal;
+    }
   }
 
   .hero-card {
@@ -420,15 +346,6 @@
     mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), rgba(0, 0, 0, 0.85) calc(100% - 4.8rem), rgba(0, 0, 0, 0.5) calc(100% - 3rem), rgba(0, 0, 0, 0.15) calc(100% - 1.2rem), transparent 100%);
   }
 
-  .hero-halo {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 75% 55% at 50% 100%, rgba(244,63,94,.500) 0%, rgba(244,63,94,.496) 7.2%, rgba(244,63,94,.471) 14.4%, rgba(244,63,94,.418) 21.6%, rgba(244,63,94,.341) 28.8%, rgba(244,63,94,.250) 36%, rgba(244,63,94,.159) 43.2%, rgba(244,63,94,.082) 50.4%, rgba(244,63,94,.029) 57.6%, rgba(244,63,94,.004) 64.8%, transparent 72%),
-      radial-gradient(ellipse 100% 70% at 50% 100%, rgba(244,63,94,.120) 0%, rgba(244,63,94,.119) 7.5%, rgba(244,63,94,.113) 15%, rgba(244,63,94,.100) 22.5%, rgba(244,63,94,.082) 30%, rgba(244,63,94,.060) 37.5%, rgba(244,63,94,.038) 45%, rgba(244,63,94,.020) 52.5%, rgba(244,63,94,.007) 60%, rgba(244,63,94,.001) 67.5%, transparent 75%);
-  }
-
   .hero-arc {
     position: absolute;
     left: 50%;
@@ -436,102 +353,31 @@
     width: 165%;
     height: 42rem;
     transform: translateX(-50%);
-    border-radius: 50%;
-    background: var(--background);
-    border-top: 1px solid rgba(253,164,175,.85);
-    box-shadow: 0 -2px 14px rgba(253,164,175,.55), 0 -10px 40px rgba(244,63,94,.55), 0 -28px 90px rgba(244,63,94,.3), inset 0 3px 22px rgba(244,63,94,.35);
     pointer-events: none;
   }
 
-  :global(.dark) .hero-halo { opacity: .9; }
-
-  .hero-inner {
-    position: relative;
-    z-index: 10;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
-    align-items: center;
-    column-gap: clamp(1rem, 3vw, 3rem);
-    row-gap: 0;
-    width: calc(100% - 2rem);
-    max-width: 90rem;
-    margin: 0 auto;
-    padding: 0 1.25rem;
+  .hero-section :global(.hero-electric) {
+    flex: none;
+    width: min(calc(100% - 2rem), clamp(22rem, 34vw, 36rem));
+    height: auto;
+    aspect-ratio: 1;
+    z-index: 2;
   }
-
-  :global(.hero-ghost) {
-    opacity: var(--ghost-opacity, 1);
-    transition: opacity 250ms ease-out;
-    -webkit-mask-image: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, #000 100%);
-    mask-image: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, #000 100%);
-  }
-
-  .hero-logo {
-    position: relative;
-    width: 100%;
-    justify-self: center;
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
-    height: clamp(22rem, 34vw, 36rem);
-    color: var(--accent);
-  }
-
-  :global(.hero-logo-canvas) {
-    position: absolute !important;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
-    transition: opacity 500ms ease-out;
-  }
-
-  :global(.hero-logo-canvas-pending) { opacity: 0; }
-
-  .hero-poster {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    transition: opacity 500ms ease-out;
-  }
-
-  .hero-poster img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    user-select: none;
-  }
-
-  .hero-poster-hidden { opacity: 0; }
 
   @media (max-width: 1023px) {
     .hero-section {
       min-height: 0;
       padding-top: 5rem;
       padding-bottom: 5rem;
-      --arc-rx: 110%;
-      --arc-ry: 13rem;
-      --arc-cy: calc(100% + 10rem);
     }
     .hero-arc { top: calc(100% - 7rem); width: 220%; height: 26rem; }
-    .hero-inner {
-      grid-template-columns: 1fr;
-      width: 100%;
-      padding: 0 1rem;
-      row-gap: .5rem;
-    }
-    .hero-logo {
-      grid-column: 1;
-      grid-row: auto;
-      align-self: auto;
-      justify-self: center;
-      height: clamp(18rem, 88vw, 26rem);
+    .hero-section :global(.hero-electric) {
+      width: min(calc(100% - 2rem), 26rem);
     }
   }
 
   /* ─── Sponsors ─────────────────────────────────────────────── */
-  .sponsors-section { padding-top: 1.25rem; padding-bottom: 5rem; }
+  .sponsors-section { position: relative; padding-top: 1.25rem; padding-bottom: 5rem; }
   .sponsors-wrap {
     position: relative;
     overflow-x: clip;
@@ -609,193 +455,132 @@
     transform: translate(-50%, 0);
   }
 
-  .cases-section {
-    width: 100%;
-    min-width: 0;
-    max-width: 126rem;
-    box-sizing: border-box;
-    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 2vw, 2rem);
-    background: var(--background);
+  /* ─── About ────────────────────────────────────────────────── */
+  .about-section {
+    position: relative;
+    padding-bottom: 7rem;
+    scroll-margin-top: 5.5rem;
   }
-  .cases-section .section-overline { margin-bottom: 2rem; }
-  .cases-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: .75rem;
-    max-width: 68rem;
-    margin-inline: auto;
-  }
-  .cases-center { min-width: 0; }
-  .cases-side { display: contents; }
-  .cases-center, .case-nav { grid-column: 1 / -1; }
-  @media (min-width: 640px) {
-    .cases-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .case-card {
+  .about-intro {
     display: flex;
-    min-width: 0;
-    min-height: 18rem;
-    padding: 5px;
-    border: 1px solid color-mix(in srgb, var(--foreground) 6%, var(--background));
-    border-radius: .75rem;
-    background: color-mix(in srgb, var(--foreground) 2%, var(--background));
-  }
-  .case-inner {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    padding: 1rem;
-    border: 2px solid color-mix(in srgb, var(--foreground) 6%, var(--background));
-    border-top-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
-    border-radius: .5rem;
-    background: var(--background);
-  }
-  :global(html:not(.dark)) .case-card {
-    border-color: color-mix(in srgb, var(--foreground) 9%, var(--background));
-    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
-  }
-  :global(html:not(.dark)) .case-inner {
-    border-width: 1px;
-    border-color: color-mix(in srgb, var(--foreground) 9%, var(--background));
-    border-bottom-color: color-mix(in srgb, var(--foreground) 25%, var(--background));
-  }
-  .case-stack { gap: .75rem; }
-  .case-stack section > p:last-child { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
-  .case-stack h3 { margin: .4rem 0; }
-  .case-stack > section { flex: 1 1 0; min-height: max-content; }
-  .case-head { display: flex; align-items: center; gap: .35rem; }
-  .case-head .case-overline { flex: 1; min-width: 0; }
-  .case-arrow {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: .5rem;
-    background: var(--background-inset);
-    color: var(--foreground);
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 150ms ease, background 150ms ease, opacity 150ms ease;
+    margin-bottom: 3rem;
+    text-align: center;
   }
-  .case-arrow:hover:not(:disabled) { border-color: var(--accent); }
-  .case-arrow:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
-  .case-swipe { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
-  .case-stage { position: relative; flex: 1; min-height: 8rem; min-width: 0; overflow: hidden; }
-  .case-arrow:disabled { opacity: .45; cursor: wait; }
-  .case-stage :global(.case-sweep) { position: absolute !important; inset: 0; width: 100%; height: 100%; }
-  .case-stage :global(.case-sweep > div) { background-color: var(--background) !important; }
-  .case-panel { width: 100%; min-width: 0; }
-  .case-panel h3 { margin: 0 0 .5rem; }
-  .case-panel p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
-  .case-overline {
-    margin: 0;
-    font: 700 .78rem/1.4 monospace;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--foreground-muted);
-  }
-  .case-inner h3 { margin: .75rem 0 .5rem; font-size: 1.35rem; font-weight: 600; line-height: 1.3; color: var(--foreground); }
-  .case-inner > p:last-child { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
-
-  /* Phosphor: контейнер задаёт квадрат, SVG не увеличивается transform-ом */
-  .case-art {
+  .about-title { margin: 0; }
+  .about-swap {
+    position: relative;
     display: grid;
     place-items: center;
-    align-self: center;
-    width: 100%;
-    max-width: 18rem;
-    aspect-ratio: 1 / 1;
-    min-height: 0;
-    position: relative;
+    padding: 0.16em 0.08em;
     overflow: hidden;
+    cursor: default;
   }
-  .case-art :global(.hl-wrap) {
+  .about-swap-face {
+    grid-area: 1 / 1;
+    display: block;
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s ease;
+  }
+  .about-swap-back {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .about-swap:hover .about-swap-front,
+  .about-swap:focus-within .about-swap-front {
+    transform: translateY(-115%);
+    opacity: 0;
+  }
+  .about-swap:hover .about-swap-back,
+  .about-swap:focus-within .about-swap-back {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .about-section :global(.about-shiny),
+  .about-section :global(.about-tagline) {
+    font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+    line-height: 1.06;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .about-card-host {
+    position: relative;
+    height: 100%;
+  }
+  .about-section :global(.about-card) {
+    height: 100%;
+  }
+  .about-flame-layer {
     position: absolute;
     inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    animation: about-flame-in 0.3s ease-out both;
+  }
+  .about-flame-layer :global(.about-flame) {
+    width: 100%;
+    height: 100%;
+  }
+  .about-flame-box {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+  }
+  @keyframes about-flame-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .about-card-inner {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
+    flex-direction: column;
     height: 100%;
-    min-width: 0;
-    min-height: 0;
+    padding: 1.5rem 1.5rem 1.75rem;
   }
-  .case-art :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    transform: none !important;
+  .about-card-art {
+    position: relative;
+    height: 250px;
+    margin: -0.25rem -0.25rem 1rem;
+    overflow: hidden;
+    border-radius: 12px;
+    background: transparent;
   }
-
-  .case-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "services contact" "articles terms" "ui privacy";
-    gap: .75rem;
+  .about-card-title {
+    margin: 0 0 0.65rem;
+    color: var(--foreground);
+    font-size: 1.4rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
-  .case-nav .services-action { min-width: 0; min-height: 4rem; text-align: center; font-family: inherit; font-size: 1.05rem; }
-  .case-nav .cases-contact-button { grid-area: contact; font-size: 1.4rem; font-weight: 500; }
-  .case-btn-services { grid-area: services; }
-  .case-btn-articles { grid-area: articles; }
-  .case-btn-ui { grid-area: ui; }
-  .case-btn-terms { grid-area: terms; }
-  .case-btn-privacy { grid-area: privacy; }
-  .case-nav .services-action:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
-
-  @media (min-width: 1440px) {
-    .cases-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
-      grid-template-areas: "left center right";
-      max-width: 120rem;
+  .about-card-text {
+    margin: 0;
+    color: var(--foreground-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-card-art { height: 230px; }
+  }
+  @media (hover: none) {
+    .about-swap {
+      gap: 0.5rem;
+      padding: 0;
+      overflow: visible;
     }
-    .cases-center { grid-area: center; grid-column: auto; }
-    .case-card { min-height: 0; }
-    .case-art { flex: 0 1 18rem; aspect-ratio: 1 / 1; max-height: 18rem; }
-    .case-nav {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "contact" "services" "articles" "ui" "terms" "privacy";
-      grid-template-rows: 2fr repeat(5, 1fr);
+    .about-swap-face {
+      grid-area: auto;
+      transform: none;
+      opacity: 1;
     }
-    .cases-right .case-nav { grid-column: auto; grid-row: 1 / -1; }
-    .cases-left { grid-area: left; }
-    .cases-right { grid-area: right; }
-    .cases-side {
-      height: 0;
-      min-height: 100%;
-      display: grid;
-      gap: .75rem;
-      min-width: 0;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(min-content, 312fr) minmax(0, 547fr);
-      grid-auto-rows: auto;
-    }
-  }
-
-  /* Левая колонка: заполняет высоту целиком, текст не вылезает */
-  @media (min-width: 1440px) {
-    .cases-side.cases-left { height: auto; min-height: 0; grid-template-rows: minmax(min-content, 312fr) minmax(min-content, 547fr); }
-    .cases-left .case-inner { padding: .75rem .9rem; }
-    /* Иллюстрация занимает всё свободное место верхней карточки */
-    .cases-left .case-art { flex: 1 1 0; aspect-ratio: auto; min-height: 5rem; max-height: 18rem; }
-    .cases-left .case-inner:not(.case-stack) { justify-content: center; }
-    .cases-left .case-stack { gap: .5rem; }
-    .cases-left .case-stack > section { flex: 0 0 auto; }
-    /* Свайпы делят остаток высоты нижней карточки */
-    .cases-left .case-stack > .case-swipe { flex: 1 0 auto; }
-    .cases-left .case-stage { flex: 1 0 8.25rem; min-height: 8.25rem; }
-    .cases-left .case-inner h3 { margin: .35rem 0; font-size: 1.2rem; }
-    .cases-left .case-inner p:not(.case-overline) { margin: 0; font-size: .98rem; line-height: 1.5; }
-    .cases-left .case-arrow { width: 1.9rem; height: 1.9rem; font-size: 1.3rem; }
-    .cases-left .case-swipe { gap: .25rem; }
+    .about-swap-back { pointer-events: auto; }
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
@@ -810,20 +595,4 @@
     color: var(--foreground-muted);
     margin-bottom: 1rem;
   }
-  .services-action {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    padding: .7rem 1rem;
-    border-radius: var(--radius-sm, .55rem);
-    border: 1px solid var(--border);
-    background: var(--background-inset);
-    color: var(--foreground);
-    font-size: .9rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-  }
-  .services-action-primary { border-color: transparent; background: var(--accent); color: #fff; }
 </style>
