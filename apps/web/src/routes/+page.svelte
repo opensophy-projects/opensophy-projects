@@ -4,12 +4,12 @@
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
-  import Phosphor from "$lib/components/ui-registry/Phosphor.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import CaseCards from "$lib/components/ui-registry/CaseCards.svelte";
-  import AsciiSweep from "$lib/components/ui-registry/AsciiSweep.svelte";
+  import ShinyText from "$lib/components/ui-registry/ShinyText.svelte";
+  import CardProject from "$lib/components/ui-registry/CardProject.svelte";
+  import FlameWrap from "$lib/components/ui-registry/FlameWrap.svelte";
+  import AsciiShape, { type Shape } from "$lib/components/ui-registry/AsciiShape.svelte";
   import { themeStore } from "$lib/stores/theme.svelte";
-  import { contactsState } from "$lib/stores/contacts.svelte";
 
   let animateLogo = $state(false);
   type NetworkInformation = { saveData?: boolean; effectiveType?: string };
@@ -40,6 +40,44 @@
       logo: "/zireelogo.png",
     },
   ];
+
+  type FocusArea = {
+    title: string;
+    description: string;
+    shape: Shape;
+    rightShade?: number;
+    size?: number;
+  };
+
+  const focusAreas: FocusArea[] = [
+    {
+      title: "Разработка",
+      description:
+        "Создаём NGFW, современные интерфейсы и LLM-помощника для DevOps. Инструменты, которые делают управление инфраструктурой быстрым и удобным.",
+      shape: "planet",
+    },
+    {
+      title: "Безопасность",
+      description:
+        "Встраиваем защиту в каждый этап — от кода до деплоя и эксплуатации. Автоматизируем проверки и внедряем безопасность по максимуму.",
+      shape: "infinity",
+      rightShade: 0.9,
+    },
+    {
+      title: "Эксплуатация",
+      description:
+        "Поддерживаем инфраструктуру: мониторинг, логирование, обновления, бэкапы и реакция на инциденты. Автоматизируем рутину для стабильной работы сервисов.",
+      shape: "cube",
+      rightShade: 0.9,
+      size: 1.18,
+    },
+  ];
+
+  const shapeColorsDark: [string, string, string] = ["#901639", "#f43f5e", "#fda4af"];
+  const shapeColorsLight: [string, string, string] = ["#4c0519", "#be123c", "#f43f5e"];
+  const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
+
+  let hoveredCard = $state<string | null>(null);
 
   let isMobile = $state(false);
   let fits = $state(true);
@@ -73,90 +111,6 @@
     };
   });
 
-  const workSteps = [
-    {
-      icon: "chat" as const,
-      title: "Подбираю решение",
-      description: "Обсуждаю ваши задачи и подбираю услуги, которые действительно нужны вашему проекту.",
-    },
-    {
-      icon: "document" as const,
-      title: "Согласовываю условия",
-      description: "Заключаю договор, определяю точные границы работ, сроки и стоимость.",
-    },
-    {
-      icon: "processing" as const,
-      title: "Передаю результат",
-      description: "Выполняю согласованные работы и передаю готовое решение, оформленный отчёт или другой предусмотренный договором результат.",
-    },
-  ];
-
-  const workBenefits = [
-    {
-      title: "Win-win подход",
-      icon: "contracts" as const,
-      description: "Подбираю решения, выгодные обеим сторонам, чтобы сотрудничество приносило реальную пользу.",
-    },
-    {
-      title: "Чёткие договорённости",
-      icon: "document" as const,
-      description: "Заранее фиксирую объём работ, сроки и обязательства сторон, чтобы избежать недопонимания.",
-    },
-    {
-      title: "Прозрачная стоимость",
-      icon: "triage" as const,
-      description: "Согласовываю стоимость до начала работ, а дополнительные расходы обсуждаю отдельно.",
-    },
-  ];
-
-  // ─── Переключаемые карточки в кейсах ──────────────────────────
-  type SweepItem = { title: string; description: string };
-  type SweepCard = {
-    label: string;
-    items: SweepItem[];
-    slots: [number, number];
-    side: 0 | 1;
-    busy: boolean;
-    last: number;
-  };
-
-  const sweeps = $state<SweepCard[]>([
-    { label: "Как я работаю", items: workSteps, slots: [0, 1], side: 0, busy: false, last: 0 },
-    { label: "Почему выбирают Opensophy", items: workBenefits, slots: [0, 1], side: 0, busy: false, last: 0 },
-  ]);
-
-  function swipe(card: SweepCard, step: 1 | -1) {
-    if (card.busy) return;
-
-    const hiddenSide = (1 - card.side) as 0 | 1;
-    const nextIndex = (card.slots[card.side] + step + card.items.length) % card.items.length;
-
-    card.busy = true;
-    card.last = Date.now();
-    card.slots[hiddenSide] = nextIndex;
-
-    // Сначала скрытая панель получает новое содержимое, затем запускается свайп
-    window.setTimeout(() => {
-      card.side = hiddenSide;
-    }, 650);
-
-    window.setTimeout(() => {
-      card.busy = false;
-      card.last = Date.now();
-    }, 1900);
-  }
-
-  onMount(() => {
-    for (const card of sweeps) card.last = Date.now();
-    const timer = window.setInterval(() => {
-      for (const card of sweeps) {
-        if (!card.busy && Date.now() - card.last >= 6000) swipe(card, 1);
-      }
-    }, 500);
-    return () => window.clearInterval(timer);
-  });
-
-  const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
 </script>
 
 <a
@@ -171,7 +125,6 @@
 
   <section class="hero-section relative flex w-full items-center justify-center">
     <div class="hero-card" aria-hidden="true">
-      <div class="hero-halo"></div>
       <div class="hero-arc" bind:this={arcEl}></div>
       <ArcFlame
         arc={arcEl}
@@ -186,28 +139,27 @@
       />
     </div>
 
-    {#key themeStore.isDark}
-      <ElectricLogo
-        class="hero-electric"
-        posterSrc="/logo-electric.webp"
-        staticOnly={!animateLogo}
-        color="#f43f5e"
-        glowColor="#f43f5e"
-        speed={0.7}
-        intensity={0.5}
-        solidFill={!themeStore.isDark}
-        thickness={themeStore.isDark ? 1.5 : 1.35}
-        glow={0.3}
-        strands={1}
-        arcs={3}
-        interactive={false}
-        theme={themeStore.isDark ? "dark" : "light"}
-      />
-    {/key}
+    <ElectricLogo
+      class="hero-electric"
+      posterSrc="/logo-electric.webp"
+      staticOnly={!animateLogo}
+      color="#f43f5e"
+      glowColor="#f43f5e"
+      speed={0.7}
+      intensity={1.1}
+      solidFill={false}
+      thickness={1.5}
+      glow={0}
+      strands={1}
+      drift={0}
+      arcs={3}
+      interactive={false}
+      theme="dark"
+    />
   </section>
 
   <section class="sponsors-section w-full max-w-5xl mx-auto px-4">
-    <p class="section-overline"><Badge variant="default">Мне доверяют</Badge></p>
+    <p class="section-overline"><Badge variant="accent">Мне доверяют</Badge></p>
     <div class="sponsors-wrap" bind:this={sponsorsEl}>
       <div class="sponsors-measure" bind:this={measureEl} aria-hidden="true" inert>
         {#each sponsors as s (s.name)}
@@ -230,84 +182,106 @@
     </div>
   </section>
 
-  <section class="cases-section" aria-labelledby="cases-heading">
-    <h2 id="cases-heading" class="section-overline"><Badge variant="accent">О Opensophy</Badge></h2>
-    <div class="cases-layout">
-      <div class="cases-center"><CaseCards /></div>
+  <section id="about" class="about-section w-full max-w-7xl mx-auto px-4" aria-labelledby="about-heading">
+    <p class="section-overline about-overline"><Badge variant="accent">Обо мне</Badge></p>
 
-      <div class="cases-side cases-left">
-        <article class="case-card">
-          <div class="case-inner">
-            <div class="case-art"><Phosphor accent="#f43f5e" width="100%" showControls={false} /></div>
-            <p class="case-overline">DevSecOps</p>
-            <h3>Автоматизирую защиту и рутину</h3>
-            <p>Настраиваю автоматическую проверку кода и конфигураций на каждом этапе разработки и поставки, а машинное обучение помогает выявлять новые угрозы и реагировать на них. Отчёты, уведомления и проверки данных запускаю по расписанию.</p>
-          </div>
-        </article>
+    <div class="about-intro">
+      <h2 id="about-heading" class="about-title">
+        <span class="about-swap">
+          <span class="about-swap-face about-swap-front">
+            <ShinyText
+              text="Мастерская DevSecOps"
+              color={themeStore.isDark ? "#ffffff" : "#18181b"}
+              shineColor="#f43f5e"
+              speed={2.4}
+              delay={4}
+              shineWidth={42}
+              softness={0.75}
+              class="about-shiny"
+            />
+          </span>
+          <span class="about-swap-face about-swap-back" aria-hidden="true">
+            <ShinyText
+              text="opensophy — открытая философия DevSecOps культуры."
+              color={themeStore.isDark ? "#ffffff" : "#18181b"}
+              shineColor="#f43f5e"
+              speed={2.4}
+              delay={4.8}
+              shineWidth={42}
+              softness={0.8}
+              class="about-tagline"
+            />
+          </span>
+        </span>
+      </h2>
+    </div>
 
-        <article class="case-card">
-          <div class="case-inner case-stack">
-            <section>
-              <p class="case-overline">Стоимость услуг</p>
-              <h3>Индивидуальная оценка</h3>
-              <p>Все услуги оцениваются индивидуально: стоимость зависит от задачи, объёма работ и сроков. Напишите мне — подготовлю оценку под ваш проект.</p>
-            </section>
-
-            {#each sweeps as card (card.label)}
-              <section class="case-swipe" aria-label={card.label}>
-                <div class="case-head">
-                  <p class="case-overline">{card.label}</p>
-                  <button
-                    type="button"
-                    class="case-arrow"
-                    aria-label="{card.label}: назад"
-                    aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
-                    onclick={() => swipe(card, -1)}
-                  >‹</button>
-                  <button
-                    type="button"
-                    class="case-arrow"
-                    aria-label="{card.label}: вперёд"
-                    aria-controls="sweep-{card.label}"
-                    disabled={card.busy}
-                    onclick={() => swipe(card, 1)}
-                  >›</button>
-                </div>
-                <div class="case-stage" id="sweep-{card.label}">
-                  <AsciiSweep class="case-sweep" index={card.side} directional={false} color="#f43f5e" duration={1.2} scale={1.5}>
-                    {@render sweepPanel(card.items[card.slots[0]])}
-                    {#snippet alternate()}
-                      {@render sweepPanel(card.items[card.slots[1]])}
-                    {/snippet}
-                  </AsciiSweep>
-                </div>
-              </section>
-            {/each}
-          </div>
-        </article>
-      </div>
-
-      <div class="cases-side cases-right">
-        <nav class="case-nav" aria-label="Контакты, услуги и политики">
-          <button type="button" class="services-action services-action-primary cases-contact-button" onclick={() => contactsState.open()}>Контакты</button>
-          <a class="services-action case-btn-services" href="/solutions">Посмотреть услуги</a>
-          <a class="services-action case-btn-articles" href="/article">Посмотреть статьи</a>
-          <a class="services-action case-btn-ui" href="/components/overview">Посмотреть UI-компоненты</a>
-          <a class="services-action case-btn-terms" href="/service-policy">Политика услуг</a>
-          <a class="services-action case-btn-privacy" href="/data-policy">Политика конфиденциальности</a>
-        </nav>
-      </div>
+    <div class="about-grid">
+      {#each focusAreas as area (area.title)}
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div
+          class="about-card-host"
+          onmouseenter={() => (hoveredCard = area.title)}
+          onmouseleave={() => {
+            if (hoveredCard === area.title) hoveredCard = null;
+          }}
+        >
+          <CardProject
+            className="about-card"
+            colors={["#f43f5e", "#fb7185", "#fda4af"]}
+            glowColor="350 85 60"
+            glowRadius={26}
+            glowIntensity={0.85}
+            borderRadius={18}
+            edgeSensitivity={18}
+            coneSpread={30}
+            fillOpacity={0.45}
+          >
+            <div class="about-card-inner">
+              <div class="about-card-art" aria-hidden="true">
+                <AsciiShape
+                  shape={area.shape}
+                  colors={themeStore.isDark ? shapeColorsDark : shapeColorsLight}
+                  paused={true}
+                  spin={0}
+                  hoverLight={false}
+                  draggable={false}
+                  clickStorm={false}
+                  glyphSize={6}
+                  spacing={1.05}
+                  size={area.size ?? 1.32}
+                  tilt={-22}
+                  glow={0}
+                  rightShade={area.rightShade ?? 0}
+                />
+              </div>
+              <h3 class="about-card-title">{area.title}</h3>
+              <p class="about-card-text">{area.description}</p>
+            </div>
+          </CardProject>
+          {#if hoveredCard === area.title}
+            <div class="about-flame-layer" aria-hidden="true">
+              <FlameWrap
+                class="about-flame"
+                color={flameColor}
+                radius={18}
+                height={72}
+                spread={9}
+                intensity={0.65}
+                sparks={1.1}
+                smoke={0.7}
+                scorch={0}
+              >
+                <div class="about-flame-box"></div>
+              </FlameWrap>
+            </div>
+          {/if}
+        </div>
+      {/each}
     </div>
   </section>
-</main>
 
-{#snippet sweepPanel(item: SweepItem)}
-  <div class="case-panel">
-    <h3>{item.title}</h3>
-    <p>{item.description}</p>
-  </div>
-{/snippet}
+</main>
 
 {#snippet sponsorFace(s: Sponsor)}
   {#if s.logo}
@@ -364,15 +338,6 @@
     mask-image: linear-gradient(to bottom, #000 calc(100% - 6rem), rgba(0, 0, 0, 0.85) calc(100% - 4.8rem), rgba(0, 0, 0, 0.5) calc(100% - 3rem), rgba(0, 0, 0, 0.15) calc(100% - 1.2rem), transparent 100%);
   }
 
-  .hero-halo {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 75% 55% at 50% 100%, rgba(244,63,94,.500) 0%, rgba(244,63,94,.496) 7.2%, rgba(244,63,94,.471) 14.4%, rgba(244,63,94,.418) 21.6%, rgba(244,63,94,.341) 28.8%, rgba(244,63,94,.250) 36%, rgba(244,63,94,.159) 43.2%, rgba(244,63,94,.082) 50.4%, rgba(244,63,94,.029) 57.6%, rgba(244,63,94,.004) 64.8%, transparent 72%),
-      radial-gradient(ellipse 100% 70% at 50% 100%, rgba(244,63,94,.120) 0%, rgba(244,63,94,.119) 7.5%, rgba(244,63,94,.113) 15%, rgba(244,63,94,.100) 22.5%, rgba(244,63,94,.082) 30%, rgba(244,63,94,.060) 37.5%, rgba(244,63,94,.038) 45%, rgba(244,63,94,.020) 52.5%, rgba(244,63,94,.007) 60%, rgba(244,63,94,.001) 67.5%, transparent 75%);
-  }
-
   .hero-arc {
     position: absolute;
     left: 50%;
@@ -380,22 +345,7 @@
     width: 165%;
     height: 42rem;
     transform: translateX(-50%);
-    border-radius: 50%;
-    background: var(--background);
-    border-top: 1px solid rgba(253,164,175,.85);
-    box-shadow: 0 -2px 14px rgba(253,164,175,.55), 0 -10px 40px rgba(244,63,94,.55), 0 -28px 90px rgba(244,63,94,.3), inset 0 3px 22px rgba(244,63,94,.35);
     pointer-events: none;
-  }
-
-  :global(.dark) .hero-halo { opacity: .9; }
-
-  :global(html:not(.dark)) .hero-section :global(.hero-electric) {
-    --electric-poster: url("/logo-electric-light.webp");
-  }
-
-  :global(.dark) .hero-section :global(.hero-electric) {
-    /* Compensate for Electriclogo tone mapping on both the poster and live canvas. */
-    filter: brightness(0.76) hue-rotate(8deg) saturate(2.2);
   }
 
   .hero-section :global(.hero-electric) {
@@ -497,193 +447,132 @@
     transform: translate(-50%, 0);
   }
 
-  .cases-section {
-    width: 100%;
-    min-width: 0;
-    max-width: 126rem;
-    box-sizing: border-box;
-    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 2vw, 2rem);
-    background: var(--background);
+  /* ─── About ────────────────────────────────────────────────── */
+  .about-section {
+    position: relative;
+    padding-bottom: 7rem;
+    scroll-margin-top: 5.5rem;
   }
-  .cases-section .section-overline { margin-bottom: 2rem; }
-  .cases-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: .75rem;
-    max-width: 68rem;
-    margin-inline: auto;
-  }
-  .cases-center { min-width: 0; }
-  .cases-side { display: contents; }
-  .cases-center, .case-nav { grid-column: 1 / -1; }
-  @media (min-width: 640px) {
-    .cases-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-  .case-card {
+  .about-intro {
     display: flex;
-    min-width: 0;
-    min-height: 18rem;
-    padding: 5px;
-    border: 1px solid color-mix(in srgb, var(--foreground) 6%, var(--background));
-    border-radius: .75rem;
-    background: color-mix(in srgb, var(--foreground) 2%, var(--background));
-  }
-  .case-inner {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-    padding: 1rem;
-    border: 2px solid color-mix(in srgb, var(--foreground) 6%, var(--background));
-    border-top-color: color-mix(in srgb, var(--foreground) 10%, var(--background));
-    border-radius: .5rem;
-    background: var(--background);
-  }
-  :global(html:not(.dark)) .case-card {
-    border-color: color-mix(in srgb, var(--foreground) 9%, var(--background));
-    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
-  }
-  :global(html:not(.dark)) .case-inner {
-    border-width: 1px;
-    border-color: color-mix(in srgb, var(--foreground) 9%, var(--background));
-    border-bottom-color: color-mix(in srgb, var(--foreground) 25%, var(--background));
-  }
-  .case-stack { gap: .75rem; }
-  .case-stack section > p:last-child { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
-  .case-stack h3 { margin: .4rem 0; }
-  .case-stack > section { flex: 1 1 0; min-height: max-content; }
-  .case-head { display: flex; align-items: center; gap: .35rem; }
-  .case-head .case-overline { flex: 1; min-width: 0; }
-  .case-arrow {
-    display: inline-flex;
-    flex: none;
-    align-items: center;
     justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    padding: 0;
-    border: 1px solid var(--border);
-    border-radius: .5rem;
-    background: var(--background-inset);
-    color: var(--foreground);
-    font-size: 1.5rem;
-    line-height: 1;
-    cursor: pointer;
-    transition: border-color 150ms ease, background 150ms ease, opacity 150ms ease;
+    margin-bottom: 3rem;
+    text-align: center;
   }
-  .case-arrow:hover:not(:disabled) { border-color: var(--accent); }
-  .case-arrow:focus-visible { outline: 2px solid var(--foreground); outline-offset: 2px; }
-  .case-swipe { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
-  .case-stage { position: relative; flex: 1; min-height: 8rem; min-width: 0; overflow: hidden; }
-  .case-arrow:disabled { opacity: .45; cursor: wait; }
-  .case-stage :global(.case-sweep) { position: absolute !important; inset: 0; width: 100%; height: 100%; }
-  .case-stage :global(.case-sweep > div) { background-color: var(--background) !important; }
-  .case-panel { width: 100%; min-width: 0; }
-  .case-panel h3 { margin: 0 0 .5rem; }
-  .case-panel p { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
-  .case-overline {
-    margin: 0;
-    font: 700 .78rem/1.4 monospace;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-    color: var(--foreground-muted);
-  }
-  .case-inner h3 { margin: .75rem 0 .5rem; font-size: 1.35rem; font-weight: 600; line-height: 1.3; color: var(--foreground); }
-  .case-inner > p:last-child { margin: 0; font-size: 1.05rem; line-height: 1.55; color: var(--foreground-muted); }
-
-  /* Phosphor: контейнер задаёт квадрат, SVG не увеличивается transform-ом */
-  .case-art {
+  .about-title { margin: 0; }
+  .about-swap {
+    position: relative;
     display: grid;
     place-items: center;
-    align-self: center;
-    width: 100%;
-    max-width: 18rem;
-    aspect-ratio: 1 / 1;
-    min-height: 0;
-    position: relative;
+    padding: 0.16em 0.08em;
     overflow: hidden;
+    cursor: default;
   }
-  .case-art :global(.hl-wrap) {
+  .about-swap-face {
+    grid-area: 1 / 1;
+    display: block;
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.35s ease;
+  }
+  .about-swap-back {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .about-swap:hover .about-swap-front,
+  .about-swap:focus-within .about-swap-front {
+    transform: translateY(-115%);
+    opacity: 0;
+  }
+  .about-swap:hover .about-swap-back,
+  .about-swap:focus-within .about-swap-back {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .about-section :global(.about-shiny),
+  .about-section :global(.about-tagline) {
+    font-size: clamp(1.9rem, 3.1vw, 2.75rem);
+    line-height: 1.06;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .about-card-host {
+    position: relative;
+    height: 100%;
+  }
+  .about-section :global(.about-card) {
+    height: 100%;
+  }
+  .about-flame-layer {
     position: absolute;
     inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    animation: about-flame-in 0.3s ease-out both;
+  }
+  .about-flame-layer :global(.about-flame) {
+    width: 100%;
+    height: 100%;
+  }
+  .about-flame-box {
+    width: 100%;
+    height: 100%;
+    border-radius: 18px;
+  }
+  @keyframes about-flame-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .about-card-inner {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
+    flex-direction: column;
     height: 100%;
-    min-width: 0;
-    min-height: 0;
+    padding: 1.5rem 1.5rem 1.75rem;
   }
-  .case-art :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-    transform: none !important;
+  .about-card-art {
+    position: relative;
+    height: 250px;
+    margin: -0.25rem -0.25rem 1rem;
+    overflow: hidden;
+    border-radius: 12px;
+    background: transparent;
   }
-
-  .case-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "services contact" "articles terms" "ui privacy";
-    gap: .75rem;
+  .about-card-title {
+    margin: 0 0 0.65rem;
+    color: var(--foreground);
+    font-size: 1.4rem;
+    font-weight: 650;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
-  .case-nav .services-action { min-width: 0; min-height: 4rem; text-align: center; font-family: inherit; font-size: 1.05rem; }
-  .case-nav .cases-contact-button { grid-area: contact; font-size: 1.4rem; font-weight: 500; }
-  .case-btn-services { grid-area: services; }
-  .case-btn-articles { grid-area: articles; }
-  .case-btn-ui { grid-area: ui; }
-  .case-btn-terms { grid-area: terms; }
-  .case-btn-privacy { grid-area: privacy; }
-  .case-nav .services-action:focus-visible { outline: 2px solid var(--foreground); outline-offset: 3px; }
-
-  @media (min-width: 1440px) {
-    .cases-layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1fr);
-      grid-template-areas: "left center right";
-      max-width: 120rem;
+  .about-card-text {
+    margin: 0;
+    color: var(--foreground-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .about-card-art { height: 230px; }
+  }
+  @media (hover: none) {
+    .about-swap {
+      gap: 0.5rem;
+      padding: 0;
+      overflow: visible;
     }
-    .cases-center { grid-area: center; grid-column: auto; }
-    .case-card { min-height: 0; }
-    .case-art { flex: 0 1 18rem; aspect-ratio: 1 / 1; max-height: 18rem; }
-    .case-nav {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "contact" "services" "articles" "ui" "terms" "privacy";
-      grid-template-rows: 2fr repeat(5, 1fr);
+    .about-swap-face {
+      grid-area: auto;
+      transform: none;
+      opacity: 1;
     }
-    .cases-right .case-nav { grid-column: auto; grid-row: 1 / -1; }
-    .cases-left { grid-area: left; }
-    .cases-right { grid-area: right; }
-    .cases-side {
-      height: 0;
-      min-height: 100%;
-      display: grid;
-      gap: .75rem;
-      min-width: 0;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: minmax(min-content, 312fr) minmax(0, 547fr);
-      grid-auto-rows: auto;
-    }
-  }
-
-  /* Левая колонка: заполняет высоту целиком, текст не вылезает */
-  @media (min-width: 1440px) {
-    .cases-side.cases-left { height: auto; min-height: 0; grid-template-rows: minmax(min-content, 312fr) minmax(min-content, 547fr); }
-    .cases-left .case-inner { padding: .75rem .9rem; }
-    /* Иллюстрация занимает всё свободное место верхней карточки */
-    .cases-left .case-art { flex: 1 1 0; aspect-ratio: auto; min-height: 5rem; max-height: 18rem; }
-    .cases-left .case-inner:not(.case-stack) { justify-content: center; }
-    .cases-left .case-stack { gap: .5rem; }
-    .cases-left .case-stack > section { flex: 0 0 auto; }
-    /* Свайпы делят остаток высоты нижней карточки */
-    .cases-left .case-stack > .case-swipe { flex: 1 0 auto; }
-    .cases-left .case-stage { flex: 1 0 8.25rem; min-height: 8.25rem; }
-    .cases-left .case-inner h3 { margin: .35rem 0; font-size: 1.2rem; }
-    .cases-left .case-inner p:not(.case-overline) { margin: 0; font-size: .98rem; line-height: 1.5; }
-    .cases-left .case-arrow { width: 1.9rem; height: 1.9rem; font-size: 1.3rem; }
-    .cases-left .case-swipe { gap: .25rem; }
+    .about-swap-back { pointer-events: auto; }
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */

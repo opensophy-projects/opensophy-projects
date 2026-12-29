@@ -10,13 +10,11 @@ const tabIcon = 'data:image/png;base64,' + readFileSync('static/logo-96.png').to
 // чтобы на медленной сети картинка не ждала в очереди за JS.
 const HOME_PRELOAD = `<script>
 (() => {
-  let dark = false;
-  try { dark = localStorage.getItem('docs-theme') === 'dark'; } catch {}
   const link = document.createElement('link');
   link.rel = 'preload';
   link.as = 'image';
   link.fetchPriority = 'high';
-  link.href = dark ? '/logo-electric.webp' : '/logo-electric-light.webp';
+  link.href = '/logo-electric.webp';
   document.head.append(link);
 })();
 </script>`;

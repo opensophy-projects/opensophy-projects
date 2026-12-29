@@ -26,6 +26,7 @@
     arcs?: number;
     flicker?: number;
     fill?: number;
+    drift?: number;
     speed?: number;
     interactive?: boolean;
     cursorIntensity?: number;
@@ -417,6 +418,7 @@ uniform float uBend;
 uniform float uCrackle;
 uniform float uFlicker;
 uniform float uFill;
+uniform float uDrift;
 uniform float uInk;
 uniform float uSolidFill;
 uniform vec4 uArcEnds[${ARCS}];
@@ -525,7 +527,7 @@ vec2 wander(vec2 p, float t, uint seed, float reachScale, out mat2 jac, out vec2
   float crinkleAmp = uCrackle * 1.5 * reachScale;
   jac = ja * (0.028 * bendAmp) + jb * (0.085 * rippleAmp) + jc * (crinkleAmp / 9.0) + jd * (crinkleAmp * 0.35 / 4.1);
   sway = (a * bendAmp + b * rippleAmp) * uUnit;
-  return sway + (c + d * 0.35) * crinkleAmp;
+  return (sway + (c + d * 0.35) * crinkleAmp) * uDrift;
 }
 
 vec2 glowShape(float line, float spread, float w) {
@@ -583,7 +585,7 @@ void main() {
   float hot = 0.0;
 
   float surge;
-  vec2 pr = p - ripple(p, surge);
+  vec2 pr = p - ripple(p, surge) * uDrift;
   float k = uMorph >= 1.0 ? 1.0 : smoothstep(0.0, 1.0, clamp(uMorph * 1.7 - 0.35 + 0.35 * wobble(p / uUnit * 0.018, 41u), 0.0, 1.0));
   float transit = uMorph >= 1.0 ? 0.0 : sin(3.14159265 * uMorph);
   float base = shape(pr, k);
@@ -645,7 +647,7 @@ void main() {
 
   float gain = uIntensity * breath * (1.0 + heat * 0.45) * (1.0 + uFlash * 0.3) * 1.4;
   float alpha = 1.0 - exp(-energy * gain);
-  vec3 color = mix(1.0 - exp(-light * gain), alpha * light / max(energy, 1e-4), ink);
+  vec3 color = alpha * light / max(energy, 1e-4);
   color = mix(color, vec3(alpha), clamp(hot * grow, 0.0, 1.0) * ink * 0.85);
   float tint = (1.0 - exp(-body * gain * 1.2)) * grow * grow * (1.0 - ink * 0.82);
   color += uGlowColor * tint * (1.0 - alpha);
@@ -690,6 +692,7 @@ void main() {
     arcs = 1,
     flicker = 0.6,
     fill = 0,
+    drift = 1,
     speed = 2.5,
     interactive = true,
     cursorIntensity = 0.75,
@@ -727,6 +730,7 @@ void main() {
     arcs,
     flicker,
     fill,
+    drift,
     speed,
     interactive,
     cursorIntensity,
@@ -852,6 +856,7 @@ void main() {
       uCrackle: { value: 1 },
       uFlicker: { value: 0.4 },
       uFill: { value: 0.5 },
+      uDrift: { value: 1 },
       uInk: { value: 0 },
       uSolidFill: { value: 0 },
       uArcEnds: { value: arcEnds },
@@ -1084,6 +1089,7 @@ void main() {
         uniforms.uFlicker.value = reducedMotion ? 0 : s.flicker;
         ink += ((s.theme === 'light' ? 1 : 0) - ink) * (1 - Math.exp(-dt / 0.25));
         uniforms.uFill.value = s.fill;
+        uniforms.uDrift.value = Math.max(0, s.drift);
         uniforms.uInk.value = ink;
         uniforms.uSolidFill.value = s.solidFill ? 1 : 0;
         try {
@@ -1211,5 +1217,6 @@ void main() {
     width: 100%;
     height: 100%;
     overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
   }
 </style>

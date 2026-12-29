@@ -370,6 +370,8 @@
     rim?: number;
     glow?: number;
     shine?: number;
+    rightShade?: number;
+    ambient?: number;
     hoverLight?: boolean;
     draggable?: boolean;
     clickStorm?: boolean;
@@ -394,6 +396,8 @@
     rim = 0.7,
     glow = 0,
     shine = 1,
+    rightShade = 0,
+    ambient = 0.32,
     hoverLight = true,
     draggable = true,
     clickStorm = true,
@@ -660,7 +664,8 @@
     const pts = points;
     for (let j = 0; j < pts.length; j++) {
       const p = pts[j].p,
-        x = Math.floor((cx + project(p, 0) * S) / cw),
+        px = project(p, 0),
+        x = Math.floor((cx + px * S) / cw),
         y = Math.floor((cy - project(p, 1) * S) / ch);
       if (x < 0 || x >= cols || y < 0 || y >= rows) continue;
       const i = y * cols + x,
@@ -680,7 +685,7 @@
           0.5 * sin((p[0] + p[1]) * bands * 0.8 + (f - 0.5) * 6 * turbulence);
       const face = dot(normal, sun) * (normal[2] < 0 ? -1 : 1);
       let lum = clamp(
-        0.32 +
+        ambient +
           clamp((face + 0.42) / 1.42) ** 1.2 * (0.55 + 0.6 * band) +
           rim * (1 - Math.abs(normal[2])) ** 2 * 0.18,
       );
@@ -692,6 +697,11 @@
             0.68 + side * 0.25 - shadow * 0.25 * (1 - side) + (f - 0.5) * 0.3,
           ),
         );
+      }
+      if (rightShade > 0) {
+        const nx = clamp((project(p, 0) * S) / R, -1, 1);
+        const side = clamp(nx * 0.5 + 0.5, 0, 1);
+        lum *= 1 - clamp(rightShade) * 0.62 * Math.pow(side, 1.5);
       }
       glyph(
         lum,
