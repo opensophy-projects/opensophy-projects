@@ -48,7 +48,9 @@
 </script>
 
 <section id="cases" aria-labelledby="cases-title">
-  <Badge variant="accent" class="uppercase tracking-[0.14em]">Кейсы</Badge>
+  <div class="flex justify-center">
+    <Badge variant="accent" class="uppercase tracking-[0.14em]">Кейсы</Badge>
+  </div>
   <h2 id="cases-title">Результаты в цифрах</h2>
   {#each cases as item (item.topic)}
     <details>
