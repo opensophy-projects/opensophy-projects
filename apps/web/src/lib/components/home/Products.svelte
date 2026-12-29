@@ -3,6 +3,7 @@
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
   import leftIcon from "@iconify-icons/solar/alt-arrow-left-bold-duotone";
   import rightIcon from "@iconify-icons/solar/alt-arrow-right-bold-duotone";
+  import Badge from "$lib/components/ui-registry/Badge.svelte";
   import ProductArt from "./ProductArt.svelte";
 
   const products = [
@@ -69,6 +70,9 @@
 >
   <header>
     <div>
+      <Badge class="mb-4 bg-black/40 uppercase tracking-[0.14em] text-white"
+        >Что мы делаем</Badge
+      >
       <h2 id="products-title">Продукты Opensophy</h2>
       <p>
         Инструменты для защиты инфраструктуры, разработки интерфейсов и работы с
