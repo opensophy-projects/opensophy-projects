@@ -91,7 +91,7 @@
 	});
 
 	const navigationLinks = [
-		['NginxionS', '/nginxions'],
+		[flagshipProducts.nginxions.name, flagshipProducts.nginxions.href],
 		['Услуги', '/solutions'],
 		['Библиотека UI-компонентов', '/components/overview'],
 		['База знаний', '/article/general'],

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { flagshipProducts } from "$lib/config/products";
   import { iconButtonClass } from "$lib/components/ui-registry/icon-button";
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
   import leftIcon from "@iconify-icons/solar/alt-arrow-left-bold-duotone";
@@ -9,9 +10,9 @@
   const products = [
     {
       id: "ngfw",
-      name: "Opensophy NGFW",
-      href: "/nginxions",
-      text: "NginxionS развивается от WAF на машинном обучении до NGFW. В основе — обратный прокси, PKI и защита периметра.",
+      name: flagshipProducts.nginxions.name,
+      href: flagshipProducts.nginxions.href,
+      text: "Платформа для защиты приложений и периметра. Объединяет обратный прокси, WAF на машинном обучении и PKI.",
     },
     {
       id: "ui",

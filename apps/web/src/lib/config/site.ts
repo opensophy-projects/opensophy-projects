@@ -21,7 +21,7 @@ export const siteConfig = {
 		'Opensophy', 'Даниил Кулешов', 'мастерская DevSecOps', 'внедрение DevSecOps',
 		'безопасность CI/CD', 'AppSec', 'Secure SDLC', 'безопасность инфраструктуры',
 		'защита цепочки поставок ПО', 'управление уязвимостями', 'инженерная автоматизация',
-		'консалтинг DevSecOps', 'Linux', 'Docker', 'SBOM', 'NginxionS', 'os.mtls'
+		'консалтинг DevSecOps', 'Linux', 'Docker', 'SBOM', 'Opensophy NGFW', 'os.mtls'
 	],
 	/**
 	 * Коды подтверждения владения сайтом. Берутся в Google Search Console

@@ -15,7 +15,7 @@ export type Product = {
 export const flagshipProducts = {
 	nginxions: {
 		id: 'nginxions',
-		name: 'NginxionS',
+		name: 'Opensophy NGFW',
 		tagline: 'Платформа проксирования и безопасности приложений',
 		description:
 			'Обратный прокси на nginx со встроенной защитой: WAF на машинном обучении, CrowdSec, свой центр сертификации и mTLS, аналитика трафика и роли. Всё настраивается в одном интерфейсе без обязательных SaaS-интеграций.',

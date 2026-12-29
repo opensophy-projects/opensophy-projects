@@ -3,6 +3,7 @@
   import ElectricLogo from "$lib/components/ui-registry/Electriclogo.svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import Products from "$lib/components/home/Products.svelte";
+  import Cases from "$lib/components/home/Cases.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
@@ -283,6 +284,7 @@
   </section>
 
   <Products />
+  <Cases />
 </main>
 
 {#snippet sponsorFace(s: Sponsor)}

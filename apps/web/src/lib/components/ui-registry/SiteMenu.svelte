@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { flagshipProducts } from "$lib/config/products";
   import { iconButtonClass } from "$lib/components/ui-registry/icon-button";
   import { brandingConfig } from "$lib/config/branding";
   import FloatingMenu from "$lib/components/ui-registry/FloatingMenu.svelte";
@@ -35,9 +36,9 @@
       title: "Платформы",
       links: [
         {
-          label: "NginxionS",
+          label: flagshipProducts.nginxions.name,
           description: "Обратный прокси с ML-WAF, CrowdSec, своим PKI и mTLS.",
-          href: "/nginxions",
+          href: flagshipProducts.nginxions.href,
           icon: shieldIcon,
           flame: true,
         },
