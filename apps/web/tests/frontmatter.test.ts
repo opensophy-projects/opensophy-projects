@@ -2,6 +2,20 @@ import { describe, it, expect } from 'vitest';
 import { parseContentSource } from '$lib/content/frontmatter';
 
 describe('parseContentSource', () => {
+	it('сохраняет дату публикации и подпись обложки отдельно от заголовка', () => {
+		const { metadata } = parseContentSource(`---
+title: Полная версия заголовка
+published: "2026-07-14"
+coverTitle: "Кратко"
+---
+`);
+		expect(metadata).toMatchObject({
+			title: 'Полная версия заголовка',
+			published: '2026-07-14',
+			coverTitle: 'Кратко'
+		});
+	});
+
 	it('парсит frontmatter с title и description', () => {
 		const raw = `---
 title: Моя страница

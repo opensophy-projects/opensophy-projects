@@ -3,6 +3,8 @@
   import ElectricLogo from "$lib/components/ui-registry/Electriclogo.svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import Products from "$lib/components/home/Products.svelte";
+  import type { PageProps } from "./$types";
+  import Publications from "$lib/components/home/Publications.svelte";
   import Cases from "$lib/components/home/Cases.svelte";
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
@@ -13,6 +15,7 @@
   import AsciiShape, { type Shape } from "$lib/components/ui-registry/AsciiShape.svelte";
   import { themeStore } from "$lib/stores/theme.svelte";
 
+  let { data }: PageProps = $props();
   let animateLogo = $state(false);
   type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
@@ -285,6 +288,7 @@
 
   <Products />
   <Cases />
+  <Publications articles={data.articles} />
 </main>
 
 {#snippet sponsorFace(s: Sponsor)}
