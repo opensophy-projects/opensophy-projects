@@ -47,7 +47,6 @@
     title: string;
     description: string;
     shape: Shape;
-    rightShade?: number;
     size?: number;
   };
 
@@ -63,20 +62,18 @@
       description:
         "Встраиваю защиту в каждый этап — от кода до деплоя и эксплуатации. Автоматизирую проверки и внедряю безопасность на всех этапах.",
       shape: "infinity",
-      rightShade: 0.9,
     },
     {
       title: "Эксплуатация",
       description:
         "Поддерживаю инфраструктуру: мониторинг, логирование, обновления, бэкапы и реакция на инциденты. Автоматизирую рутину для стабильной работы сервисов.",
       shape: "cube",
-      rightShade: 0.9,
       size: 1.18,
     },
   ];
 
-  const shapeColorsDark: [string, string, string] = ["#901639", "#f43f5e", "#fda4af"];
-  const shapeColorsLight: [string, string, string] = ["#4c0519", "#be123c", "#f43f5e"];
+  const shapeColorsDark: [string, string, string] = ["#f43f5e", "#f43f5e", "#f43f5e"];
+  const shapeColorsLight: [string, string, string] = ["#be123c", "#be123c", "#be123c"];
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
 
 
@@ -208,7 +205,10 @@
                   size={area.size ?? 1.32}
                   tilt={-22}
                   glow={0}
-                  rightShade={area.rightShade ?? 0}
+                  rightShade={0}
+                  ambient={0.85}
+                  shine={0}
+                  shadow={0.2}
                 />
               </div>
               <h3 class="about-card-title">{area.title}</h3>
@@ -443,13 +443,18 @@
   }
   .about-card-text {
     margin: 0;
-    color: var(--foreground-muted);
+    color: var(--foreground);
     font-size: 1rem;
     line-height: 1.65;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
+    .about-grid { gap: 1rem; }
+    .about-card-inner { padding: 1rem; }
+    .about-card-art { height: auto; aspect-ratio: 1; margin: 0 0 1rem; }
+  }
+  @media (max-width: 767px) {
     .about-grid { grid-template-columns: 1fr; }
-    .about-card-art { height: 230px; }
+    .about-card-art { height: 250px; aspect-ratio: auto; }
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */
