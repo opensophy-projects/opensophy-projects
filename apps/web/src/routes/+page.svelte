@@ -9,8 +9,6 @@
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import CardProject from "$lib/components/ui-registry/CardProject.svelte";
-  import FlameWrap from "$lib/components/ui-registry/FlameWrap.svelte";
   import AsciiShape, { type Shape } from "$lib/components/ui-registry/AsciiShape.svelte";
   import { themeStore } from "$lib/stores/theme.svelte";
 
@@ -57,20 +55,20 @@
     {
       title: "Разработка",
       description:
-        "Создаём NGFW, современные интерфейсы и LLM-помощника для DevOps. Инструменты, которые делают управление инфраструктурой быстрым и удобным.",
+        "Создаю NGFW, современные интерфейсы и LLM-помощника для DevOps. Инструменты, которые делают управление инфраструктурой быстрым и удобным.",
       shape: "planet",
     },
     {
       title: "Безопасность",
       description:
-        "Встраиваем защиту в каждый этап — от кода до деплоя и эксплуатации. Автоматизируем проверки и внедряем безопасность по максимуму.",
+        "Встраиваю защиту в каждый этап — от кода до деплоя и эксплуатации. Автоматизирую проверки и внедряю безопасность на всех этапах.",
       shape: "infinity",
       rightShade: 0.9,
     },
     {
       title: "Эксплуатация",
       description:
-        "Поддерживаем инфраструктуру: мониторинг, логирование, обновления, бэкапы и реакция на инциденты. Автоматизируем рутину для стабильной работы сервисов.",
+        "Поддерживаю инфраструктуру: мониторинг, логирование, обновления, бэкапы и реакция на инциденты. Автоматизирую рутину для стабильной работы сервисов.",
       shape: "cube",
       rightShade: 0.9,
       size: 1.18,
@@ -81,7 +79,6 @@
   const shapeColorsLight: [string, string, string] = ["#4c0519", "#be123c", "#f43f5e"];
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
 
-  let hoveredCard = $state<string | null>(null);
 
   let isMobile = $state(false);
   let fits = $state(true);
@@ -195,25 +192,7 @@
 
     <div class="about-grid">
       {#each focusAreas as area (area.title)}
-        <!-- svelte-ignore a11y_no_static_element_interactions -->
-        <div
-          class="about-card-host"
-          onmouseenter={() => (hoveredCard = area.title)}
-          onmouseleave={() => {
-            if (hoveredCard === area.title) hoveredCard = null;
-          }}
-        >
-          <CardProject
-            className="about-card"
-            colors={["#f43f5e", "#fb7185", "#fda4af"]}
-            glowColor="350 85 60"
-            glowRadius={26}
-            glowIntensity={0.85}
-            borderRadius={18}
-            edgeSensitivity={18}
-            coneSpread={30}
-            fillOpacity={0.45}
-          >
+        <article class="about-card">
             <div class="about-card-inner">
               <div class="about-card-art" aria-hidden="true">
                 <AsciiShape
@@ -235,25 +214,7 @@
               <h3 class="about-card-title">{area.title}</h3>
               <p class="about-card-text">{area.description}</p>
             </div>
-          </CardProject>
-          {#if hoveredCard === area.title}
-            <div class="about-flame-layer" aria-hidden="true">
-              <FlameWrap
-                class="about-flame"
-                color={flameColor}
-                radius={18}
-                height={72}
-                spread={9}
-                intensity={0.65}
-                sparks={1.1}
-                smoke={0.7}
-                scorch={0}
-              >
-                <div class="about-flame-box"></div>
-              </FlameWrap>
-            </div>
-          {/if}
-        </div>
+        </article>
       {/each}
     </div>
   </section>
@@ -452,32 +413,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
-  .about-card-host {
-    position: relative;
+  .about-card {
     height: 100%;
-  }
-  .about-section :global(.about-card) {
-    height: 100%;
-  }
-  .about-flame-layer {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    animation: about-flame-in 0.3s ease-out both;
-  }
-  .about-flame-layer :global(.about-flame) {
-    width: 100%;
-    height: 100%;
-  }
-  .about-flame-box {
-    width: 100%;
-    height: 100%;
+    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
     border-radius: 18px;
-  }
-  @keyframes about-flame-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    background: var(--background-inset);
   }
   .about-card-inner {
     display: flex;
