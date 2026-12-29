@@ -1,7 +1,5 @@
 ---
 published: "2026-08-09"
-coverTitle: "Сети Docker"
-coverMotif: 3
 icon: shield-network-bold-duotone
 categoryIcon: box-bold-duotone
 title: Docker Fundamentals: полный гайд по сетям и драйверам

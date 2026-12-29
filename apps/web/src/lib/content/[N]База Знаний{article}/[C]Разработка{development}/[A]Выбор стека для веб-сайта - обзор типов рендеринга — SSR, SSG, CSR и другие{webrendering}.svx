@@ -1,7 +1,5 @@
 ---
 published: "2026-07-14"
-coverTitle: "Рендеринг сайтов"
-coverMotif: 3
 icon: window-frame-bold-duotone
 categoryIcon: programming-bold-duotone
 title: Выбор стека для веб-сайта: обзор типов рендеринга — SSR, SSG, CSR и другие

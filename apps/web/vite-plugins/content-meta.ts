@@ -11,9 +11,6 @@ import { parseContentSource } from '../src/lib/content/frontmatter.ts';
 export type ContentMeta = {
 	title?: string;
 	published?: string;
-	coverTitle?: string;
-	coverMotif?: number;
-	coverImage?: string;
 	icon?: string;
 	categoryIcon?: string;
 	name?: string;
@@ -80,9 +77,6 @@ export function buildContentMeta(rawSource: string): ContentMeta {
 	return {
 		title: metadata.title,
 		published: metadata.published,
-		coverTitle: metadata.coverTitle,
-		coverMotif: metadata.coverMotif,
-		coverImage: metadata.coverImage,
 		icon: metadata.icon,
 		categoryIcon: metadata.categoryIcon,
 		name: metadata.name,

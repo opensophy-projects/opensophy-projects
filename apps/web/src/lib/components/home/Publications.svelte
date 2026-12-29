@@ -4,7 +4,6 @@
   import right from "@iconify-icons/solar/arrow-right-bold-duotone";
   import { iconButtonClass } from "$lib/components/ui-registry/icon-button";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
-  import PublicationCover from "./PublicationCover.svelte";
   import type { PageData } from "../../../routes/$types";
 
   let { articles }: { articles: PageData["articles"] } = $props();
@@ -81,10 +80,13 @@
       {#each articles as item (item.href)}
         <li>
           <a class="post" href={item.href}>
-            <PublicationCover
-              title={item.coverTitle}
-              image={item.image}
-              {...item.cover}
+            <img
+              src={`/og${item.href}.png`}
+              alt=""
+              width="1200"
+              height="630"
+              loading="lazy"
+              decoding="async"
             />
             <div class="caption">
               <h3>{item.title}</h3>
@@ -203,6 +205,12 @@
   }
   .post {
     display: block;
+  }
+  .post img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: clamp(0.85rem, 1.5vw, 1.4rem);
   }
   .post:hover h3 {
     color: var(--accent);
