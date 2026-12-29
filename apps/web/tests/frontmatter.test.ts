@@ -7,12 +7,16 @@ describe('parseContentSource', () => {
 title: Полная версия заголовка
 published: "2026-07-14"
 coverTitle: "Кратко"
+coverMotif: 0
+coverImage: "/cover.webp"
 ---
 `);
 		expect(metadata).toMatchObject({
 			title: 'Полная версия заголовка',
 			published: '2026-07-14',
-			coverTitle: 'Кратко'
+			coverTitle: 'Кратко',
+			coverMotif: 0,
+			coverImage: '/cover.webp'
 		});
 	});
 

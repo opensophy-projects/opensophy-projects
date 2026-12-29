@@ -1,22 +1,37 @@
 <script lang="ts">
   import { brandingConfig } from "$lib/config/branding";
 
-  let { title, motif, angle }: { title: string; motif: number; angle: number } =
-    $props();
+  let {
+    title,
+    motif,
+    angle,
+    image,
+  }: { image?: string; title: string; motif: number; angle: number } = $props();
 </script>
 
 <div class="cover" aria-hidden="true">
-  <div class="art" data-motif={motif} style:--angle={`${angle}deg`}>
-    {#if motif === 0 || motif === 3}
-      {#each [0, 1, 2, 3, 4, 5, 6] as i (i)}
-        <i style:--i={i}></i>
-      {/each}
-    {:else}
-      <i></i><i></i><i></i>
-    {/if}
-  </div>
+  {#if image}
+    <img class="photo" src={image} alt="" loading="lazy" />
+  {:else}
+    <div class="art" data-motif={motif} style:--angle={`${angle}deg`}>
+      {#if [0, 3, 7, 8].includes(motif)}
+        {#each [0, 1, 2, 3, 4, 5, 6] as i (i)}
+          <i style:--i={i}></i>
+        {/each}
+      {:else}
+        <i></i><i></i><i></i>
+      {/if}
+    </div>
+  {/if}
   <span>{title}</span>
-  <img src={brandingConfig.logo} width="36" height="36" alt="" loading="lazy" />
+  <img
+    class="logo"
+    src={brandingConfig.logo}
+    width="36"
+    height="36"
+    alt=""
+    loading="lazy"
+  />
 </div>
 
 <style>
@@ -33,6 +48,11 @@
     container-type: inline-size;
     background: var(--black);
   }
+  .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
   .art {
     position: absolute;
     inset: -10%;
@@ -46,7 +66,7 @@
       white
     );
   }
-  .cover::after {
+  .cover:has(.art)::after {
     content: "";
     position: absolute;
     inset: 0;
@@ -236,8 +256,143 @@
     top: 57%;
     width: 26%;
   }
+  /* Жемчужины. */
+  [data-motif="6"] {
+    background: linear-gradient(
+      30deg,
+      var(--black) 16%,
+      var(--wine) 42%,
+      var(--red) 71%,
+      white
+    );
+  }
+  [data-motif="6"] i {
+    width: 43%;
+    aspect-ratio: 1;
+    left: 34%;
+    top: 4%;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 68% 14%, #fffe, transparent 19%),
+      radial-gradient(
+        at 66% 20%,
+        var(--pink),
+        var(--red) 26%,
+        var(--wine) 48%,
+        black 69%,
+        var(--red) 81%,
+        white
+      );
+    box-shadow:
+      inset 0 0 1.4cqw #fff9,
+      -3cqw 6cqw 8cqw #0009;
+  }
+  [data-motif="6"] i:nth-child(2) {
+    width: 21%;
+    top: 42%;
+    left: 18%;
+  }
+  [data-motif="6"] i:last-child {
+    width: 14%;
+    top: 14%;
+    left: 75%;
+  }
+  /* Веер. */
+  [data-motif="7"] {
+    background: linear-gradient(
+      130deg,
+      var(--pink),
+      var(--red),
+      var(--wine) 64%,
+      black
+    );
+  }
+  [data-motif="7"] i {
+    width: 95%;
+    height: 68%;
+    left: 46%;
+    top: 46%;
+    transform-origin: 0 100%;
+    transform: rotate(calc(-131deg + var(--i) * 25deg));
+    border-radius: 0 50% 0 0;
+    background: linear-gradient(
+      160deg,
+      white 1%,
+      var(--red) 29%,
+      var(--wine) 57%,
+      black 82%
+    );
+    box-shadow:
+      0 -1cqw 3cqw #0004,
+      inset 0 0.25cqw 0.35cqw #fff9;
+  }
+  /* Квадратный тоннель. */
+  [data-motif="8"] {
+    background: var(--black);
+  }
+  [data-motif="8"] i {
+    width: calc(88% - var(--i) * 12%);
+    aspect-ratio: 1;
+    left: 59%;
+    top: 48%;
+    transform: translate(-50%, -50%) rotate(calc(24deg - var(--i) * 13deg));
+    border-radius: 14%;
+    background: linear-gradient(
+      146deg,
+      var(--red),
+      var(--wine) 24%,
+      var(--black) 54%,
+      var(--wine) 76%,
+      var(--red) 93%,
+      white
+    );
+    box-shadow:
+      inset 0.25cqw -0.15cqw 0.4cqw #fffa,
+      -1cqw 1cqw 5cqw #000b;
+  }
+  /* Горный хребет. */
+  [data-motif="9"] {
+    background: radial-gradient(
+      ellipse at 40% 72%,
+      white 14%,
+      var(--pink) 28%,
+      var(--red) 45%,
+      var(--wine) 70%,
+      black
+    );
+  }
+  [data-motif="9"] i {
+    width: 105%;
+    height: 145%;
+    left: -22%;
+    top: 23%;
+    clip-path: polygon(0 58%, 65% 0, 100% 100%, 0 100%);
+    background: linear-gradient(
+      123deg,
+      white 22%,
+      var(--red) 43%,
+      var(--black) 63%
+    );
+  }
+  [data-motif="9"] i:nth-child(2) {
+    left: 12%;
+    top: 16%;
+    background: linear-gradient(
+      138deg,
+      white 21%,
+      var(--pink) 27%,
+      var(--wine) 41%,
+      black 51%
+    );
+  }
+  [data-motif="9"] i:last-child {
+    left: -5%;
+    top: 53%;
+    transform: scaleX(-1);
+    background: linear-gradient(135deg, var(--red), var(--wine) 24%, black 49%);
+  }
   span,
-  img {
+  .logo {
     position: absolute;
     z-index: 1;
     bottom: 10%;
@@ -258,7 +413,7 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  img {
+  .logo {
     right: 5%;
     width: 8%;
     height: auto;

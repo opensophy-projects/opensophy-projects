@@ -1,6 +1,7 @@
 ---
 published: "2026-07-28"
 coverTitle: "Права в Linux"
+coverMotif: 2
 icon: key-bold-duotone
 title: "Linux: Права доступа"
 description: Третья часть серии о Linux для DevOps и DevSecOps – разбираем права доступа, модель UGO, биты rwx, числовое и символьное представление, chmod и chown.

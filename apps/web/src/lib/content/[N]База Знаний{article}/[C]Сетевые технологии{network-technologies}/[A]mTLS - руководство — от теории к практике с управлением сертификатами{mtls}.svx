@@ -1,6 +1,7 @@
 ---
 published: "2026-07-14"
 coverTitle: "Руководство по mTLS"
+coverMotif: 6
 icon: lock-keyhole-bold-duotone
 categoryIcon: shield-network-bold-duotone
 title: mTLS: руководство — от теории к практике с управлением сертификатами и защиты сервисов.

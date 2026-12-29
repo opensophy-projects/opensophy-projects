@@ -1,6 +1,7 @@
 ---
 published: "2026-09-20"
 coverTitle: "Карьера в ИБ"
+coverMotif: 1
 icon: case-round-bold-duotone
 categoryIcon: case-round-bold-duotone
 title: Как выбрать IT-профессию и понять, что учить — метод на примере кибербезопасности

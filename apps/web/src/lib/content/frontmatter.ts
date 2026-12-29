@@ -2,6 +2,8 @@ export type ContentFrontmatter = {
 	title?: string;
 	published?: string;
 	coverTitle?: string;
+	coverMotif?: number;
+	coverImage?: string;
 	icon?: string;
 	categoryIcon?: string;
 	name?: string;
@@ -55,6 +57,8 @@ export function parseContentSource(rawSource: string): {
 			title: parsed.title,
 			published: parsed.published,
 			coverTitle: parsed.coverTitle,
+			coverMotif: parsed.coverMotif ? Number(parsed.coverMotif) : undefined,
+			coverImage: parsed.coverImage,
 			icon: parsed.icon,
 			categoryIcon: parsed.categoryIcon,
 			name: parsed.name,

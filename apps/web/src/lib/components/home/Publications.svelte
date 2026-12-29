@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
   import left from "@iconify-icons/solar/arrow-left-bold-duotone";
   import right from "@iconify-icons/solar/arrow-right-bold-duotone";
@@ -11,15 +10,6 @@
   let { articles }: { articles: PageData["articles"] } = $props();
   let track = $state<HTMLUListElement>();
   let active = $state(0);
-  let covers = $state([0, 1, 2, 3, 4, 5].map((motif) => ({ motif, angle: 0 })));
-
-  onMount(() => {
-    for (let i = covers.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [covers[i], covers[j]] = [covers[j], covers[i]];
-    }
-    for (const cover of covers) cover.angle = Math.random() * 12 - 6;
-  });
 
   function stride(track: HTMLUListElement) {
     return (
@@ -88,10 +78,14 @@
       {/if}
     </header>
     <ul bind:this={track} onscroll={sync}>
-      {#each articles as item, i (item.href)}
+      {#each articles as item (item.href)}
         <li>
           <a class="post" href={item.href}>
-            <PublicationCover title={item.coverTitle} {...covers[i]} />
+            <PublicationCover
+              title={item.coverTitle}
+              image={item.image}
+              {...item.cover}
+            />
             <div class="caption">
               <h3>{item.title}</h3>
               <span
