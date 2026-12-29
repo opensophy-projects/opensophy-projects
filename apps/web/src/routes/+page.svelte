@@ -324,6 +324,7 @@
 <style>
   /* ─── Hero ─────────────────────────────────────────────────── */
   .hero-section {
+    isolation: isolate;
     position: relative;
     min-height: 40rem;
     padding: 6rem 0 5rem;
@@ -331,6 +332,22 @@
     --arc-ry: 21rem;
     --arc-cy: calc(100% + 17rem);
     --electric-mask: radial-gradient(ellipse var(--arc-rx) var(--arc-ry) at 50% var(--arc-cy), transparent 99%, black 100%);
+  }
+
+  /* Keep the header legible over the moving layers. */
+  :global(html:not(.dark)) main :global([data-slot="header"]) {
+    --color-foreground-muted: var(--foreground);
+  }
+
+  @media (max-width: 767px) {
+    main :global([data-slot="header"]) {
+      gap: 0.5rem;
+      --color-foreground-muted: var(--foreground);
+    }
+    main :global([data-slot="logo"] span) {
+      font-weight: 600;
+      letter-spacing: normal;
+    }
   }
 
   .hero-card {
@@ -373,6 +390,8 @@
   :global(.dark) .hero-halo { opacity: .9; }
 
   .hero-section :global(.hero-electric) {
+    /* Compensate for Electriclogo tone mapping on both the poster and live canvas. */
+    filter: brightness(0.76) hue-rotate(8deg) saturate(2.2);
     flex: none;
     width: min(calc(100% - 2rem), clamp(22rem, 34vw, 36rem));
     height: auto;
@@ -396,7 +415,7 @@
   }
 
   /* ─── Sponsors ─────────────────────────────────────────────── */
-  .sponsors-section { padding-top: 1.25rem; padding-bottom: 5rem; }
+  .sponsors-section { position: relative; padding-top: 1.25rem; padding-bottom: 5rem; }
   .sponsors-wrap {
     position: relative;
     overflow-x: clip;
