@@ -9,7 +9,6 @@
   import LogoCarousel from "$lib/components/ui-registry/logo-carousel.svelte";
   import Badge from "$lib/components/ui-registry/Badge.svelte";
   import ArcFlame from "$lib/components/ui-registry/ArcFlame.svelte";
-  import ShinyText from "$lib/components/ui-registry/ShinyText.svelte";
   import CardProject from "$lib/components/ui-registry/CardProject.svelte";
   import FlameWrap from "$lib/components/ui-registry/FlameWrap.svelte";
   import AsciiShape, { type Shape } from "$lib/components/ui-registry/AsciiShape.svelte";
@@ -191,34 +190,7 @@
     <p class="section-overline about-overline"><Badge variant="accent">Обо мне</Badge></p>
 
     <div class="about-intro">
-      <h2 id="about-heading" class="about-title">
-        <span class="about-swap">
-          <span class="about-swap-face about-swap-front">
-            <ShinyText
-              text="Мастерская DevSecOps"
-              color={themeStore.isDark ? "#ffffff" : "#18181b"}
-              shineColor="#f43f5e"
-              speed={2.4}
-              delay={4}
-              shineWidth={42}
-              softness={0.75}
-              class="about-shiny"
-            />
-          </span>
-          <span class="about-swap-face about-swap-back" aria-hidden="true">
-            <ShinyText
-              text="opensophy — открытая философия DevSecOps культуры."
-              color={themeStore.isDark ? "#ffffff" : "#18181b"}
-              shineColor="#f43f5e"
-              speed={2.4}
-              delay={4.8}
-              shineWidth={42}
-              softness={0.8}
-              class="about-tagline"
-            />
-          </span>
-        </span>
-      </h2>
+      <h2 id="about-heading" class="about-title">Мастерская DevSecOps</h2>
     </div>
 
     <div class="about-grid">
@@ -467,39 +439,9 @@
     margin-bottom: 3rem;
     text-align: center;
   }
-  .about-title { margin: 0; }
-  .about-swap {
-    position: relative;
-    display: grid;
-    place-items: center;
-    padding: 0.16em 0.08em;
-    overflow: hidden;
-    cursor: default;
-  }
-  .about-swap-face {
-    grid-area: 1 / 1;
-    display: block;
-    transition:
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.35s ease;
-  }
-  .about-swap-back {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-  }
-  .about-swap:hover .about-swap-front,
-  .about-swap:focus-within .about-swap-front {
-    transform: translateY(-115%);
-    opacity: 0;
-  }
-  .about-swap:hover .about-swap-back,
-  .about-swap:focus-within .about-swap-back {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  .about-section :global(.about-shiny),
-  .about-section :global(.about-tagline) {
+  .about-title {
+    margin: 0;
+    color: var(--foreground);
     font-size: clamp(1.9rem, 3.1vw, 2.75rem);
     line-height: 1.06;
     font-weight: 650;
@@ -568,19 +510,6 @@
   @media (max-width: 900px) {
     .about-grid { grid-template-columns: 1fr; }
     .about-card-art { height: 230px; }
-  }
-  @media (hover: none) {
-    .about-swap {
-      gap: 0.5rem;
-      padding: 0;
-      overflow: visible;
-    }
-    .about-swap-face {
-      grid-area: auto;
-      transform: none;
-      opacity: 1;
-    }
-    .about-swap-back { pointer-events: auto; }
   }
 
   /* ─── Section Layout ───────────────────────────────────────── */

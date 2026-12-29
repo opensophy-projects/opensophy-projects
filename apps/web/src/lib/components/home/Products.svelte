@@ -69,11 +69,12 @@
   aria-labelledby="products-title"
   aria-roledescription="Карусель"
 >
+  <div class="section-badge">
+    <Badge class="bg-black/40 uppercase tracking-[0.14em] text-white">Что мы делаем</Badge>
+  </div>
   <header>
     <div>
-      <Badge class="mb-4 bg-black/40 uppercase tracking-[0.14em] text-white"
-        >Что мы делаем</Badge
-      >
+
       <h2 id="products-title">Продукты Opensophy</h2>
       <p>
         Инструменты для защиты инфраструктуры, разработки интерфейсов и работы с
@@ -120,21 +121,20 @@
 
 <style>
   section {
-    --tint: color-mix(in srgb, var(--accent) 19%, #090909);
-    --ink: #f5f5f6;
+    --tint: var(--accent);
+    --ink: #171717;
     width: 100%;
     padding-block: clamp(2rem, 5vw, 4.5rem);
     padding-inline: max(1.5rem, 6vw, (100% - 68rem) / 2);
     margin-bottom: 6rem;
-    background:
-      radial-gradient(
-        ellipse at 48% 35%,
-        color-mix(in srgb, var(--accent) 27%, #090909),
-        transparent 78%
-      ),
-      var(--tint);
+    background: var(--tint);
     scroll-margin-top: 5rem;
     color: var(--ink);
+  }
+  .section-badge {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1rem;
   }
   header,
   .controls {
@@ -154,7 +154,7 @@
     letter-spacing: -0.052em;
   }
   p {
-    color: color-mix(in srgb, var(--ink) 78%, var(--tint));
+    color: var(--ink);
     line-height: 1.4;
     letter-spacing: -0.016em;
   }
