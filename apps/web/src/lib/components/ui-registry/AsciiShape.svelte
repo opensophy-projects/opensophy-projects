@@ -21,6 +21,7 @@
   ] as const;
   export type Shape = (typeof shapes)[number];
   type V = number[];
+  let lastRamp: { charset: string; chars: string[] } | undefined;
   type Point = { p: V; n: V };
   const flat: Shape[] = [
     "image",
@@ -437,13 +438,14 @@
   };
   const toBody = (v: V) => axes.map((a) => dot(a, v));
   const ramp = $derived.by(() => {
+    if (lastRamp?.charset === charset) return lastRamp.chars;
     const c = document.createElement("canvas");
     c.width = c.height = 24;
     const g = c.getContext("2d", { willReadFrequently: true });
     if (!g) return ["#"];
     g.font = "18px monospace";
     g.textBaseline = "top";
-    return [...new Set(charset || "#")]
+    const chars = [...new Set(charset || "#")]
       .map((ch) => {
         g.clearRect(0, 0, 24, 24);
         g.fillText(ch, 2, 2);
@@ -454,20 +456,26 @@
       })
       .sort((a, b) => a.ink - b.ink)
       .map((x) => x.ch);
+    lastRamp = { charset, chars };
+    return chars;
   });
   $effect(() => {
     const mq = matchMedia("(prefers-reduced-motion: reduce)");
     const sync = () => {
       still = mq.matches;
-      visible = inside && !document.hidden;
+      visible = inside && (fixed || !document.hidden);
     };
     let inside = false;
+    const fixed = paused;
     const io = new IntersectionObserver(([entry]) => {
+      // Keep a finished static canvas when it scrolls out of view.
+      if (fixed && entry.isIntersecting) io.disconnect();
       inside = entry.isIntersecting;
       sync();
     });
     io.observe(host);
     sync();
+    if (fixed) return () => io.disconnect();
     mq.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
@@ -778,6 +786,7 @@
     host.setPointerCapture(e.pointerId);
   }
   function move(e: PointerEvent) {
+    if (!hoverLight && !drag) return;
     pointer = at(e);
     if (!drag || drag.id !== e.pointerId) return;
     const dx = (pointer[0] - drag.p[0]) / radius,

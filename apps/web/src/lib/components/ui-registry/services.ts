@@ -40,7 +40,7 @@ export const services: Service[] = [
 		id: 'automation',
 		title: 'Инженерная автоматизация',
 		description: 'Связываю сервисы через API, создаю скрипты, ботов и консольные инструменты для повторяющихся задач. Передаю исходный код и инструкции по запуску.',
-		visual: 'infinity'
+		visual: 'crystal'
 	},
 	{
 		id: 'consulting',

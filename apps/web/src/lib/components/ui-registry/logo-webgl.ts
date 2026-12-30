@@ -66,15 +66,20 @@ export type LogoGeometry = {
 	buffer: WebGLBuffer;
 };
 
-/** Загружает изображение как `HTMLImageElement`. */
+// LogoReveal and LogoLoader request the same two textures during the intro.
+const pendingImages = new Map<string, Promise<HTMLImageElement>>();
 export function loadImage(src: string): Promise<HTMLImageElement> {
-	return new Promise((resolve, reject) => {
+	const pending = pendingImages.get(src);
+	if (pending) return pending;
+	const request = new Promise<HTMLImageElement>((resolve, reject) => {
 		const image = new Image();
 		image.decoding = 'async';
 		image.onload = () => resolve(image);
 		image.onerror = () => reject(new Error(`Не удалось загрузить изображение: ${src}`));
 		image.src = src;
-	});
+	}).finally(() => pendingImages.delete(src));
+	pendingImages.set(src, request);
+	return request;
 }
 
 /** Компилирует шейдер и возвращает его либо `null` при ошибке. */

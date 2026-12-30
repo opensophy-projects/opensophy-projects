@@ -3,7 +3,7 @@ import type { Handle } from '@sveltejs/kit/hooks';
 
 // Вкладка браузера запрашивает favicon отдельно от картинок на странице.
 // Для статической сборки используем копию маленького логотипа прямо в HTML.
-const tabIcon = 'data:image/png;base64,' + readFileSync('static/logo-96.png').toString('base64');
+const tabIcon = 'data:image/png;base64,' + readFileSync('static/tab-icon.png').toString('base64');
 
 // Постер электрического логотипа — главный визуальный элемент первого экрана.
 // Его предзагрузка ставится в самое начало <head>, до скриптов и стилей,

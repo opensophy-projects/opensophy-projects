@@ -296,7 +296,7 @@
   ]}
 >
   {#snippet logo()}
-    <img src="/logo-96.png" alt={brandingConfig.name} width="28" height="28" class="size-7 shrink-0" />
+    <img src={brandingConfig.logo} alt={brandingConfig.name} width="28" height="28" class="size-7 shrink-0" />
     <span class="font-medium lowercase tracking-tight text-foreground"
       >{brandingConfig.name}</span
     >

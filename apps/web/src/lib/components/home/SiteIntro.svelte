@@ -25,7 +25,7 @@
 		storageKey = 'opensophy-intro-seen',
 		force = false,
 		hint = 'Загружаем сайт',
-		poster = '/logo-intro.webp',
+		poster = '/logo-mark.webp',
 		class: className = ''
 	}: SiteIntroProps = $props();
 

@@ -19,7 +19,7 @@
 			})();
 		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/png" sizes="96x96" href="%opensophy.icon%" />
+		<link rel="icon" type="image/png" sizes="32x32" href="%opensophy.icon%" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 		<style>
 			html[data-docs-package-manager] .package-manager-command {
@@ -89,7 +89,7 @@
 
 				// Отметка о первом визите: интро показывается один раз за сессию.
 				try {
-					if (sessionStorage.getItem('opensophy-intro-seen') === '1') {
+					if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('opensophy-intro-seen') === '1') {
 						document.documentElement.dataset.introSeen = '1';
 					}
 				} catch {

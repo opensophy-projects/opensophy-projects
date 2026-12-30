@@ -1,8 +1,6 @@
 <script lang="ts">
-  import FlameWrap from './FlameWrap.svelte';
   import AsciiShape from './AsciiShape.svelte';
   import { services, type Service } from './services';
-  const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
 </script>
 
 {#snippet card(s: Service)}
@@ -10,7 +8,7 @@
     <div class="card-inner">
       <div class="visual-area">
         <AsciiShape shape={s.visual} glyphSize={5} size={s.visual === 'pipeline' ? 1.65 : 1.08}
-          shine={0.35} shadow={0.35} spin={0.65} draggable={false} clickStorm={false} />
+          shine={0.35} shadow={0.35} paused spin={0} hoverLight={false} draggable={false} clickStorm={false} />
       </div>
       <div class="card-body">
         <div class="card-meta">
@@ -28,23 +26,8 @@
 
 <section class="services-grid">
   {#each services as s (s.id)}
-    <div class="service" class:service-wide={s.wide} class:flame-slot={s.recommended}>
-      {#if s.recommended}
-        <FlameWrap
-          color={flameColor}
-          radius={12}
-          height={90}
-          spread={8}
-          intensity={0.5}
-          sparks={1.2}
-          smoke={1}
-          scorch={0}
-        >
-          {@render card(s)}
-        </FlameWrap>
-      {:else}
-        {@render card(s)}
-      {/if}
+    <div class="service" class:service-wide={s.wide}>
+      {@render card(s)}
     </div>
   {/each}
   <aside class="pricing-note">
@@ -68,10 +51,6 @@
 
   .service-wide {
     grid-column: 1 / -1;
-  }
-
-  .flame-slot {
-    margin-top: 2.5rem;
   }
 
   @media (max-width: 600px) {

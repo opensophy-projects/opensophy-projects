@@ -22,9 +22,11 @@ export default defineConfig({
 									test: /\/node_modules\/(?:svelte\/src\/|clsx\/|@sveltejs\/kit\/src\/(?!runtime\/client\/(?:entry|payload)\.js))/
 								},
 								{ name: 'site', test: /\/src\/lib\/(config|stores)\// },
-								{ name: 'icons', test: /\/node_modules\/@iconify-icons\/solar\//, minShareCount: 12 },
+								// The theme toggle, icon renderer and class utilities are used across layouts.
+								{ name: 'controls', test: /\/node_modules\/(?:@iconify\/svelte|tailwind-merge)\/|\/content\/ShellThemeToggle\.svelte|\/lib\/utils\/cn\.ts/ },
+								{ name: 'controls', test: /\/node_modules\/@iconify-icons\/solar\//, minShareCount: 12 },
 								{ name: 'markdown', test: /\/src\/lib\/components\/docs\/markdown\/(?!.*Chart|Katex)/ },
-								{ name: 'navigation', test: /\/src\/lib\/components\/content\/(?!search|ShellThemeToggle)/ }
+								{ name: 'navigation', test: /\/src\/lib\/(?:components\/content\/(?!search|ShellThemeToggle)|components\/docs\/(?:Mobile)?DocShareActions\.svelte)/ }
 							]
 						}
 					}

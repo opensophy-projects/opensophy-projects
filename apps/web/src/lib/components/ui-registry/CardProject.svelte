@@ -222,22 +222,24 @@
     transform: translate3d(0, 0, 0.01px);
   "
 >
-  <!-- mesh gradient border -->
-  <div
-    class="absolute inset-0 -z-[1]"
-    style="
-      border-radius: inherit;
-      border: 1px solid transparent;
-      background: {outerBorderBackground};
-      opacity: {borderOpacity};
-      mask-image: {borderMaskImage};
-      -webkit-mask-image: {borderMaskImage};
-      transition: {transitionStyle};
-    "
-  ></div>
+  <!-- On transparent cards use just the edge glow, without the opaque mesh. -->
+  {#if backgroundColor !== 'transparent'}
+    <div
+      class="absolute inset-0 -z-[1]"
+      style="
+        border-radius: inherit;
+        border: 1px solid transparent;
+        background: {outerBorderBackground};
+        opacity: {borderOpacity};
+        mask-image: {borderMaskImage};
+        -webkit-mask-image: {borderMaskImage};
+        transition: {transitionStyle};
+      "
+    ></div>
+  {/if}
 
   <!-- mesh gradient fill near edges -->
-  {#if ready}
+  {#if ready && fillOpacity > 0}
     <div
       class="absolute inset-0 -z-[1]"
       style="

@@ -2,6 +2,10 @@
   import { onMount } from "svelte";
   import ElectricLogo from "$lib/components/ui-registry/Electriclogo.svelte";
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
+  import { contactsState } from "$lib/stores/contacts.svelte";
+  import Button from "$lib/components/ui-registry/Button.svelte";
+  import CardProject from "$lib/components/ui-registry/CardProject.svelte";
+  import ServicesGrid from "$lib/components/ui-registry/ServicesGrid.svelte";
   import Products from "$lib/components/home/Products.svelte";
   import type { PageProps } from "./$types";
   import Publications from "$lib/components/home/Publications.svelte";
@@ -62,6 +66,7 @@
       description:
         "Встраиваю защиту в каждый этап — от кода до деплоя и эксплуатации. Автоматизирую проверки и внедряю безопасность на всех этапах.",
       shape: "infinity",
+      size: 1.08,
     },
     {
       title: "Эксплуатация",
@@ -72,8 +77,8 @@
     },
   ];
 
-  const shapeColorsDark: [string, string, string] = ["#f43f5e", "#f43f5e", "#f43f5e"];
-  const shapeColorsLight: [string, string, string] = ["#be123c", "#be123c", "#be123c"];
+  const shapeColorsDark: [string, string, string] = ["#901639", "#f43f5e", "#fda4af"];
+  const shapeColorsLight: [string, string, string] = ["#4c0519", "#be123c", "#f43f5e"];
   const flameColor: [number, number, number] = [0.956, 0.247, 0.369];
 
 
@@ -139,6 +144,7 @@
 
     <ElectricLogo
       class="hero-electric"
+      src="/logo-mark.webp"
       posterSrc="/logo-electric.webp"
       staticOnly={!animateLogo}
       color="#f43f5e"
@@ -189,7 +195,19 @@
 
     <div class="about-grid">
       {#each focusAreas as area (area.title)}
-        <article class="about-card">
+        <article>
+          <CardProject
+            className="about-card"
+            colors={["#f43f5e", "#fb7185", "#fda4af"]}
+            glowColor="350 85 60"
+            glowRadius={26}
+            glowIntensity={0.85}
+            borderRadius={18}
+            edgeSensitivity={18}
+            coneSpread={30}
+            backgroundColor="transparent"
+            fillOpacity={0}
+          >
             <div class="about-card-inner">
               <div class="about-card-art" aria-hidden="true">
                 <AsciiShape
@@ -205,15 +223,13 @@
                   size={area.size ?? 1.32}
                   tilt={-22}
                   glow={0}
-                  rightShade={0}
-                  ambient={0.85}
-                  shine={0}
-                  shadow={0.2}
+                  rightShade={area.shape === "planet" ? 0 : 0.9}
                 />
               </div>
               <h3 class="about-card-title">{area.title}</h3>
               <p class="about-card-text">{area.description}</p>
             </div>
+          </CardProject>
         </article>
       {/each}
     </div>
@@ -222,6 +238,16 @@
   <Products />
   <Cases />
   <Publications articles={data.articles} />
+
+  <section id="services" aria-labelledby="services-heading" class="w-full max-w-5xl px-4 pb-24">
+    <p class="section-overline"><Badge variant="accent">Услуги</Badge></p>
+    <h2 id="services-heading" class="about-title text-center">Чем могу помочь</h2>
+    <div class="mt-10"><ServicesGrid /></div>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <Button variant="secondary" href="/solutions">Все услуги</Button>
+      <Button onclick={() => contactsState.open()}>Обсудить задачу</Button>
+    </div>
+  </section>
 </main>
 
 {#snippet sponsorFace(s: Sponsor)}
@@ -413,11 +439,9 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
   }
-  .about-card {
+  .about-section :global(.about-card) {
     height: 100%;
-    border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent);
-    border-radius: 18px;
-    background: var(--background-inset);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 7%, transparent);
   }
   .about-card-inner {
     display: flex;
