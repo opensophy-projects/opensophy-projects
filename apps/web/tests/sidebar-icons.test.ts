@@ -13,7 +13,7 @@ it('загружает локальные иконки Solar для статей
 	for (const section of contentSections) checkItems(section.navigation);
 });
 
-it('сохраняет порядок разделов NginxionS без номеров в названиях', () => {
+it('сохраняет порядок разделов NGFW без номеров в названиях', () => {
 	const groups = getContentSectionConfig('nginxions').navigation;
 	expect(groups.map((group) => group.slug)).toEqual([
 		'intro', 'install', 'interface-account', 'panel', 'reference', 'operations', 'security', 'developer'

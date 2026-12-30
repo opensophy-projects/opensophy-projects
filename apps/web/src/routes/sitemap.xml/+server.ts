@@ -17,7 +17,7 @@ type SitemapEntry = {
 
 const HOME_SOURCES = [
 	'/src/routes/+page.svelte',
-	'/src/lib/components/home/NginxionsSection.svelte',
+	'/src/lib/components/home/Products.svelte',
 	'/src/lib/config/products.ts'
 ];
 

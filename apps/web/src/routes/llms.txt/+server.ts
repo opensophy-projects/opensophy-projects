@@ -48,7 +48,7 @@ type StaticPage = {
 const staticPages: StaticPage[] = [
 	{ title: 'Главная', path: '/', description: siteConfig.description },
 	{ title: 'Услуги', path: '/solutions', description: 'Внедрение DevSecOps, защита инфраструктуры и цепочки поставок ПО, управление уязвимостями, автоматизация и консалтинг.' },
-	{ title: 'NginxionS', path: '/nginxions', description: 'Open-source обратный прокси на nginx с ML-WAF, CrowdSec, своим PKI и mTLS. В разработке.' },
+	{ title: 'NGFW', path: '/nginxions', description: 'Open-source обратный прокси на nginx с ML-WAF, CrowdSec, своим PKI и mTLS. В разработке.' },
 	{ title: 'Библиотека UI-компонентов', path: '/components', description: 'Обзор библиотеки Svelte-компонентов Opensophy.' },
 	{ title: 'os.mtls', path: '/mtls', description: 'Инструмент для создания и управления mTLS-сертификатами для Traefik.' },
 	{ title: 'Новости', path: '/news', description: 'Новости и обновления проектов Opensophy.' },

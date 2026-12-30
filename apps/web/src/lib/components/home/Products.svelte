@@ -1,4 +1,5 @@
 <script lang="ts">
+  import GlowHorizon from "$lib/components/ui-registry/glowhorizon.svelte";
   import { flagshipProducts } from "$lib/config/products";
   import { iconButtonClass } from "$lib/components/ui-registry/icon-button";
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
@@ -69,8 +70,9 @@
   aria-labelledby="products-title"
   aria-roledescription="Карусель"
 >
+  <div class="horizon"><GlowHorizon variant="bottom" opacity={0.62} /></div>
   <div class="section-badge">
-    <Badge class="bg-black/40 uppercase tracking-[0.14em] text-white">Что я делаю</Badge>
+    <Badge variant="accent" class="uppercase tracking-[0.14em]">Что я делаю</Badge>
   </div>
   <header>
     <div>
@@ -121,18 +123,27 @@
 
 <style>
   section {
-    --tint: var(--accent);
+    position: relative;
+    isolation: isolate;
     --ink: #171717;
     width: 100%;
     padding-block: clamp(2rem, 5vw, 4.5rem);
     padding-inline: max(1.5rem, 6vw, (100% - 68rem) / 2);
     margin-bottom: 6rem;
-    background: var(--tint);
+    background: var(--background);
     scroll-margin-top: 5rem;
     color: var(--ink);
   }
   :global(html.dark) section {
     --ink: #ffffff;
+  }
+  .horizon {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* GlowHorizon places its transparent centre at the selected edge. */
+    transform: scaleY(-1);
   }
   .section-badge {
     display: flex;

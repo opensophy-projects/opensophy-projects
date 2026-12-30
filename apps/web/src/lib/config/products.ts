@@ -54,7 +54,7 @@ export const nginxionsLinks = {
 	docker: 'https://hub.docker.com/r/opensophy/nginxions'
 } as const;
 
-/** Возможности NginxionS (по README проекта): главная и страница /nginxions. */
+/** Возможности NGFW (по README проекта): главная и страница /nginxions. */
 export const nginxionsFeatures = [
 	{
 		name: 'Хосты',
@@ -102,7 +102,7 @@ export const nginxionsFeatures = [
 	}
 ] as const;
 
-/** Принципы NginxionS (по README проекта). */
+/** Принципы NGFW (по README проекта). */
 export const nginxionsPrinciples = [
 	{
 		name: 'Всё в интерфейсе',

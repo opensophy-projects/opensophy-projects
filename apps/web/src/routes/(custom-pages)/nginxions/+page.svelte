@@ -14,11 +14,11 @@
 	import { contactsState } from '$lib/stores/contacts.svelte';
 
 	const product = flagshipProducts.nginxions;
-	const title = 'NginxionS — прокси и платформа защиты приложений с ML-WAF | opensophy';
+	const title = 'NGFW — прокси и платформа защиты приложений с ML-WAF | opensophy';
 	const description =
-		'NginxionS — open-source обратный прокси на nginx со встроенной защитой: WAF на машинном обучении (open-appsec), CrowdSec, свой центр сертификации и mTLS, аналитика трафика и роли. Не требует обязательных SaaS-интеграций.';
+		'NGFW — open-source обратный прокси на nginx со встроенной защитой: WAF на машинном обучении (open-appsec), CrowdSec, свой центр сертификации и mTLS, аналитика трафика и роли. Не требует обязательных SaaS-интеграций.';
 	const keywords = [
-		'NginxionS',
+		'NGFW',
 		'обратный прокси',
 		'reverse proxy',
 		'nginx',
@@ -102,7 +102,7 @@
 	<!-- ─── Контакты ─── -->
 	<section class="block cta">
 		<h2 class="block-title">Нужна помощь с внедрением?</h2>
-		<p class="block-lead">Расскажите о задаче — поможем развернуть и настроить NginxionS под ваши сервисы.</p>
+		<p class="block-lead">Расскажите о задаче — поможем развернуть и настроить NGFW под ваши сервисы.</p>
 		<div class="actions">
 			<button type="button" class="btn btn-primary" onclick={() => contactsState.open()}>Написать нам</button>
 		</div>

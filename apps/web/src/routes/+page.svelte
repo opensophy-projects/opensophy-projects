@@ -4,6 +4,11 @@
   import SiteMenu from "$lib/components/ui-registry/SiteMenu.svelte";
   import { contactsState } from "$lib/stores/contacts.svelte";
   import Button from "$lib/components/ui-registry/Button.svelte";
+  import GlowCard from "$lib/components/ui-registry/glowcard.svelte";
+  import { siteConfig } from "$lib/config/site";
+  import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
+  import telegramIcon from "@iconify-icons/solar/plane-2-bold-duotone";
+  import emailIcon from "@iconify-icons/solar/letter-bold-duotone";
   import CardProject from "$lib/components/ui-registry/CardProject.svelte";
   import ServicesGrid from "$lib/components/ui-registry/ServicesGrid.svelte";
   import Products from "$lib/components/home/Products.svelte";
@@ -205,7 +210,7 @@
             borderRadius={18}
             edgeSensitivity={18}
             coneSpread={30}
-            backgroundColor="transparent"
+            backgroundColor="var(--background)"
             fillOpacity={0}
           >
             <div class="about-card-inner">
@@ -243,10 +248,27 @@
     <p class="section-overline"><Badge variant="accent">Услуги</Badge></p>
     <h2 id="services-heading" class="about-title text-center">Чем могу помочь</h2>
     <div class="mt-10"><ServicesGrid /></div>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <Button variant="secondary" href="/solutions">Все услуги</Button>
-      <Button onclick={() => contactsState.open()}>Обсудить задачу</Button>
-    </div>
+  </section>
+
+  <section id="contacts" aria-labelledby="contacts-heading" class="w-full max-w-5xl px-4 pb-24">
+    <GlowCard radius="2xl">
+      <div class="flex flex-col items-center px-1 py-6 text-center sm:py-12">
+        <p class="section-overline"><Badge variant="accent">Контакты</Badge></p>
+        <h2 id="contacts-heading" class="about-title">Написать мне</h2>
+        <p class="mt-4 max-w-md text-base leading-relaxed text-foreground">
+          Расскажите, что хотите защитить или автоматизировать.
+          Я помогу выбрать решение и оценить объём работ.
+        </p>
+        <div class="mt-7 flex flex-wrap justify-center gap-3">
+          <Button href={siteConfig.links.telegram}>
+            <SolarIcon icon={telegramIcon} width={18} /> Telegram
+          </Button>
+          <Button variant="secondary" onclick={() => contactsState.open()}>
+            <SolarIcon icon={emailIcon} width={18} /> По почте
+          </Button>
+        </div>
+      </div>
+    </GlowCard>
   </section>
 </main>
 
@@ -416,6 +438,7 @@
 
   /* ─── About ────────────────────────────────────────────────── */
   .about-section {
+    background: var(--background);
     position: relative;
     padding-bottom: 7rem;
     scroll-margin-top: 5.5rem;
@@ -441,7 +464,6 @@
   }
   .about-section :global(.about-card) {
     height: 100%;
-    box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 7%, transparent);
   }
   .about-card-inner {
     display: flex;

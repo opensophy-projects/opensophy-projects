@@ -1,6 +1,6 @@
 /**
  * Контур логотипа-дракона без изменений из `readme/logo.svg` репозитория
- * NginxionS. Координаты исходные: рисовать внутри группы с
+ * NGFW. Координаты исходные: рисовать внутри группы с
  * `DRAGON_TRANSFORM`, видимая область — `DRAGON_BOX`.
  */
 export const DRAGON_TRANSFORM = 'translate(0 2000) scale(0.1 -0.1)';
