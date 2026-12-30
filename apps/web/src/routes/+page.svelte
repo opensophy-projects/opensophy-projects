@@ -6,7 +6,7 @@
   import Button from "$lib/components/ui-registry/Button.svelte";
   import GlowCard from "$lib/components/ui-registry/glowcard.svelte";
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
-  import servicesIcon from "@iconify-icons/solar/widget-4-bold-duotone";
+  import servicesIcon from "@iconify-icons/solar/shield-check-bold-duotone";
   import emailIcon from "@iconify-icons/solar/letter-bold-duotone";
   import CardProject from "$lib/components/ui-registry/CardProject.svelte";
   import ServicesGrid from "$lib/components/ui-registry/ServicesGrid.svelte";
