@@ -5,9 +5,8 @@
   import { contactsState } from "$lib/stores/contacts.svelte";
   import Button from "$lib/components/ui-registry/Button.svelte";
   import GlowCard from "$lib/components/ui-registry/glowcard.svelte";
-  import { siteConfig } from "$lib/config/site";
   import SolarIcon from "@iconify/svelte/dist/OfflineIcon.svelte";
-  import telegramIcon from "@iconify-icons/solar/plane-2-bold-duotone";
+  import servicesIcon from "@iconify-icons/solar/widget-4-bold-duotone";
   import emailIcon from "@iconify-icons/solar/letter-bold-duotone";
   import CardProject from "$lib/components/ui-registry/CardProject.svelte";
   import ServicesGrid from "$lib/components/ui-registry/ServicesGrid.svelte";
@@ -260,11 +259,11 @@
           Я помогу выбрать решение и оценить объём работ.
         </p>
         <div class="mt-7 flex flex-wrap justify-center gap-3">
-          <Button href={siteConfig.links.telegram}>
-            <SolarIcon icon={telegramIcon} width={18} /> Telegram
+          <Button onclick={() => contactsState.open()}>
+            <SolarIcon icon={emailIcon} width={18} /> Контакты
           </Button>
-          <Button variant="secondary" onclick={() => contactsState.open()}>
-            <SolarIcon icon={emailIcon} width={18} /> По почте
+          <Button variant="secondary" href="/solutions">
+            <SolarIcon icon={servicesIcon} width={18} /> Услуги
           </Button>
         </div>
       </div>
