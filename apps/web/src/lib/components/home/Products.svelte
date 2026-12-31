@@ -68,7 +68,6 @@
 <section
   id="products"
   aria-labelledby="products-title"
-  aria-roledescription="Карусель"
 >
   <div class="horizon"><GlowHorizon variant="bottom" opacity={0.62} /></div>
   <div class="section-badge">
@@ -101,6 +100,7 @@
   </header>
   <ul
     id="product-list"
+    style:--total={products.length}
     bind:this={track}
     onscroll={() => (position = Math.round(track.scrollLeft / step()))}
   >
@@ -128,7 +128,7 @@
     --ink: #171717;
     width: 100%;
     padding-block: clamp(2rem, 5vw, 4.5rem);
-    padding-inline: max(1.5rem, 6vw, (100% - 68rem) / 2);
+    padding-inline: max(1.5rem, 6vw, (100% - 78rem) / 2);
     margin-bottom: 6rem;
     background: var(--background);
     scroll-margin-top: 5rem;
@@ -244,6 +244,14 @@
   @media (prefers-reduced-motion: no-preference) {
     ul {
       scroll-behavior: smooth;
+    }
+  }
+  @media (min-width: 1280px) {
+    ul {
+      --count: var(--total);
+    }
+    .controls {
+      display: none;
     }
   }
   @media (max-width: 1000px) {

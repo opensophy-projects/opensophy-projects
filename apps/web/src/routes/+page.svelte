@@ -250,7 +250,7 @@
   </section>
 
   <section id="contacts" aria-labelledby="contacts-heading" class="w-full max-w-5xl px-4 pb-24">
-    <GlowCard radius="2xl">
+    <GlowCard class="rounded-[0.75rem] [&>.card]:rounded-[0.5rem]">
       <div class="flex flex-col items-center px-1 py-6 text-center sm:py-12">
         <p class="section-overline"><Badge variant="accent">Контакты</Badge></p>
         <h2 id="contacts-heading" class="about-title">Написать мне</h2>
